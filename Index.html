@@ -1,0 +1,2902 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#5c94fc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Super Flap Bros">
+  <title>Super Flap Bros - O Reino dos Cones</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c94fc'/%3E%3Crect x='14' y='12' width='36' height='14' rx='4' fill='%23e52521'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23fbd000'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c94fc'/%3E%3Crect x='14' y='12' width='36' height='14' rx='4' fill='%23e52521'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23fbd000'/%3E%3Ccircle cx='38' cy='32' r='4' fill='%23111'/%3E%3Cpolygon points='46,35 58,38 46,42' fill='%23ff7b00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   SUPER FLAP BROS - Mobile-First Retro Mario UI (Android & iOS Compatible)
+   ========================================================================== */
+
+:root {
+  --sky-top: #5c94fc;
+  --sky-bottom: #8cb4ff;
+  --mario-red: #e52521;
+  --mario-red-dark: #a81512;
+  --luigi-green: #43b047;
+  --luigi-green-dark: #257a28;
+  --coin-gold: #fbd000;
+  --coin-gold-dark: #c99700;
+  --brick-orange: #c84c0c;
+  --panel-bg: #fff5d6;
+  --panel-border: #3a1f0d;
+  --text-dark: #22140c;
+  --pixel-font: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ui-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--sky-top);
+  font-family: var(--ui-font);
+  color: var(--text-dark);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+#game-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   HUD
+   ========================================================================== */
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top))
+           calc(12px + env(safe-area-inset-right))
+           calc(12px + env(safe-area-inset-bottom))
+           calc(12px + env(safe-area-inset-left));
+  z-index: 5;
+}
+
+.hud-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-card {
+  background: rgba(20, 12, 8, 0.72);
+  border: 2px solid var(--coin-gold);
+  border-radius: 10px;
+  padding: 6px 10px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-width: 78px;
+  backdrop-filter: blur(4px);
+}
+
+#hud-p2 {
+  border-color: #63e669;
+}
+
+.hud-label {
+  font-family: var(--pixel-font);
+  font-size: 9px;
+  color: var(--coin-gold);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+#hud-p2 .hud-label {
+  color: #7dff82;
+}
+
+.hud-value {
+  font-family: var(--pixel-font);
+  font-size: 16px;
+  color: #fff;
+}
+
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.level-pill {
+  background: var(--mario-red);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--pixel-font);
+  font-size: 10px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.inverted-pill {
+  background: linear-gradient(90deg, #7e22ce, #db2777);
+  color: #fff;
+  border: 2px solid #fde047;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--pixel-font);
+  font-size: 9px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  animation: pulseInverted 0.8s infinite alternate;
+}
+
+@keyframes pulseInverted {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.best-pill {
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffe885;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: rgba(20, 12, 8, 0.78);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  touch-action: manipulation;
+}
+
+.icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Dev Testing Toolbar */
+.dev-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  padding: 5px 8px;
+  margin: 4px auto auto;
+  max-width: 100%;
+  backdrop-filter: blur(4px);
+}
+
+.dev-tag {
+  font-family: var(--pixel-font);
+  font-size: 8px;
+  color: #38bdf8;
+  margin-right: 2px;
+}
+
+.dev-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: #1e293b;
+  color: #fff;
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dev-btn:active {
+  transform: scale(0.95);
+}
+
+.dev-btn.release-btn {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border-color: #fde047;
+  color: #111827;
+}
+
+.release-menu-btn {
+  margin-top: 8px;
+  padding: 10px 12px;
+  font-size: 10px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #fff;
+  box-shadow: 0 4px 0 #0369a1;
+}
+
+.release-menu-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.export-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.export-android-btn,
+.export-ios-btn {
+  padding: 10px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.export-android-btn {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  box-shadow: 0 4px 0 #14532d;
+}
+
+.export-ios-btn {
+  background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+  box-shadow: 0 4px 0 #581c87;
+}
+
+.export-android-btn:active,
+.export-ios-btn:active {
+  transform: translateY(2px);
+}
+
+/* On-screen Touch Trick Buttons (iOS & Android) */
+.touch-tricks {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  margin-bottom: 8px;
+  pointer-events: none;
+}
+
+.trick-btn {
+  pointer-events: auto;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s;
+}
+
+.trick-btn:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.mortal-btn {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+}
+
+.spiral-btn {
+  background: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
+}
+
+.touch-hints {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.hint-pill {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.hint-dual {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hint-zone {
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.p1-zone {
+  background: rgba(229, 37, 33, 0.65);
+}
+
+.p2-zone {
+  background: rgba(67, 176, 71, 0.65);
+}
+
+/* ==========================================================================
+   Level Up Toast
+   ========================================================================== */
+
+.level-toast {
+  position: absolute;
+  top: calc(110px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffe047 0%, #f5a600 100%);
+  border: 3px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 10px 18px;
+  text-align: center;
+  z-index: 30;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: popToast 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.toast-title {
+  font-family: var(--pixel-font);
+  font-size: 13px;
+  color: var(--mario-red-dark);
+  margin-bottom: 4px;
+}
+
+.toast-sub {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+@keyframes popToast {
+  0% { transform: translateX(-50%) scale(0.6); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Overlay Screens (Story, Menu, Game Over)
+   ========================================================================== */
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(12px + env(safe-area-inset-top))
+           calc(12px + env(safe-area-inset-right))
+           calc(14px + env(safe-area-inset-bottom))
+           calc(12px + env(safe-area-inset-left));
+  background: rgba(12, 22, 48, 0.62);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.mario-panel {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  background: var(--panel-bg);
+  border: 4px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 16px 14px 14px;
+  box-shadow:
+    inset 0 4px 0 #ffffff,
+    inset 0 -5px 0 #e6cfa0,
+    0 10px 0 rgba(0, 0, 0, 0.42);
+  text-align: center;
+}
+
+.panel-bolts span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b58c5a;
+  border: 1px solid var(--panel-border);
+}
+.panel-bolts span:nth-child(1) { top: 8px; left: 8px; }
+.panel-bolts span:nth-child(2) { top: 8px; right: 8px; }
+.panel-bolts span:nth-child(3) { bottom: 8px; left: 8px; }
+.panel-bolts span:nth-child(4) { bottom: 8px; right: 8px; }
+
+.pixel-title {
+  font-family: var(--pixel-font);
+  font-weight: 700;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: 0.6px;
+  margin: 8px 0 12px;
+  color: var(--mario-red);
+  text-shadow: 0 3px 0 #22140c;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pixel-title.small {
+  font-size: clamp(19px, 5vw, 25px);
+  margin: 6px 0 10px;
+}
+
+/* Story Screen */
+.story-badge {
+  display: inline-block;
+  background: var(--coin-gold);
+  border: 2px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.story-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #5c94fc 0%, #8cb4ff 78%, #43b047 78%, #8b4513 100%);
+  border: 3px solid var(--panel-border);
+  border-radius: 12px;
+  height: 76px;
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.scene-bird {
+  animation: bounceBird 1.1s infinite ease-in-out;
+}
+
+@keyframes bounceBird {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.story-text-box {
+  background: #fff;
+  border: 2px solid #d5bc8d;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.story-text-box p {
+  margin: 0 0 8px;
+}
+
+.story-text-box p:last-child {
+  margin-bottom: 0;
+}
+
+.story-tip {
+  color: #7c2d12;
+  background: #fef3c7;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 4px solid var(--mario-red);
+}
+
+/* Menu Screen */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.mini-btn {
+  background: #fff;
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.record-banner {
+  background: #22140c;
+  color: var(--coin-gold);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mode-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 3px solid var(--panel-border);
+  background: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #c9b289;
+  touch-action: manipulation;
+}
+
+.mode-btn.active {
+  background: var(--coin-gold);
+  box-shadow: 0 3px 0 var(--coin-gold-dark);
+  transform: translateY(-1px);
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.inputs-grid.dual {
+  grid-template-columns: 1fr 1fr;
+}
+
+.input-group label {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  margin-bottom: 4px;
+  color: #5c3317;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 2px solid var(--panel-border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #fff;
+  color: var(--text-dark);
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
+}
+
+.skins-section {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 900;
+  color: #5c3317;
+  margin-bottom: 6px;
+}
+
+.skin-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.skin-card {
+  background: #fff;
+  border: 2px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 6px 3px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.12s;
+  touch-action: manipulation;
+}
+
+.skin-card.selected {
+  border-color: var(--mario-red);
+  background: #ffe9c4;
+  box-shadow: 0 0 0 2px var(--mario-red);
+  transform: translateY(-2px);
+}
+
+.skin-card.locked {
+  opacity: 0.55;
+  background: #e5ded0;
+  cursor: not-allowed;
+}
+
+.skin-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--panel-border);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.skin-name {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.skin-req {
+  font-size: 8px;
+  font-weight: 700;
+  color: #7c2d12;
+}
+
+/* Mario Buttons */
+.mario-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border: 3px solid var(--panel-border);
+  border-radius: 12px;
+  font-family: var(--pixel-font);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s;
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #56d65b 0%, var(--luigi-green) 100%);
+  color: #fff;
+  text-shadow: 1px 2px 0 #1b541d;
+  box-shadow: 0 5px 0 var(--luigi-green-dark);
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--luigi-green-dark);
+}
+
+.secondary-btn {
+  background: linear-gradient(180deg, #ffd942 0%, #e6aa00 100%);
+  color: var(--text-dark);
+  box-shadow: 0 5px 0 #a37400;
+}
+
+.secondary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a37400;
+}
+
+.compat-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b4423;
+}
+
+/* Game Over Screen */
+.gameover-badge {
+  display: inline-block;
+  background: var(--mario-red);
+  color: #fff;
+  border: 2px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.gameover-title {
+  font-size: clamp(16px, 4.5vw, 22px);
+  margin: 10px 0 12px;
+}
+
+.scoreboard-box {
+  background: #fff;
+  border: 2px solid #d5bc8d;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.score-row.highlight {
+  border-top: 2px dashed #d5bc8d;
+  padding-top: 8px;
+  color: #9a3412;
+}
+
+.new-record-tag {
+  background: var(--coin-gold);
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--mario-red-dark);
+}
+
+.gameover-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .pixel-title {
+    font-size: 16px;
+    margin: 6px 0 8px;
+  }
+  .story-text-box {
+    font-size: 12.5px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .story-scene {
+    height: 58px;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .trick-btn {
+    padding: 9px 11px;
+    font-size: 9px;
+  }
+  .hint-pill {
+    font-size: 9.5px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-height: 620px) {
+  .mario-panel {
+    padding: 14px 14px 12px;
+  }
+  .story-scene {
+    height: 54px;
+    font-size: 22px;
+  }
+  .skin-swatch {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="ios-ql-notice" style="position:fixed;inset:0;z-index:99999;background:#1e1b4b;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:-apple-system,sans-serif;"><div><h2 style="color:#fbd000;margin-bottom:12px;">🍎 Abrir no Safari (iPhone)</h2><p style="font-size:15px;line-height:1.5;">O WhatsApp no iPhone bloqueia jogos em anexos .html.<br><br>Toque em <strong>Compartilhar (⬆️)</strong> e escolha <strong>Abrir no Safari</strong>, ou hospede a pasta grátis no <strong>Netlify Drop / GitHub Pages</strong> e envie o link no WhatsApp!</p></div></div>
+  <div id="game-shell">
+    <!-- Canvas Principal -->
+    <canvas id="game-canvas" aria-label="Área do jogo Super Flap Bros"></canvas>
+
+    <!-- HUD em Jogo -->
+    <header id="hud" class="hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-card" id="hud-p1">
+          <span class="hud-label" id="hud-p1-name">P1</span>
+          <span class="hud-value" id="hud-p1-score">0</span>
+        </div>
+
+        <div class="hud-center">
+          <div class="level-pill" id="hud-level">NÍVEL 1</div>
+          <div class="inverted-pill hidden" id="hud-inverted">🌀 INVERTIDO: <span id="hud-inverted-time">20.0</span>s</div>
+          <div class="best-pill">RECORDE: <span id="hud-best">0</span></div>
+        </div>
+
+        <div class="hud-card hidden" id="hud-p2">
+          <span class="hud-label" id="hud-p2-name">P2</span>
+          <span class="hud-value" id="hud-p2-score">0</span>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" id="btn-mute" class="icon-btn" title="Som" aria-label="Alternar som">🔊</button>
+          <button type="button" id="btn-pause" class="icon-btn" title="Menu" aria-label="Voltar ao menu">⏸</button>
+        </div>
+      </div>
+
+      
+
+      <!-- Botões de Manobras Especiais (Toque iOS/Android e Mouse) -->
+      <div id="touch-tricks" class="touch-tricks">
+        <button type="button" id="btn-trick-mortal" class="trick-btn mortal-btn" aria-label="Dar Mortal">
+          🤸 MORTAL
+        </button>
+        <button type="button" id="btn-trick-spiral" class="trick-btn spiral-btn" aria-label="Dar Giro em Espiral">
+          🌀 ESPIRAL
+        </button>
+      </div>
+
+      <!-- Dica de controle na parte inferior -->
+      <div id="touch-hints" class="touch-hints">
+        <div id="hint-single" class="hint-pill">SEGURE A TELA P/ CARREGAR • SOLTE P/ PULAR</div>
+        <div id="hint-dual" class="hint-dual hidden">
+          <div class="hint-zone p1-zone">◀ LADO ESQ: <span id="hint-p1-name">P1</span> (W / Espaço)</div>
+          <div class="hint-zone p2-zone">LADO DIR: <span id="hint-p2-name">P2</span> (▲ / Enter) ▶</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast de Novo Nível / Skin -->
+    <div id="level-toast" class="level-toast hidden" role="status">
+      <div class="toast-title" id="toast-title">NÍVEL 2!</div>
+      <div class="toast-sub" id="toast-sub">Nova Skin Desbloqueada!</div>
+    </div>
+
+    <!-- Tela 1: História Introdutória -->
+    <section id="story-screen" class="overlay-screen">
+      <div class="mario-panel story-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="story-badge">ERA UMA VEZ NO REINO DOS CANOS...</div>
+        <h1 class="pixel-title">SUPER FLAP BROS</h1>
+
+        <div class="story-scene" aria-hidden="true">
+          <div class="scene-bird">🐱</div>
+          <div class="scene-arrow">💨</div>
+          <div class="scene-cone">🚧</div>
+          <div class="scene-platform">🏰</div>
+        </div>
+
+        <div class="story-text-box">
+          <p id="story-paragraph">
+            O temível Rei Bowser espalhou <strong>Cones Mágicos</strong> por todas as pontes do Reino!
+            Nosso <strong>gatinho herói</strong> precisa usar suas patinhas ágeis para dar
+            <strong>super pulos carregados</strong> de plataforma em plataforma.
+          </p>
+          <p class="story-tip">
+            🎯 <strong>Segure</strong> na tela para dosar a força do pulo e <strong>solte</strong> na hora certa!
+            Use os botões <strong>🤸 MORTAL</strong> e <strong>🌀 ESPIRAL</strong> (ou <strong>Espaço + H / J</strong> no PC) para fazer manobras incríveis!
+          </p>
+        </div>
+
+        <button type="button" id="btn-story-next" class="mario-btn primary-btn">
+          CONTINUAR ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- Tela 2: Menu Principal / Cadastro / Modo / Skins -->
+    <section id="menu-screen" class="overlay-screen hidden">
+      <div class="mario-panel menu-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="menu-header">
+          <button type="button" id="btn-show-story" class="mini-btn" title="Ver História">📖 História</button>
+          <div class="record-banner">
+            🏆 RECORDE: <strong id="menu-best-name">---</strong> (<span id="menu-best-score">0</span>)
+          </div>
+          <button type="button" id="btn-menu-mute" class="mini-btn" title="Som">🔊</button>
+        </div>
+
+        <h1 class="pixel-title small">SUPER FLAP BROS</h1>
+
+        <!-- Seletor de Modo -->
+        <div class="mode-selector" role="group" aria-label="Modo de Jogo">
+          <button type="button" class="mode-btn active" data-mode="single" id="btn-mode-single">
+            👤 1 JOGADOR
+          </button>
+          <button type="button" class="mode-btn" data-mode="dual" id="btn-mode-dual">
+            👥 2 JOGADORES
+          </button>
+        </div>
+
+        <!-- Nomes de Usuário -->
+        <div class="inputs-grid">
+          <div class="input-group">
+            <label for="username-input" id="label-p1">SEU NOME:</label>
+            <input type="text" id="username-input" maxlength="14" placeholder="Ex: MarioBr" autocomplete="nickname">
+          </div>
+          <div class="input-group hidden" id="p2-input-group">
+            <label for="p2-username-input">JOGADOR 2:</label>
+            <input type="text" id="p2-username-input" maxlength="14" placeholder="Ex: LuigiBr" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Seletor de Skins -->
+        <div class="skins-section">
+          <div class="section-label">SKINS (DESBLOQUEIE SUBINDO DE NÍVEL):</div>
+          <div id="skin-list" class="skin-list"></div>
+        </div>
+
+        <button type="button" id="btn-start-game" class="mario-btn primary-btn big-play">
+          ▶ JOGAR AGORA
+        </button>
+
+        
+
+        <p class="compat-note">
+          📱 Compatível com Android &amp; iOS (Toque) • 💻 PC (Espaço / Mouse)
+        </p>
+      </div>
+    </section>
+
+    <!-- Tela 3: Game Over -->
+    <section id="gameover-screen" class="overlay-screen hidden">
+      <div class="mario-panel gameover-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="gameover-badge" id="gameover-badge">FIM DE JOGO!</div>
+        <h2 class="pixel-title gameover-title" id="gameover-reason">VOCÊ CAIU!</h2>
+
+        <div class="scoreboard-box">
+          <div class="score-row">
+            <span id="go-p1-label">PONTUAÇÃO:</span>
+            <strong id="go-p1-score">0</strong>
+          </div>
+          <div class="score-row hidden" id="go-p2-row">
+            <span id="go-p2-label">JOGADOR 2:</span>
+            <strong id="go-p2-score">0</strong>
+          </div>
+          <div class="score-row highlight">
+            <span>MAIOR RECORDE:</span>
+            <strong id="go-best-score">0</strong>
+          </div>
+          <div id="go-new-record" class="new-record-tag hidden">🎉 NOVO RECORDE SALVO!</div>
+        </div>
+
+        <div class="gameover-actions">
+          <button type="button" id="btn-restart" class="mario-btn primary-btn">
+            🔄 RECOMEÇAR
+          </button>
+          <button type="button" id="btn-back-menu" class="mario-btn secondary-btn">
+            🏠 MENU
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+/**
+ * Retro 8-bit Web Audio synthesizer with iOS/Android unlock support.
+ */
+window.GameAudio = (() => {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      ctx = new AudioCtx();
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function unlock() {
+    const c = ensureContext();
+    if (!c) return;
+    try {
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      gain.gain.value = 0.0001;
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(0);
+      osc.stop(c.currentTime + 0.01);
+    } catch (_) {}
+  }
+
+  function playTone(freqStart, freqEnd, duration, type = 'square', vol = 0.12, delay = 0) {
+    const c = ensureContext();
+    if (!c || muted) return;
+
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqStart, now);
+    if (freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+    }
+
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.01);
+  }
+
+  function playJump(chargeRatio = 0.5) {
+    const base = 240 + chargeRatio * 180;
+    playTone(base, base * 2.1, 0.16, 'square', 0.1);
+  }
+
+  function playLand() {
+    playTone(160, 95, 0.06, 'triangle', 0.09);
+  }
+
+  function playCoin() {
+    playTone(987.77, 987.77, 0.07, 'square', 0.09, 0);
+    playTone(1318.51, 1318.51, 0.22, 'square', 0.09, 0.07);
+  }
+
+  function playLevelUp() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => {
+      playTone(n, n, 0.12, 'square', 0.1, i * 0.09);
+    });
+  }
+
+  function playHit() {
+    playTone(220, 65, 0.22, 'sawtooth', 0.14);
+  }
+
+  function playGameOver() {
+    const notes = [392, 349.23, 329.63, 261.63];
+    notes.forEach((n, i) => {
+      playTone(n, n * 0.92, 0.18, 'triangle', 0.14, i * 0.15);
+    });
+  }
+
+  function setMuted(val) {
+    muted = Boolean(val);
+  }
+
+  function isMuted() {
+    return muted;
+  }
+
+  return {
+    unlock,
+    playJump,
+    playLand,
+    playCoin,
+    playLevelUp,
+    playHit,
+    playGameOver,
+    setMuted,
+    isMuted
+  };
+})();
+
+</script>
+  <script>
+/**
+ * Mario-inspired procedural textures, backgrounds, obstacles, and unlockable skins.
+ */
+window.GameTextures = (() => {
+  const SKINS = [
+    {
+      id: 'mario',
+      name: 'Mario',
+      reqLevel: 1,
+      reqScore: 0,
+      emoji: 'M',
+      capColor: '#e52521',
+      capBadge: 'M',
+      bodyColor: '#fbd000',
+      bellyColor: '#2563eb',
+      wingColor: '#f59e0b',
+      trailColor: 'rgba(255, 255, 255, 0.55)'
+    },
+    {
+      id: 'luigi',
+      name: 'Luigi',
+      reqLevel: 2,
+      reqScore: 10,
+      emoji: '💚',
+      capColor: '#43b047',
+      capBadge: 'L',
+      bodyColor: '#a3e635',
+      bellyColor: '#1d4ed8',
+      wingColor: '#22c55e',
+      trailColor: 'rgba(134, 239, 172, 0.65)'
+    },
+    {
+      id: 'fire',
+      name: 'Fogo',
+      reqLevel: 3,
+      reqScore: 50,
+      emoji: '🔥',
+      capColor: '#ffffff',
+      capBadge: '★',
+      bodyColor: '#ffedd5',
+      bellyColor: '#ef4444',
+      wingColor: '#f97316',
+      trailColor: 'rgba(249, 115, 22, 0.75)'
+    },
+    {
+      id: 'star',
+      name: 'Estrela',
+      reqLevel: 4,
+      reqScore: 100,
+      emoji: '⭐',
+      capColor: '#fde047',
+      capBadge: '✦',
+      bodyColor: '#fef08a',
+      bellyColor: '#f59e0b',
+      wingColor: '#eab308',
+      trailColor: 'rgba(253, 224, 71, 0.85)'
+    },
+    {
+      id: 'bowser',
+      name: 'Sombra',
+      reqLevel: 5,
+      reqScore: 150,
+      emoji: '👑',
+      capColor: '#581c87',
+      capBadge: '♛',
+      bodyColor: '#7e22ce',
+      bellyColor: '#dc2626',
+      wingColor: '#a855f7',
+      trailColor: 'rgba(192, 132, 252, 0.75)'
+    }
+  ];
+
+  const LEVEL_THEMES = [
+    { top: '#5c94fc', bottom: '#93c5fd', hill: '#43b047', hillDark: '#2f8a33' },
+    { top: '#3b82f6', bottom: '#bae6fd', hill: '#22c55e', hillDark: '#15803d' },
+    { top: '#ea580c', bottom: '#fdba74', hill: '#b45309', hillDark: '#78350f' },
+    { top: '#312e81', bottom: '#6366f1', hill: '#4338ca', hillDark: '#1e1b4b' },
+    { top: '#1e1b4b', bottom: '#7f1d1d', hill: '#450a0a', hillDark: '#280505' }
+  ];
+
+  function drawBackground(ctx, w, h, scrollX, level, invertedMode = false) {
+    const theme = invertedMode
+      ? { top: '#3b0764', bottom: '#9333ea', hill: '#6b21a8', hillDark: '#4c1d95' }
+      : LEVEL_THEMES[Math.min(level - 1, LEVEL_THEMES.length - 1)];
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, theme.top);
+    grad.addColorStop(1, theme.bottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Stars at higher levels or inverted mode
+    if (level >= 4 || invertedMode) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      for (let i = 0; i < 24; i++) {
+        const sx = ((i * 97 - scrollX * 0.08) % w + w) % w;
+        const sy = (i * 53) % (h * 0.55);
+        ctx.fillRect(sx, sy, 3, 3);
+      }
+    }
+
+    // Distant Mario-style hills
+    const hillSpan = 320;
+    const hillOffset = -(scrollX * 0.2) % hillSpan;
+    for (let x = hillOffset - hillSpan; x < w + hillSpan; x += hillSpan) {
+      ctx.fillStyle = theme.hillDark;
+      ctx.beginPath();
+      ctx.arc(x + 90, h, 95, Math.PI, 0);
+      ctx.fill();
+
+      ctx.fillStyle = theme.hill;
+      ctx.beginPath();
+      ctx.arc(x + 220, h, 72, Math.PI, 0);
+      ctx.fill();
+
+      // Cute Mario hill eyes
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(x + 76, h - 42, 4, 12);
+      ctx.fillRect(x + 92, h - 42, 4, 12);
+    }
+
+    // Fluffy pixel clouds (integer index prevents floating-point y-flicker)
+    const cloudSpan = 280;
+    const cloudScroll = scrollX * 0.35;
+    const firstCloudIdx = Math.floor(cloudScroll / cloudSpan) - 1;
+    const lastCloudIdx = Math.ceil((cloudScroll + w) / cloudSpan) + 1;
+    for (let i = firstCloudIdx; i <= lastCloudIdx; i++) {
+      const cx = i * cloudSpan - cloudScroll + 60;
+      const cy = 58 + (((i % 3) + 3) % 3) * 32;
+      drawCloud(ctx, cx, cy);
+    }
+  }
+
+  function drawCloud(ctx, x, y) {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.arc(x + 18, y - 6, 20, 0, Math.PI * 2);
+    ctx.arc(x + 38, y, 16, 0, Math.PI * 2);
+    ctx.rect(x, y, 38, 16);
+    ctx.fill();
+  }
+
+  function drawPlatform(ctx, p) {
+    const { x, y, w, h, hasQuestion, inverted } = p;
+    const brickSize = 24;
+
+    // Main brick body
+    ctx.fillStyle = inverted ? '#7e22ce' : '#c84c0c';
+    ctx.fillRect(x, inverted ? y : y + 12, w, h - 12);
+
+    // Brick mortar pattern
+    ctx.strokeStyle = inverted ? '#4c1d95' : '#7c2d12';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const startBrickY = inverted ? y : y + 12;
+    for (let row = 0; row * brickSize < h - 12; row++) {
+      const ry = startBrickY + row * brickSize;
+      ctx.moveTo(x, ry);
+      ctx.lineTo(x + w, ry);
+      const offset = (row % 2) * (brickSize / 2);
+      for (let col = offset; col < w; col += brickSize) {
+        ctx.moveTo(x + col, ry);
+        ctx.lineTo(x + col, Math.min(ry + brickSize, startBrickY + h - 12));
+      }
+    }
+    ctx.stroke();
+
+    // Optional Mario "?" block embedded in the middle
+    if (hasQuestion && w >= 72 && h >= 48) {
+      const qx = x + Math.floor(w / 2) - 12;
+      const qy = inverted ? y + h - 40 : y + 16;
+      ctx.fillStyle = '#fbd000';
+      ctx.fillRect(qx, qy, 24, 24);
+      ctx.strokeStyle = '#3a1f0d';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(qx, qy, 24, 24);
+      ctx.fillStyle = '#7c2d12';
+      ctx.font = 'bold 15px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('?', qx + 12, qy + 13);
+    }
+
+    // Lush Mario green grass (top for normal, bottom for inverted ceiling platforms)
+    const grassY = inverted ? y + h - 14 : y;
+    ctx.fillStyle = inverted ? '#2dd4bf' : '#43b047';
+    ctx.fillRect(x - 2, grassY, w + 4, 14);
+    ctx.fillStyle = inverted ? '#99f6e4' : '#74e378';
+    ctx.fillRect(x - 2, inverted ? grassY + 10 : grassY, w + 4, 4);
+
+    // Grass border
+    ctx.strokeStyle = inverted ? '#115e59' : '#1b541d';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x - 2, grassY, w + 4, 14);
+    ctx.strokeStyle = '#3a1f0d';
+    ctx.strokeRect(x, startBrickY, w, h - 14);
+  }
+
+  function drawCone(ctx, cone) {
+    const { x, y, w, h, inverted } = cone;
+
+    ctx.save();
+    if (inverted) {
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.scale(1, -1);
+      ctx.translate(-(x + w / 2), -(y + h / 2));
+    }
+
+    // Base pipe collar (Mario warp pipe style)
+    const baseH = Math.min(16, h * 0.25);
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(x - 3, y + h - baseH, w + 6, baseH);
+    ctx.fillStyle = '#86efac';
+    ctx.fillRect(x + 2, y + h - baseH + 2, 6, baseH - 4);
+    ctx.strokeStyle = '#14532d';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x - 3, y + h - baseH, w + 6, baseH);
+
+    // Hazard cone body (orange/red + white Mario stripes)
+    const topX = x + w / 2;
+    const topY = y;
+    const botY = y + h - baseH;
+
+    ctx.beginPath();
+    ctx.moveTo(topX, topY);
+    ctx.lineTo(x + w - 2, botY);
+    ctx.lineTo(x + 2, botY);
+    ctx.closePath();
+    ctx.fillStyle = '#f97316';
+    ctx.fill();
+
+    // Clip stripes inside cone
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = '#ffffff';
+    const stripeH = (botY - topY) * 0.18;
+    ctx.fillRect(x, topY + (botY - topY) * 0.28, w, stripeH);
+    ctx.fillRect(x, topY + (botY - topY) * 0.62, w, stripeH);
+
+    // Shading on right side
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+    ctx.fillRect(topX + 2, topY, w / 2, botY - topY);
+    ctx.restore();
+
+    // Outline
+    ctx.beginPath();
+    ctx.moveTo(topX, topY);
+    ctx.lineTo(x + w - 2, botY);
+    ctx.lineTo(x + 2, botY);
+    ctx.closePath();
+    ctx.strokeStyle = '#3a1f0d';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawCoin(ctx, coin, time) {
+    if (coin.collected) return;
+    const pulse = Math.abs(Math.sin(time * 5 + coin.x * 0.05));
+    const rx = Math.max(4, 11 * pulse);
+    const ry = 13;
+
+    ctx.save();
+    ctx.translate(coin.x, coin.y);
+    ctx.fillStyle = '#fbd000';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#92400e';
+    ctx.stroke();
+
+    if (rx > 6) {
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-1.5, -6, 3, 12);
+    }
+    ctx.restore();
+  }
+
+  function drawCatLeg(ctx, hipX, hipY, kneeAngle, pawAngle, len1, len2, fill, stroke) {
+    const kx = hipX + Math.sin(kneeAngle) * len1;
+    const ky = hipY + Math.cos(kneeAngle) * len1;
+    const px = kx + Math.sin(kneeAngle + pawAngle) * len2;
+    const py = ky + Math.cos(kneeAngle + pawAngle) * len2;
+
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(kx, ky);
+    ctx.lineTo(px, py);
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+    ctx.lineWidth = 3.8;
+    ctx.strokeStyle = fill;
+    ctx.stroke();
+
+    // Cute rounded paw
+    ctx.beginPath();
+    ctx.ellipse(px + 1.5, py, 3.6, 2.4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+
+  function drawBird(ctx, bird, skin, time, label, gravityDir = 1) {
+    ctx.save();
+    ctx.translate(bird.x, bird.y);
+    if (gravityDir === -1) {
+      ctx.scale(1, -1);
+    }
+
+    const r = bird.radius; // 18px: paws sit at y = +r when grounded
+    let bodyTilt = 0;
+    let bodyStretchX = 1;
+    let bodyStretchY = 1;
+    let crouchY = 0;
+    let spiralPhase = 0;
+
+    // Determine realistic feline posture & limb angles
+    let backLegA = 0, backKneeA = 0;
+    let backLegB = 0, backKneeB = 0;
+    let frontLegA = 0, frontKneeA = 0;
+    let frontLegB = 0, frontKneeB = 0;
+
+    if (bird.charging) {
+      // Crouched predator pounce stance
+      const c = bird.chargeRatio;
+      crouchY = c * 6;
+      bodyTilt = -0.18 * c;
+      bodyStretchX = 1 + c * 0.14;
+      bodyStretchY = 1 - c * 0.16;
+      backLegA = -0.85 * c - 0.2; backKneeA = 1.35 * c + 0.35;
+      backLegB = -0.75 * c - 0.1; backKneeB = 1.25 * c + 0.3;
+      frontLegA = 0.55 * c + 0.15; frontKneeA = -0.65 * c - 0.2;
+      frontLegB = 0.45 * c + 0.1; frontKneeB = -0.55 * c - 0.15;
+    } else if (bird.onGround) {
+      // Realistic feline run / gallop cycle
+      const run = time * 17;
+      const s1 = Math.sin(run);
+      const s2 = Math.sin(run + Math.PI * 0.85);
+      crouchY = Math.abs(Math.cos(run)) * -1.8;
+      bodyTilt = Math.cos(run) * 0.08;
+      backLegA = s1 * 0.65 - 0.15; backKneeA = Math.max(0.1, -s1 * 0.6 + 0.35);
+      backLegB = -s1 * 0.65 - 0.15; backKneeB = Math.max(0.1, s1 * 0.6 + 0.35);
+      frontLegA = s2 * 0.65 + 0.12; frontKneeA = Math.min(-0.1, -s2 * 0.5 - 0.25);
+      frontLegB = -s2 * 0.65 + 0.12; frontKneeB = Math.min(-0.1, s2 * 0.5 - 0.25);
+    } else if (bird.trick === 'mortal') {
+      // Realistic tucked somersault (limbs tuck tight at start, extend for landing)
+      const spinProgress = Math.min(1, Math.abs(bird.trickAngle) / (Math.PI * 2));
+      const tuck = Math.sin(Math.min(1, spinProgress * 1.15) * Math.PI);
+      bodyTilt = bird.trickAngle;
+      backLegA = -1.1 * tuck - 0.2; backKneeA = 1.6 * tuck + 0.3;
+      backLegB = -1.0 * tuck - 0.2; backKneeB = 1.5 * tuck + 0.3;
+      frontLegA = 1.0 * tuck + 0.2; frontKneeA = -1.5 * tuck - 0.3;
+      frontLegB = 0.9 * tuck + 0.2; frontKneeB = -1.4 * tuck - 0.3;
+    } else if (bird.trick === 'spiral') {
+      // Realistic extended corkscrew spiral along jump axis
+      spiralPhase = bird.trickAngle;
+      bodyTilt = Math.max(-0.4, Math.min(0.45, (bird.vy * gravityDir) / 700));
+      bodyStretchX = 1.16;
+      bodyStretchY = Math.cos(spiralPhase * 1.6);
+      if (Math.abs(bodyStretchY) < 0.28) bodyStretchY = bodyStretchY < 0 ? -0.28 : 0.28;
+      backLegA = -0.85; backKneeA = 0.25;
+      backLegB = -0.7; backKneeB = 0.2;
+      frontLegA = 0.85; frontKneeA = -0.2;
+      frontLegB = 0.7; frontKneeB = -0.15;
+    } else {
+      // Airborne leap / landing preparation
+      const vNorm = Math.max(-1, Math.min(1, (bird.vy * gravityDir) / 550));
+      bodyTilt = vNorm * 0.42;
+      if (vNorm < 0) {
+        // Rising leap: stretched feline body
+        backLegA = -0.75; backKneeA = 0.25;
+        backLegB = -0.55; backKneeB = 0.3;
+        frontLegA = 0.7; frontKneeA = -0.25;
+        frontLegB = 0.5; frontKneeB = -0.2;
+      } else {
+        // Falling: cat righting reflex extending all 4 paws down for landing
+        backLegA = -0.15; backKneeA = 0.35;
+        backLegB = 0.1; backKneeB = 0.25;
+        frontLegA = 0.25; frontKneeA = -0.2;
+        frontLegB = 0.05; frontKneeB = -0.15;
+      }
+    }
+
+    ctx.translate(0, crouchY);
+    ctx.rotate(bodyTilt);
+    ctx.scale(bodyStretchX, bodyStretchY);
+
+    // Star aura for Star skin
+    if (skin.id === 'star') {
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 7 + Math.sin(time * 10) * 2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.30)';
+      ctx.fill();
+    }
+
+    const legLen1 = 7.5;
+    const legLen2 = 7.5 - crouchY * 0.35;
+
+    // Far-side legs (drawn behind torso for depth)
+    drawCatLeg(ctx, -9, 5, backLegB, backKneeB, legLen1, legLen2, skin.wingColor, '#22140c');
+    drawCatLeg(ctx, 8, 5, frontLegB, frontKneeB, legLen1, legLen2, skin.wingColor, '#22140c');
+
+    // Articulated S-curve cat tail
+    const tailBaseWave = Math.sin(time * (bird.charging ? 14 : 9)) * 5;
+    const tailTipWave = Math.cos(time * 11) * 6;
+    ctx.beginPath();
+    ctx.moveTo(-13, 1);
+    ctx.bezierCurveTo(-24, -4 + tailBaseWave, -28, -14 + tailTipWave, -22, -19 + tailTipWave);
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#22140c';
+    ctx.stroke();
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = skin.bodyColor;
+    ctx.stroke();
+
+    // Elongated agile feline torso
+    ctx.beginPath();
+    ctx.ellipse(-1, 2, 14, 9.5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = skin.bodyColor;
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#22140c';
+    ctx.stroke();
+
+    // Overalls belly patch on torso
+    ctx.beginPath();
+    ctx.ellipse(0, 5.5, 9.5, 5.2, 0, 0, Math.PI);
+    ctx.fillStyle = skin.bellyColor;
+    ctx.fill();
+
+    // Near-side legs (drawn in front of torso)
+    drawCatLeg(ctx, -8, 6, backLegA, backKneeA, legLen1, legLen2, skin.bodyColor, '#22140c');
+    drawCatLeg(ctx, 9, 6, frontLegA, frontKneeA, legLen1, legLen2, skin.bodyColor, '#22140c');
+
+    // Cat Head (positioned forward-up)
+    ctx.save();
+    ctx.translate(10, -7);
+
+    // Pointy Cat Ears
+    ctx.fillStyle = skin.bodyColor;
+    ctx.strokeStyle = '#22140c';
+    ctx.lineWidth = 2;
+    // Back ear
+    ctx.beginPath();
+    ctx.moveTo(-6, -6);
+    ctx.lineTo(-9, -18);
+    ctx.lineTo(1, -9);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Front ear
+    ctx.beginPath();
+    ctx.moveTo(2, -9);
+    ctx.lineTo(9, -18);
+    ctx.lineTo(10, -6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Inner pink ear
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath();
+    ctx.moveTo(-5, -8);
+    ctx.lineTo(-7, -14);
+    ctx.lineTo(0, -9);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head circle
+    ctx.beginPath();
+    ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+    ctx.fillStyle = skin.bodyColor;
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#22140c';
+    ctx.stroke();
+
+    // Cat Eyes
+    ctx.beginPath();
+    ctx.arc(2, -1.5, 3, 0, Math.PI * 2);
+    ctx.arc(8.2, -1.5, 2.7, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(2.8, -1.5, 1.4, 0, Math.PI * 2);
+    ctx.arc(8.8, -1.5, 1.3, 0, Math.PI * 2);
+    ctx.fillStyle = '#111827';
+    ctx.fill();
+
+    // Pink Nose & Whiskers
+    ctx.beginPath();
+    ctx.moveTo(4.5, 2);
+    ctx.lineTo(7.8, 2);
+    ctx.lineTo(6.1, 4.4);
+    ctx.closePath();
+    ctx.fillStyle = '#f43f5e';
+    ctx.fill();
+
+    ctx.strokeStyle = '#22140c';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(9, 2); ctx.lineTo(15, 0.5);
+    ctx.moveTo(9, 3.8); ctx.lineTo(15, 4.8);
+    ctx.moveTo(2, 2.8); ctx.lineTo(-4, 2);
+    ctx.moveTo(2, 4.2); ctx.lineTo(-4, 5);
+    ctx.stroke();
+
+    // Mario-style Cap on Cat's head
+    ctx.beginPath();
+    ctx.arc(-1, -5, 9.5, Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = skin.capColor;
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = '#22140c';
+    ctx.stroke();
+
+    ctx.fillStyle = skin.capColor;
+    ctx.fillRect(1, -6.5, 11, 3.2);
+    ctx.strokeRect(1, -6.5, 11, 3.2);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(1, -9.5, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = skin.capColor === '#ffffff' ? '#ef4444' : skin.capColor;
+    ctx.font = 'bold 7px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(skin.capBadge, 1, -9);
+
+    ctx.restore(); // end Head
+    ctx.restore(); // end Bird
+
+    // Player tag in Dual Mode
+    if (label) {
+      ctx.save();
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(0,0,0,0.65)';
+      ctx.fillRect(bird.x - 16, bird.y - bird.radius - 26, 32, 15);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, bird.x, bird.y - bird.radius - 15);
+      ctx.restore();
+    }
+  }
+
+  return {
+    SKINS,
+    drawBackground,
+    drawPlatform,
+    drawCone,
+    drawCoin,
+    drawBird
+  };
+})();
+
+</script>
+  <script>
+var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'super_flap_bros_prod_v1';
+  const GRAVITY = 1520;
+  const MIN_JUMP_VY = 370;
+  const MAX_JUMP_VY = 830;
+  const MAX_CHARGE_TIME = 0.72;
+
+  const { SKINS, drawBackground, drawPlatform, drawCone, drawCoin, drawBird } = window.GameTextures;
+  const Audio = window.GameAudio;
+
+  // DOM Elements
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const storyScreen = document.getElementById('story-screen');
+  const menuScreen = document.getElementById('menu-screen');
+  const gameoverScreen = document.getElementById('gameover-screen');
+  const hud = document.getElementById('hud');
+
+  const btnStoryNext = document.getElementById('btn-story-next');
+  const btnShowStory = document.getElementById('btn-show-story');
+  const btnStartGame = document.getElementById('btn-start-game');
+  const btnRestart = document.getElementById('btn-restart');
+  const btnBackMenu = document.getElementById('btn-back-menu');
+  const btnPause = document.getElementById('btn-pause');
+  const btnMute = document.getElementById('btn-mute');
+  const btnMenuMute = document.getElementById('btn-menu-mute');
+
+  const btnModeSingle = document.getElementById('btn-mode-single');
+  const btnModeDual = document.getElementById('btn-mode-dual');
+  const inputsGrid = document.querySelector('.inputs-grid');
+  const p2InputGroup = document.getElementById('p2-input-group');
+  const usernameInput = document.getElementById('username-input');
+  const p2UsernameInput = document.getElementById('p2-username-input');
+  const skinListEl = document.getElementById('skin-list');
+
+  const menuBestName = document.getElementById('menu-best-name');
+  const menuBestScore = document.getElementById('menu-best-score');
+
+  const hudP1Name = document.getElementById('hud-p1-name');
+  const hudP1Score = document.getElementById('hud-p1-score');
+  const hudP2Card = document.getElementById('hud-p2');
+  const hudP2Name = document.getElementById('hud-p2-name');
+  const hudP2Score = document.getElementById('hud-p2-score');
+  const hudLevel = document.getElementById('hud-level');
+  const hudInverted = document.getElementById('hud-inverted');
+  const hudInvertedTime = document.getElementById('hud-inverted-time');
+  const hudBest = document.getElementById('hud-best');
+  
+  const hintSingle = document.getElementById('hint-single');
+  const hintDual = document.getElementById('hint-dual');
+  const hintP1Name = document.getElementById('hint-p1-name');
+  const hintP2Name = document.getElementById('hint-p2-name');
+  const btnTrickMortal = document.getElementById('btn-trick-mortal');
+  const btnTrickSpiral = document.getElementById('btn-trick-spiral');
+
+  const levelToast = document.getElementById('level-toast');
+  const toastTitle = document.getElementById('toast-title');
+  const toastSub = document.getElementById('toast-sub');
+
+  const goBadge = document.getElementById('gameover-badge');
+  const goReason = document.getElementById('gameover-reason');
+  const goP1Label = document.getElementById('go-p1-label');
+  const goP1Score = document.getElementById('go-p1-score');
+  const goP2Row = document.getElementById('go-p2-row');
+  const goP2Label = document.getElementById('go-p2-label');
+  const goP2Score = document.getElementById('go-p2-score');
+  const goBestScore = document.getElementById('go-best-score');
+  const goNewRecord = document.getElementById('go-new-record');
+
+  // Persistent Save State
+  let saveData = loadSave();
+
+  function loadSave() {
+    const defaults = {
+      username: '',
+      p2Username: 'Luigi',
+      bestScore: 0,
+      bestPlayer: '---',
+      unlockedLevel: 1,
+      selectedSkinId: 'mario',
+      seenStory: false,
+      muted: false
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaults;
+      return { ...defaults, ...JSON.parse(raw) };
+    } catch (_) {
+      return defaults;
+    }
+  }
+
+  function persistSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+    } catch (_) {}
+  }
+
+  // Runtime State
+  let mode = 'single'; // 'single' | 'dual'
+  let gameState = 'menu'; // 'story' | 'menu' | 'playing' | 'gameover'
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  let scrollX = 0;
+  let scrollSpeed = 155;
+  let currentLevel = 1;
+  let platformCount = 0;
+  let invertedMode = false;
+  let invertedTimer = 0;
+  let invertedEndTime = 0;
+  let invertedTier = 0;
+  let nextInvertedAt = 100;
+  let platforms = [];
+  let cones = [];
+  let coins = [];
+  let particles = [];
+  let players = [];
+  let lastTime = 0;
+  let elapsedTime = 0;
+  let toastTimer = null;
+  const activePointers = new Map(); // pointerId -> playerIndex (0 or 1)
+
+  // Resize & HiDPI Canvas setup
+  function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  // Level calculation following PA: 0 (Lvl 1), 10 (Lvl 2), 50 (Lvl 3), 100 (Lvl 4), 150 (Lvl 5), 200...
+  function getLevelForScore(score) {
+    if (score < 10) return 1;
+    if (score < 50) return 2;
+    return 2 + Math.floor(score / 50);
+  }
+
+  function getSkinById(id) {
+    return SKINS.find((s) => s.id === id) || SKINS[0];
+  }
+
+  function getSkinForLevel(lvl) {
+    return SKINS[Math.min(lvl - 1, SKINS.length - 1)];
+  }
+
+  // UI Sync
+  function syncMuteUI() {
+    const icon = saveData.muted ? '🔇' : '🔊';
+    btnMute.textContent = icon;
+    btnMenuMute.textContent = icon;
+    Audio.setMuted(saveData.muted);
+  }
+
+  function toggleMute() {
+    Audio.unlock();
+    saveData.muted = !saveData.muted;
+    persistSave();
+    syncMuteUI();
+  }
+
+  function renderSkinSelector() {
+    skinListEl.innerHTML = '';
+    SKINS.forEach((skin) => {
+      const unlocked = saveData.unlockedLevel >= skin.reqLevel;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'skin-card';
+      if (!unlocked) card.classList.add('locked');
+      if (saveData.selectedSkinId === skin.id && unlocked) card.classList.add('selected');
+
+      card.innerHTML = `
+        <div class="skin-swatch" style="background:${skin.capColor}; color:#fff;">${unlocked ? skin.emoji : '🔒'}</div>
+        <div class="skin-name">${skin.name}</div>
+        <div class="skin-req">${unlocked ? 'Livre' : 'Nív ' + skin.reqLevel}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        if (!unlocked) return;
+        saveData.selectedSkinId = skin.id;
+        persistSave();
+        renderSkinSelector();
+      });
+
+      skinListEl.appendChild(card);
+    });
+  }
+
+  
+
+  function syncMenuUI() {
+    usernameInput.value = saveData.username;
+    p2UsernameInput.value = saveData.p2Username || 'Luigi';
+    menuBestName.textContent = saveData.bestPlayer || '---';
+    menuBestScore.textContent = saveData.bestScore;
+    syncMuteUI();
+    renderSkinSelector();
+  }
+
+  function setMode(newMode) {
+    mode = newMode;
+    btnModeSingle.classList.toggle('active', mode === 'single');
+    btnModeDual.classList.toggle('active', mode === 'dual');
+    p2InputGroup.classList.toggle('hidden', mode === 'single');
+    inputsGrid.classList.toggle('dual', mode === 'dual');
+  }
+
+  // Show screens
+  function showScreen(screenName) {
+    gameState = screenName;
+    storyScreen.classList.toggle('hidden', screenName !== 'story');
+    menuScreen.classList.toggle('hidden', screenName !== 'menu');
+    gameoverScreen.classList.toggle('hidden', screenName !== 'gameover');
+    hud.classList.toggle('hidden', screenName !== 'playing');
+  }
+
+  function showToast(title, sub) {
+    toastTitle.textContent = title;
+    toastSub.textContent = sub;
+    levelToast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      levelToast.classList.add('hidden');
+    }, 2800);
+  }
+
+  function showLevelToast(lvl, skin) {
+    showToast(`NÍVEL ${lvl}!`, `Skin "${skin.name}" Desbloqueada! ${skin.emoji}`);
+  }
+
+  // World Generation
+  function createPlatform(x, y, w, inverted = false, customH = null) {
+    const h = customH !== null
+      ? customH
+      : (inverted ? Math.max(80, y) : Math.max(90, height - y + 40));
+    return {
+      id: Math.random(),
+      number: platformCount,
+      x,
+      y: inverted ? 0 : y,
+      w,
+      h,
+      inverted,
+      hasQuestion: Math.random() < 0.45,
+      scoredBy: new Set()
+    };
+  }
+
+  function getPlatSurfaceY(plat) {
+    return plat.inverted ? plat.y + plat.h : plat.y;
+  }
+
+  function spawnNextPlatform() {
+    const last = platforms[platforms.length - 1];
+    platformCount += 1;
+    const isIntro = platformCount < 15;
+    const isInv = invertedMode;
+
+    const gap = isIntro
+      ? 55 + Math.random() * 40
+      : Math.min(155, 70 + Math.random() * (45 + currentLevel * 6) + (isInv ? (invertedTier - 1) * 10 : 0));
+
+    const platW = isIntro
+      ? 210 + Math.random() * 60
+      : Math.max(125, (250 - currentLevel * 10 - (isInv ? (invertedTier - 1) * 15 : 0)) + (Math.random() * 55 - 15));
+
+    const lastSurface = getPlatSurfaceY(last);
+    let nextSurface;
+
+    if (isInv) {
+      const minSurface = Math.max(85, height * 0.16);
+      const maxSurface = Math.min(height - 190, height * 0.48);
+      const maxDelta = invertedTier === 1 ? 60 : Math.min(95, 60 + (invertedTier - 1) * 15);
+      const rawDelta = (Math.random() * 2 - 1) * maxDelta;
+      nextSurface = Math.max(minSurface, Math.min(maxSurface, lastSurface + rawDelta));
+    } else {
+      const minSurface = Math.max(155, height * 0.38);
+      const maxSurface = Math.min(height - 70, height * 0.82);
+      const maxStepUp = isIntro ? 75 : 110;
+      const maxStepDown = isIntro ? 85 : 130;
+      const rawDelta = (Math.random() * 2 - 1) * (isIntro ? 80 : Math.min(125, height * 0.22));
+      const deltaY = Math.max(-maxStepUp, Math.min(maxStepDown, rawDelta));
+      nextSurface = Math.max(minSurface, Math.min(maxSurface, lastSurface + deltaY));
+    }
+
+    const nextX = last.x + last.w + gap;
+    const plat = createPlatform(nextX, nextSurface, platW, isInv);
+    platforms.push(plat);
+
+    // No obstacles until platform 15
+    if (isIntro) {
+      if (Math.random() < 0.7) {
+        const coinOffset = isInv ? 48 : -48;
+        coins.push({
+          x: last.x + last.w + gap * 0.5,
+          y: (isInv ? Math.max(lastSurface, nextSurface) : Math.min(lastSurface, nextSurface)) + coinOffset,
+          collected: false
+        });
+      }
+      return;
+    }
+
+    // Place obstacles ONLY where the jump is easy and there is enough space to charge
+    const heightDiff = Math.abs(nextSurface - lastSurface);
+    const easyTransition = heightDiff <= 55;
+    const invConeBoost = isInv ? Math.min(0.28, (invertedTier - 1) * 0.1) : 0;
+    const coneChance = Math.min(0.85, 0.38 + (currentLevel - 1) * 0.06 + invConeBoost);
+    const coneRoll = Math.random();
+
+    if (easyTransition && platW >= (isInv && invertedTier >= 2 ? 190 : 230) && coneRoll < coneChance * 0.72) {
+      const coneH = 38 + Math.random() * 18;
+      const coneW = 34;
+      const coneX = nextX + platW * 0.64; // >= 147px runway before cone
+      cones.push({
+        x: coneX,
+        y: isInv ? nextSurface : nextSurface - coneH,
+        w: coneW,
+        h: coneH,
+        inverted: isInv
+      });
+
+      if (Math.random() < 0.75) {
+        coins.push({
+          x: coneX + coneW / 2,
+          y: isInv ? nextSurface + coneH + 38 : nextSurface - coneH - 38,
+          collected: false
+        });
+      }
+    } else if (!isInv && easyTransition && gap <= 115 && coneRoll < coneChance) {
+      const coneH = 40 + Math.random() * 14;
+      const coneW = 34;
+      const gapMidX = last.x + last.w + gap * 0.5 - coneW / 2;
+      const ceilingY = Math.min(lastSurface, nextSurface) - 115 - coneH;
+      if (ceilingY >= 64) {
+        cones.push({
+          x: gapMidX,
+          y: ceilingY,
+          w: coneW,
+          h: coneH,
+          inverted: true
+        });
+      }
+      coins.push({
+        x: gapMidX + coneW / 2,
+        y: Math.min(lastSurface, nextSurface) - 46,
+        collected: false
+      });
+    } else if (Math.random() < 0.65) {
+      const coinOffset = isInv ? 48 : -48;
+      coins.push({
+        x: last.x + last.w + gap * 0.5,
+        y: (isInv ? Math.max(lastSurface, nextSurface) : Math.min(lastSurface, nextSurface)) + coinOffset,
+        collected: false
+      });
+    }
+  }
+
+  function createPlayer(index, name, skin) {
+    const startPlat = platforms[0];
+    const anchorX = mode === 'dual'
+      ? Math.max(54, width * (index === 0 ? 0.24 : 0.15))
+      : Math.max(56, width * (width < 480 ? 0.20 : 0.24));
+
+    return {
+      index,
+      name,
+      skin,
+      x: anchorX,
+      y: startPlat.y - 18,
+      vy: 0,
+      radius: 18,
+      onGround: true,
+      coyoteTimer: 0,
+      charging: false,
+      chargeTime: 0,
+      chargeRatio: 0,
+      trick: null,       // null | 'mortal' | 'spiral'
+      queuedTrick: null, // queued while charging with Space+H / Space+J
+      trickAngle: 0,
+      score: 0,
+      alive: true,
+      deathReason: ''
+    };
+  }
+
+  function spawnParticles(x, y, color, count = 10) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 60 + Math.random() * 170;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 60,
+        life: 0.45 + Math.random() * 0.3,
+        maxLife: 0.75,
+        size: 3 + Math.random() * 4,
+        color
+      });
+    }
+  }
+
+  // Start / Reset Game
+  function startGame() {
+    Audio.unlock();
+
+    const p1Name = (usernameInput.value || '').trim() || 'Jogador 1';
+    const p2Name = (p2UsernameInput.value || '').trim() || 'Jogador 2';
+    saveData.username = p1Name;
+    saveData.p2Username = p2Name;
+    persistSave();
+
+    scrollX = 0;
+    currentLevel = 1;
+    platformCount = 1;
+    scrollSpeed = 155;
+    invertedMode = false;
+    invertedTimer = 0;
+    invertedEndTime = 0;
+    invertedTier = 0;
+    nextInvertedAt = 100;
+    hudInverted.classList.add('hidden');
+    platforms = [];
+    cones = [];
+    coins = [];
+    particles = [];
+    activePointers.clear();
+
+    // Starting extra-wide safe platform so player has plenty of space to charge the first jump
+    const startY = Math.min(height - 90, Math.max(220, height * 0.68));
+    platforms.push(createPlatform(10, startY, Math.max(380, width * 0.68)));
+    while (platforms[platforms.length - 1].x < width + 500) {
+      spawnNextPlatform();
+    }
+
+    const p1Skin = getSkinById(saveData.selectedSkinId);
+    const p2Skin = SKINS[1]; // Luigi for Player 2
+
+    players = [createPlayer(0, p1Name, p1Skin)];
+    if (mode === 'dual') {
+      players.push(createPlayer(1, p2Name, p2Skin));
+    }
+
+    // Update HUD
+    hudP1Name.textContent = p1Name;
+    hudP1Score.textContent = '0';
+    hudLevel.textContent = 'NÍVEL 1';
+    hudBest.textContent = saveData.bestScore;
+
+    if (mode === 'dual') {
+      hudP2Card.classList.remove('hidden');
+      hudP2Name.textContent = p2Name;
+      hudP2Score.textContent = '0';
+      hintSingle.classList.add('hidden');
+      hintDual.classList.remove('hidden');
+      hintP1Name.textContent = p1Name;
+      hintP2Name.textContent = p2Name;
+    } else {
+      hudP2Card.classList.add('hidden');
+      hintSingle.classList.remove('hidden');
+      hintDual.classList.add('hidden');
+    }
+
+    showScreen('playing');
+  }
+
+  // Input Handling (Charge & Jump)
+  function beginCharge(playerIndex) {
+    if (gameState !== 'playing') return;
+    const p = players[playerIndex];
+    if (!p || !p.alive) return;
+    if (p.onGround || p.coyoteTimer > 0) {
+      p.charging = true;
+      p.chargeTime = 0;
+      p.chargeRatio = 0.08;
+    }
+  }
+
+  function releaseCharge(playerIndex) {
+    if (gameState !== 'playing') return;
+    const p = players[playerIndex];
+    if (!p || !p.alive || !p.charging) return;
+
+    const gravDir = invertedMode ? -1 : 1;
+    const ratio = Math.max(0.12, Math.min(1, p.chargeRatio));
+    p.vy = -gravDir * (MIN_JUMP_VY + ratio * (MAX_JUMP_VY - MIN_JUMP_VY));
+    p.onGround = false;
+    p.coyoteTimer = 0;
+    p.charging = false;
+    p.chargeTime = 0;
+    p.chargeRatio = 0;
+
+    if (p.queuedTrick) {
+      p.trick = p.queuedTrick;
+      p.queuedTrick = null;
+      p.trickAngle = 0;
+    }
+
+    Audio.playJump(ratio);
+    spawnParticles(p.x, p.y + gravDir * p.radius, p.skin.trailColor, 6);
+  }
+
+  // Pointer Events (unified touch & mouse, multi-touch safe via pointerId)
+  canvas.addEventListener('pointerdown', (e) => {
+    if (gameState !== 'playing') return;
+    e.preventDefault();
+    Audio.unlock();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+    let pIdx = 0;
+    if (mode === 'dual') {
+      pIdx = e.clientX < width / 2 ? 0 : 1;
+    }
+    activePointers.set(e.pointerId, pIdx);
+    beginCharge(pIdx);
+  }, { passive: false });
+
+  function handlePointerEnd(e) {
+    if (!activePointers.has(e.pointerId)) return;
+    const pIdx = activePointers.get(e.pointerId);
+    activePointers.delete(e.pointerId);
+    releaseCharge(pIdx);
+  }
+
+  canvas.addEventListener('pointerup', handlePointerEnd);
+  canvas.addEventListener('pointercancel', handlePointerEnd);
+
+  // Prevent iOS Safari context menu / double-tap zoom
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  function triggerTrick(playerIndex, trickType, jumpIfGrounded = false) {
+    const p = players[playerIndex];
+    if (!p || !p.alive) return;
+    if (p.charging) {
+      p.queuedTrick = trickType;
+    } else if (p.onGround) {
+      if (jumpIfGrounded) {
+        const gravDir = invertedMode ? -1 : 1;
+        p.vy = -gravDir * 590;
+        p.onGround = false;
+        p.coyoteTimer = 0;
+        p.trick = trickType;
+        p.trickAngle = 0;
+        Audio.playJump(0.5);
+        spawnParticles(p.x, p.y, trickType === 'mortal' ? '#fde047' : '#38bdf8', 10);
+      } else {
+        p.queuedTrick = trickType;
+      }
+    } else {
+      p.trick = trickType;
+      p.trickAngle = 0;
+      spawnParticles(p.x, p.y, trickType === 'mortal' ? '#fde047' : '#38bdf8', 8);
+    }
+  }
+
+  // Keyboard Controls for Desktop
+  const pressedKeys = new Set();
+  window.addEventListener('keydown', (e) => {
+    if (gameState !== 'playing') return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
+        document.activeElement.blur();
+      }
+    }
+    if (pressedKeys.has(e.code)) return;
+
+    // Cat tricks: Space + H (Mortal) and Space + J (Spiral)
+    if (e.code === 'KeyH' && (pressedKeys.has('Space') || (players[0] && !players[0].onGround))) {
+      e.preventDefault();
+      pressedKeys.add(e.code);
+      triggerTrick(0, 'mortal');
+      return;
+    }
+    if (e.code === 'KeyJ' && (pressedKeys.has('Space') || (players[0] && !players[0].onGround))) {
+      e.preventDefault();
+      pressedKeys.add(e.code);
+      triggerTrick(0, 'spiral');
+      return;
+    }
+
+    if (mode === 'single' && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+      e.preventDefault();
+      pressedKeys.add(e.code);
+      Audio.unlock();
+      beginCharge(0);
+    } else if (mode === 'dual') {
+      if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'KeyA') {
+        e.preventDefault();
+        pressedKeys.add(e.code);
+        Audio.unlock();
+        beginCharge(0);
+      } else if (e.code === 'ArrowUp' || e.code === 'Enter' || e.code === 'KeyL') {
+        e.preventDefault();
+        pressedKeys.add(e.code);
+        Audio.unlock();
+        beginCharge(1);
+      }
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (!pressedKeys.has(e.code)) return;
+    pressedKeys.delete(e.code);
+
+    if (e.code === 'KeyH' || e.code === 'KeyJ') return;
+
+    if (mode === 'single' && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+      releaseCharge(0);
+    } else if (mode === 'dual') {
+      if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'KeyA') {
+        releaseCharge(0);
+      } else if (e.code === 'ArrowUp' || e.code === 'Enter' || e.code === 'KeyL') {
+        releaseCharge(1);
+      }
+    }
+  });
+
+  // Collision helper: Circle vs Triangle/Cone
+  function hitsCone(bird, cone) {
+    const pad = 4;
+    const bx = bird.x;
+    const by = bird.y;
+    const br = Math.max(8, bird.radius - pad);
+
+    // Quick AABB reject
+    if (bx + br < cone.x || bx - br > cone.x + cone.w ||
+        by + br < cone.y || by - br > cone.y + cone.h) {
+      return false;
+    }
+
+    // Tapered width check along cone height
+    const relY = cone.inverted
+      ? (cone.y + cone.h - by) / cone.h
+      : (by - cone.y) / cone.h;
+    const clampedRel = Math.max(0.08, Math.min(1, relY));
+    const halfWidthAtY = (cone.w * 0.48) * clampedRel;
+    const centerX = cone.x + cone.w / 2;
+
+    return Math.abs(bx - centerX) < halfWidthAtY + br * 0.72;
+  }
+
+  function eliminatePlayer(p, reason) {
+    if (!p.alive) return;
+    p.alive = false;
+    p.charging = false;
+    p.deathReason = reason;
+    Audio.playHit();
+    spawnParticles(p.x, p.y, '#ef4444', 18);
+
+    // Check if all players are out
+    if (players.every((pl) => !pl.alive)) {
+      triggerGameOver();
+    }
+  }
+
+  function triggerGameOver() {
+    Audio.playGameOver();
+
+    const p1 = players[0];
+    const p2 = players[1];
+    const topRunScore = p2 ? Math.max(p1.score, p2.score) : p1.score;
+    const topRunName = p2 && p2.score > p1.score ? p2.name : p1.name;
+
+    let isNewRecord = false;
+    if (topRunScore > saveData.bestScore) {
+      saveData.bestScore = topRunScore;
+      saveData.bestPlayer = topRunName;
+      isNewRecord = true;
+      persistSave();
+    }
+
+    if (mode === 'dual' && p2) {
+      goBadge.textContent = 'FIM DA DISPUTA!';
+      if (p1.score > p2.score) {
+        goReason.textContent = `${p1.name} VENCEU! 🏆`;
+      } else if (p2.score > p1.score) {
+        goReason.textContent = `${p2.name} VENCEU! 🏆`;
+      } else {
+        goReason.textContent = 'EMPATE ÉPICO!';
+      }
+      goP1Label.textContent = `${p1.name}:`;
+      goP1Score.textContent = p1.score;
+      goP2Row.classList.remove('hidden');
+      goP2Label.textContent = `${p2.name}:`;
+      goP2Score.textContent = p2.score;
+    } else {
+      goBadge.textContent = 'GAME OVER!';
+      goReason.textContent = p1.deathReason || 'VOCÊ CAIU!';
+      goP1Label.textContent = `${p1.name}:`;
+      goP1Score.textContent = p1.score;
+      goP2Row.classList.add('hidden');
+    }
+
+    goBestScore.textContent = `${saveData.bestScore} (${saveData.bestPlayer})`;
+    goNewRecord.classList.toggle('hidden', !isNewRecord);
+
+    showScreen('gameover');
+  }
+
+  function updateLevelProgress(score) {
+    const newLvl = getLevelForScore(score);
+    if (newLvl > currentLevel) {
+      currentLevel = newLvl;
+      if (!invertedMode) {
+        scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 22);
+      }
+      hudLevel.textContent = `NÍVEL ${currentLevel}`;
+      Audio.playLevelUp();
+
+      const newSkin = getSkinForLevel(currentLevel);
+      if (currentLevel > saveData.unlockedLevel) {
+        saveData.unlockedLevel = currentLevel;
+        saveData.selectedSkinId = newSkin.id;
+        persistSave();
+      }
+
+      // Evolve P1 skin automatically on level up
+      if (players[0]) {
+        players[0].skin = newSkin;
+        spawnParticles(players[0].x, players[0].y, '#fde047', 18);
+      }
+      if (!invertedMode) {
+        showLevelToast(currentLevel, newSkin);
+      }
+    }
+  }
+
+  function getInvertedGravityScale() {
+    if (!invertedMode) return 1;
+    if (invertedTier >= 4) return 1.18;
+    if (invertedTier === 3) return 1.08;
+    return 1;
+  }
+
+  function getEffectiveScrollSpeed() {
+    const mobileScale = width < 480 ? 0.86 : 1;
+    const base = !invertedMode
+      ? scrollSpeed
+      : Math.min(320, scrollSpeed + (invertedTier - 1) * 28);
+    return base * mobileScale;
+  }
+
+  function activateInvertedMode() {
+    invertedMode = true;
+    invertedTier += 1;
+    invertedTimer = 20.0;
+    invertedEndTime = performance.now() + 20000;
+    nextInvertedAt += 100;
+
+    hudInverted.classList.remove('hidden');
+    hudInverted.innerHTML = `🌀 INV #${invertedTier}: <span id="hud-inverted-time">20.0</span>s`;
+    Audio.playLevelUp();
+
+    const tierLabel = invertedTier === 1
+      ? 'Gravidade invertida! Sobreviva 20s!'
+      : invertedTier === 2
+        ? 'TURBO! Mais velocidade e cones! (20s)'
+        : invertedTier === 3
+          ? 'EXTREMO! Gravidade mais forte + Turbo! (20s)'
+          : `PESADELO #${invertedTier}! Velocidade máxima! (20s)`;
+    showToast(`🌀 MODO INVERTIDO #${invertedTier}!`, tierLabel);
+
+    // Clear ahead cones and rebuild ahead platforms as ceiling platforms above all alive players
+    const anchorX = players[0] ? players[0].x : width * 0.24;
+    const minPlayerY = players.reduce((minY, p) => (p.alive ? Math.min(minY, p.y) : minY), height * 0.5);
+    cones = cones.filter((c) => c.x + c.w < anchorX - 20);
+    platforms = [];
+
+    const safeBottomY = Math.max(95, Math.min(height * 0.30, minPlayerY - 48));
+    platformCount += 1;
+    platforms.push(createPlatform(Math.max(10, anchorX - 90), safeBottomY, Math.max(340, width * 0.58), true));
+    while (platforms[platforms.length - 1].x < width + 450) {
+      spawnNextPlatform();
+    }
+
+    for (const p of players) {
+      if (!p.alive) continue;
+      p.onGround = false;
+      p.charging = false;
+      p.vy = -360;
+    }
+  }
+
+  function deactivateInvertedMode() {
+    invertedMode = false;
+    invertedTimer = 0;
+    invertedEndTime = 0;
+    scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 22);
+    hudInverted.classList.add('hidden');
+    Audio.playLevelUp();
+    showToast(`✅ MODO NORMAL!`, `Você sobreviveu ao Invertido #${invertedTier}!`);
+
+    const anchorX = players[0] ? players[0].x : width * 0.24;
+    const maxPlayerY = players.reduce((maxY, p) => (p.alive ? Math.max(maxY, p.y) : maxY), height * 0.5);
+    cones = cones.filter((c) => c.x + c.w < anchorX - 20);
+    platforms = [];
+
+    const safeTopY = Math.min(height - 75, Math.max(height * 0.68, maxPlayerY + 48));
+    platformCount += 1;
+    platforms.push(createPlatform(Math.max(10, anchorX - 90), safeTopY, Math.max(360, width * 0.62), false));
+    while (platforms[platforms.length - 1].x < width + 450) {
+      spawnNextPlatform();
+    }
+
+    for (const p of players) {
+      if (!p.alive) continue;
+      p.onGround = false;
+      p.charging = false;
+      p.vy = 180;
+    }
+  }
+
+  // Main Update Step
+  function update(dt) {
+    elapsedTime += dt;
+
+    if (gameState !== 'playing') {
+      // Gentle background scroll on menu
+      scrollX += 45 * dt;
+      return;
+    }
+
+    if (invertedMode) {
+      invertedTimer = Math.max(0, (invertedEndTime - performance.now()) / 1000);
+      const timeEl = document.getElementById('hud-inverted-time');
+      if (timeEl) timeEl.textContent = invertedTimer.toFixed(1);
+      if (invertedTimer <= 0) {
+        deactivateInvertedMode();
+      }
+    }
+
+    const activeSpeed = getEffectiveScrollSpeed();
+    scrollX += activeSpeed * dt;
+
+    // Move platforms, cones, coins
+    for (const plat of platforms) {
+      plat.x -= activeSpeed * dt;
+    }
+    for (const cone of cones) {
+      cone.x -= activeSpeed * dt;
+    }
+    for (const coin of coins) {
+      coin.x -= activeSpeed * dt;
+    }
+
+    // Prune offscreen & spawn ahead
+    platforms = platforms.filter((p) => p.x + p.w > -120);
+    cones = cones.filter((c) => c.x + c.w > -80);
+    coins = coins.filter((c) => c.x > -60 && !c.collected);
+
+    while (platforms.length > 0 && platforms[platforms.length - 1].x < width + 450) {
+      spawnNextPlatform();
+    }
+
+    const gravDir = invertedMode ? -1 : 1;
+
+    // Update players
+    let highestRunScore = 0;
+
+    for (const p of players) {
+      if (!p.alive) continue;
+
+      if (p.charging) {
+        p.chargeTime = Math.min(MAX_CHARGE_TIME, p.chargeTime + dt);
+        p.chargeRatio = Math.max(0.08, p.chargeTime / MAX_CHARGE_TIME);
+      }
+
+      const prevY = p.y;
+
+      if (!p.onGround) {
+        p.vy += gravDir * GRAVITY * getInvertedGravityScale() * dt;
+        p.y += p.vy * dt;
+        if (p.trick === 'mortal') {
+          p.trickAngle -= dt * Math.PI * 3.8;
+          if (Math.random() < 0.45) spawnParticles(p.x, p.y, '#fde047', 1);
+        } else if (p.trick === 'spiral') {
+          p.trickAngle += dt * Math.PI * 4.5;
+          if (Math.random() < 0.45) spawnParticles(p.x, p.y, '#38bdf8', 1);
+        }
+      }
+
+      // Platform ground & ledge check (supports normal and inverted ceiling platforms)
+      let landed = false;
+      for (const plat of platforms) {
+        const withinX = p.x + p.radius * 0.65 > plat.x && p.x - p.radius * 0.65 < plat.x + plat.w;
+        if (!withinX) continue;
+
+        if (!plat.inverted) {
+          const prevBottom = prevY + p.radius;
+          const currBottom = p.y + p.radius;
+
+          if (p.vy >= 0 && prevBottom <= plat.y + 12 && currBottom >= plat.y) {
+            if (!p.onGround) Audio.playLand();
+            p.y = plat.y - p.radius;
+            p.vy = 0;
+            p.onGround = true;
+            p.coyoteTimer = 0.1;
+            p.trick = null;
+            p.trickAngle = 0;
+            landed = true;
+
+            if (!plat.scoredBy.has(p.index) && plat.number > 1) {
+              plat.scoredBy.add(p.index);
+              p.score += 1;
+            }
+            if (!invertedMode && plat.number >= nextInvertedAt) {
+              activateInvertedMode();
+            }
+            break;
+          }
+
+          if (p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 && p.y + p.radius > plat.y + 12) {
+            eliminatePlayer(p, 'BATEU NA PLATAFORMA!');
+            break;
+          }
+        } else {
+          const platBottom = plat.y + plat.h;
+          const prevTop = prevY - p.radius;
+          const currTop = p.y - p.radius;
+
+          if (p.vy <= 0 && prevTop >= platBottom - 12 && currTop <= platBottom) {
+            if (!p.onGround) Audio.playLand();
+            p.y = platBottom + p.radius;
+            p.vy = 0;
+            p.onGround = true;
+            p.coyoteTimer = 0.1;
+            p.trick = null;
+            p.trickAngle = 0;
+            landed = true;
+
+            if (!plat.scoredBy.has(p.index) && plat.number > 1) {
+              plat.scoredBy.add(p.index);
+              p.score += 1;
+            }
+            break;
+          }
+
+          if (p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 && p.y - p.radius < platBottom - 18) {
+            eliminatePlayer(p, 'BATEU NA PLATAFORMA!');
+            break;
+          }
+        }
+      }
+
+      if (!p.alive) continue;
+
+      if (!landed) {
+        if (p.onGround) {
+          p.onGround = false;
+          p.coyoteTimer = 0.1;
+        } else {
+          p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
+        }
+      }
+
+      // Check cones
+      for (const cone of cones) {
+        if (hitsCone(p, cone)) {
+          eliminatePlayer(p, 'BATEU NO CONE!');
+          break;
+        }
+      }
+
+      if (!p.alive) continue;
+
+      // Check coins
+      for (const coin of coins) {
+        if (coin.collected) continue;
+        const dx = p.x - coin.x;
+        const dy = p.y - coin.y;
+        if (dx * dx + dy * dy < (p.radius + 14) * (p.radius + 14)) {
+          coin.collected = true;
+          p.score += 2;
+          Audio.playCoin();
+          spawnParticles(coin.x, coin.y, '#fbd000', 10);
+        }
+      }
+
+      // Fall into abyss (bottom in normal mode, top in inverted mode)
+      if (!invertedMode) {
+        if (p.y - p.radius > height + 30) {
+          eliminatePlayer(p, 'CAIU NO ABISMO!');
+          continue;
+        }
+        if (p.y - p.radius < 0) {
+          p.y = p.radius;
+          p.vy = Math.max(0, p.vy * 0.2);
+        }
+      } else {
+        if (p.y + p.radius < -30) {
+          eliminatePlayer(p, 'VOOU PARA O ESPAÇO!');
+          continue;
+        }
+        if (p.y + p.radius > height) {
+          p.y = height - p.radius;
+          p.vy = Math.min(0, p.vy * 0.2);
+        }
+      }
+
+      highestRunScore = Math.max(highestRunScore, p.score);
+    }
+
+    // Update HUD scores & level
+    if (players[0]) hudP1Score.textContent = players[0].score;
+    if (players[1]) hudP2Score.textContent = players[1].score;
+    updateLevelProgress(highestRunScore);
+
+    // Update particles
+    for (const pt of particles) {
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 400 * dt;
+      pt.life -= dt;
+    }
+    particles = particles.filter((pt) => pt.life > 0);
+  }
+
+  // Draw Charge Bar & Trajectory Preview
+  function drawChargeIndicator(p) {
+    if (!p.charging || !p.alive) return;
+
+    const gravDir = invertedMode ? -1 : 1;
+    const ratio = p.chargeRatio;
+    const barW = 46;
+    const barH = 8;
+    const bx = p.x - barW / 2;
+    const by = invertedMode ? p.y - p.radius - 18 : p.y + p.radius + 10;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
+
+    const fillGrad = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+    fillGrad.addColorStop(0, '#4ade80');
+    fillGrad.addColorStop(0.6, '#facc15');
+    fillGrad.addColorStop(1, '#ef4444');
+    ctx.fillStyle = fillGrad;
+    ctx.fillRect(bx, by, barW * ratio, barH);
+
+    // Trajectory arc preview dots (shows full jump arc rising above cones)
+    const previewVy = -gravDir * (MIN_JUMP_VY + ratio * (MAX_JUMP_VY - MIN_JUMP_VY));
+    const activeSpd = getEffectiveScrollSpeed();
+    const activeGrav = gravDir * GRAVITY * getInvertedGravityScale();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    for (let i = 1; i <= 9; i++) {
+      const t = i * 0.085;
+      const px = p.x + activeSpd * t;
+      const py = p.y + previewVy * t + 0.5 * activeGrav * t * t;
+      ctx.beginPath();
+      ctx.arc(px, py, Math.max(1.6, 3.6 - i * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Render Frame
+  function render() {
+    drawBackground(ctx, width, height, scrollX, currentLevel, invertedMode);
+
+    if (gameState === 'playing' || gameState === 'gameover') {
+      for (const plat of platforms) {
+        drawPlatform(ctx, plat);
+      }
+      for (const cone of cones) {
+        drawCone(ctx, cone);
+      }
+      for (const coin of coins) {
+        drawCoin(ctx, coin, elapsedTime);
+      }
+      const gravDir = invertedMode ? -1 : 1;
+      for (const p of players) {
+        if (!p.alive) continue;
+        drawBird(ctx, p, p.skin, elapsedTime, mode === 'dual' ? `P${p.index + 1}` : null, gravDir);
+        drawChargeIndicator(p);
+      }
+      for (const pt of particles) {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+    lastTime = timestamp;
+
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // UI Event Listeners
+  btnStoryNext.addEventListener('click', () => {
+    Audio.unlock();
+    saveData.seenStory = true;
+    persistSave();
+    syncMenuUI();
+    showScreen('menu');
+  });
+
+  btnShowStory.addEventListener('click', () => {
+    showScreen('story');
+  });
+
+  btnModeSingle.addEventListener('click', () => setMode('single'));
+  btnModeDual.addEventListener('click', () => setMode('dual'));
+
+  btnStartGame.addEventListener('click', startGame);
+  btnRestart.addEventListener('click', startGame);
+  btnBackMenu.addEventListener('click', () => {
+    syncMenuUI();
+    showScreen('menu');
+  });
+  btnPause.addEventListener('click', () => {
+    syncMenuUI();
+    showScreen('menu');
+  });
+
+  btnMute.addEventListener('click', (e) => { e.currentTarget.blur(); toggleMute(); });
+  btnMenuMute.addEventListener('click', toggleMute);
+
+  // On-screen Mortal & Spiral touch buttons (hold-to-charge like original jump, or tap mid-air)
+  function bindTrickButton(btn, trickType) {
+    if (!btn) return;
+    const activeTrickPointers = new Set();
+
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      Audio.unlock();
+      if (gameState !== 'playing') return;
+      const p = players[0];
+      if (!p || !p.alive) return;
+
+      try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (p.onGround || p.coyoteTimer > 0) {
+        // Hold to charge jump + queue trick on release
+        activeTrickPointers.add(e.pointerId);
+        p.queuedTrick = trickType;
+        beginCharge(0);
+      } else {
+        // Already airborne: trigger trick immediately
+        triggerTrick(0, trickType, false);
+      }
+    }, { passive: false });
+
+    const releaseTrick = (e) => {
+      if (!activeTrickPointers.has(e.pointerId)) return;
+      activeTrickPointers.delete(e.pointerId);
+      releaseCharge(0);
+    };
+
+    btn.addEventListener('pointerup', releaseTrick);
+    btn.addEventListener('pointercancel', releaseTrick);
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.currentTarget.blur();
+    });
+  }
+  bindTrickButton(btnTrickMortal, 'mortal');
+  bindTrickButton(btnTrickSpiral, 'spiral');
+
+  
+
+  // Initialize
+  syncMenuUI();
+  setMode('single');
+  showScreen(saveData.seenStory ? 'menu' : 'story');
+  requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
