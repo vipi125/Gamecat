@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -142,6 +142,21 @@ body {
   color: #fff;
 }
 
+.hud-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.lives-count {
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffe4e6;
+  margin-left: 3px;
+}
+
 .hud-center {
   display: flex;
   flex-direction: column;
@@ -149,14 +164,44 @@ body {
   gap: 4px;
 }
 
+.hud-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .level-pill {
   background: var(--mario-red);
   color: #fff;
   border: 2px solid #fff;
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 4px 11px;
   font-family: var(--pixel-font);
   font-size: 10px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.realm-pill {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #fff;
+  border: 2px solid #e0f2fe;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--pixel-font);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.coins-pill {
+  background: rgba(20, 12, 8, 0.82);
+  color: var(--coin-gold);
+  border: 2px solid var(--coin-gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  font-weight: 700;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -505,17 +550,77 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  background: linear-gradient(180deg, #5c94fc 0%, #8cb4ff 78%, #43b047 78%, #8b4513 100%);
+  gap: 16px;
+  background: linear-gradient(180deg, #1e293b 0%, #334155 68%, #0f172a 100%);
   border: 3px solid var(--panel-border);
   border-radius: 12px;
-  height: 76px;
+  height: 82px;
   margin-bottom: 12px;
-  font-size: 28px;
+  font-size: 30px;
+  transition: background 0.45s ease;
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-.scene-bird {
-  animation: bounceBird 1.1s infinite ease-in-out;
+.story-scene[data-mood="storm"] {
+  background: linear-gradient(180deg, #0f172a 0%, #334155 65%, #1e1b4b 100%);
+}
+
+.story-scene[data-mood="dawn"] {
+  background: linear-gradient(180deg, #312e81 0%, #c084fc 52%, #fde047 100%);
+}
+
+.story-scene[data-mood="elements"] {
+  background: linear-gradient(90deg, #0ea5e9 0%, #2563eb 33%, #ea580c 66%, #14b8a6 100%);
+}
+
+.story-scene[data-mood="hero"] {
+  background: linear-gradient(180deg, #3b82f6 0%, #93c5fd 72%, #22c55e 72%, #8b4513 100%);
+}
+
+.story-scene span {
+  display: inline-block;
+  animation: bounceBird 1.4s infinite ease-in-out;
+}
+.story-scene .scene-b { animation-delay: 0.2s; }
+.story-scene .scene-c { animation-delay: 0.4s; }
+
+.story-title {
+  font-size: clamp(19px, 5.2vw, 25px);
+  margin: 6px 0 10px;
+}
+
+.story-typed {
+  min-height: 84px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #29180e;
+}
+
+.story-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.story-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d5bc8d;
+  border: 1.5px solid var(--panel-border);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.story-dot.active {
+  background: var(--mario-red);
+  transform: scale(1.28);
+}
+
+.story-actions {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 10px;
 }
 
 @keyframes bounceBird {
@@ -809,6 +914,233 @@ body {
   gap: 10px;
 }
 
+.pause-hint {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5c3317;
+  margin: 0 0 14px;
+}
+
+/* ==========================================================================
+   Wardrobe Shop UI & Rarity Tiers
+   ========================================================================== */
+
+.menu-play-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-open-btn {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  color: #22140c;
+  box-shadow: 0 5px 0 #92400e;
+  font-size: 14px;
+  padding: 11px 14px;
+}
+
+.shop-open-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #92400e;
+}
+
+.shop-panel {
+  max-width: 500px;
+  padding: 14px 14px 16px;
+}
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.shop-wallet-badge {
+  background: #22140c;
+  color: var(--coin-gold);
+  border: 2px solid var(--coin-gold);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.shop-preview-wrap {
+  background: linear-gradient(180deg, #5c94fc 0%, #bae6fd 76%, #38bdf8 76%, #0284c7 100%);
+  border: 3px solid var(--panel-border);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  padding: 4px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+#shop-preview-canvas {
+  display: block;
+  width: 220px;
+  height: 104px;
+}
+
+.shop-preview-caption {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.65);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.shop-dev-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+.shop-tabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.shop-tab {
+  flex: 1;
+  white-space: nowrap;
+  border: 2px solid var(--panel-border);
+  background: #fff;
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.shop-tab.active {
+  background: var(--coin-gold);
+  box-shadow: 0 2px 0 var(--coin-gold-dark);
+}
+
+.shop-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 2px 2px 6px;
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shop-card {
+  background: #fff;
+  border: 2.5px solid #94a3b8;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+}
+
+.shop-card.equipped {
+  background: #fef9c3;
+  box-shadow: 0 0 0 2px #16a34a;
+}
+
+.shop-card.rarity-comum { border-color: #22c55e; }
+.shop-card.rarity-raro { border-color: #3b82f6; }
+.shop-card.rarity-epico { border-color: #a855f7; }
+.shop-card.rarity-lendario { border-color: #f59e0b; background: #fffbeb; }
+.shop-card.rarity-mitico {
+  border-color: #ef4444;
+  background: linear-gradient(180deg, #fff1f2 0%, #fef3c7 100%);
+}
+
+.shop-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rarity-tag {
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.rarity-tag.comum { background: #16a34a; }
+.rarity-tag.raro { background: #2563eb; }
+.rarity-tag.epico { background: #9333ea; }
+.rarity-tag.lendario { background: #d97706; }
+.rarity-tag.mitico { background: linear-gradient(90deg, #dc2626, #db2777); }
+
+.shop-item-icon {
+  font-size: 20px;
+}
+
+.shop-item-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.shop-item-desc {
+  font-size: 10px;
+  color: #6b4423;
+  line-height: 1.25;
+}
+
+.shop-buy-btn {
+  width: 100%;
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.shop-buy-btn.buyable {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #22140c;
+}
+
+.shop-buy-btn.expensive {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.shop-buy-btn.owned {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  color: #fff;
+}
+
+.shop-buy-btn.active-equip {
+  background: #1e293b;
+  color: #fde047;
+}
+
 @media (max-width: 480px) {
   .pixel-title {
     font-size: 16px;
@@ -863,10 +1195,15 @@ body {
         <div class="hud-card" id="hud-p1">
           <span class="hud-label" id="hud-p1-name">P1</span>
           <span class="hud-value" id="hud-p1-score">0</span>
+          <span class="hud-lives" id="hud-p1-lives">❤️❤️❤️</span>
         </div>
 
         <div class="hud-center">
-          <div class="level-pill" id="hud-level">NÍVEL 1</div>
+          <div class="hud-badges-row">
+            <div class="level-pill" id="hud-level">NÍVEL 1</div>
+            <div class="realm-pill" id="hud-realm">❄️ GELO</div>
+            <div class="coins-pill" title="Moedas acumuladas">💰 <span id="hud-coins">0</span></div>
+          </div>
           <div class="inverted-pill hidden" id="hud-inverted">🌀 INVERTIDO: <span id="hud-inverted-time">20.0</span>s</div>
           <div class="best-pill">RECORDE: <span id="hud-best">0</span></div>
         </div>
@@ -874,6 +1211,7 @@ body {
         <div class="hud-card hidden" id="hud-p2">
           <span class="hud-label" id="hud-p2-name">P2</span>
           <span class="hud-value" id="hud-p2-score">0</span>
+          <span class="hud-lives" id="hud-p2-lives">❤️❤️❤️</span>
         </div>
 
         <div class="hud-actions">
@@ -896,7 +1234,7 @@ body {
 
       <!-- Dica de controle na parte inferior -->
       <div id="touch-hints" class="touch-hints">
-        <div id="hint-single" class="hint-pill">SEGURE A TELA P/ CARREGAR • SOLTE P/ PULAR</div>
+        <div id="hint-single" class="hint-pill">TOQUE PARA PULAR • SEGURE PARA FICAR MAIS TEMPO NO AR!</div>
         <div id="hint-dual" class="hint-dual hidden">
           <div class="hint-zone p1-zone">◀ LADO ESQ: <span id="hint-p1-name">P1</span> (W / Espaço)</div>
           <div class="hint-zone p2-zone">LADO DIR: <span id="hint-p2-name">P2</span> (▲ / Enter) ▶</div>
@@ -911,34 +1249,26 @@ body {
     </div>
 
     <!-- Tela 1: História Introdutória -->
-    <section id="story-screen" class="overlay-screen">
+    <section id="story-screen" class="overlay-screen story-cinematic">
       <div class="mario-panel story-panel">
         <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
-        <div class="story-badge">ERA UMA VEZ NO REINO DOS CANOS...</div>
-        <h1 class="pixel-title">SUPER FLAP BROS</h1>
+        <div class="story-badge" id="story-chapter">PRÓLOGO</div>
+        <h1 class="pixel-title story-title" id="story-title">A GRANDE TEMPESTADE</h1>
 
-        <div class="story-scene" aria-hidden="true">
-          <div class="scene-bird">🐱</div>
-          <div class="scene-arrow">💨</div>
-          <div class="scene-cone">🚧</div>
-          <div class="scene-platform">🏰</div>
+        <div class="story-scene" id="story-scene" data-mood="storm" aria-hidden="true">
+          <span class="scene-a">🌩️</span><span class="scene-b">🏘️</span><span class="scene-c">💥</span>
         </div>
 
         <div class="story-text-box">
-          <p id="story-paragraph">
-            O temível Rei Bowser espalhou <strong>Cones Mágicos</strong> por todas as pontes do Reino!
-            Nosso <strong>gatinho herói</strong> precisa usar suas patinhas ágeis para dar
-            <strong>super pulos carregados</strong> de plataforma em plataforma.
-          </p>
-          <p class="story-tip">
-            🎯 <strong>Segure</strong> na tela para dosar a força do pulo e <strong>solte</strong> na hora certa!
-            Use os botões <strong>🤸 MORTAL</strong> e <strong>🌀 ESPIRAL</strong> (ou <strong>Espaço + H / J</strong> no PC) para fazer manobras incríveis!
-          </p>
+          <p id="story-paragraph" class="story-typed"></p>
         </div>
 
-        <button type="button" id="btn-story-next" class="mario-btn primary-btn">
-          CONTINUAR ▶
-        </button>
+        <div class="story-dots" id="story-dots" aria-hidden="true"></div>
+
+        <div class="story-actions">
+          <button type="button" id="btn-story-skip" class="mario-btn secondary-btn">PULAR ⏭</button>
+          <button type="button" id="btn-story-next" class="mario-btn primary-btn">PRÓXIMO ▶</button>
+        </div>
       </div>
     </section>
 
@@ -984,15 +1314,70 @@ body {
           <div id="skin-list" class="skin-list"></div>
         </div>
 
-        <button type="button" id="btn-start-game" class="mario-btn primary-btn big-play">
-          ▶ JOGAR AGORA
-        </button>
+        <div class="menu-play-row">
+          <button type="button" id="btn-start-game" class="mario-btn primary-btn big-play">
+            ▶ JOGAR AGORA
+          </button>
+          <button type="button" id="btn-open-shop" class="mario-btn shop-open-btn">
+            🛒 LOJA DE ROUPAS • 💰 <span id="menu-coins">0</span>
+          </button>
+        </div>
 
         
 
         <p class="compat-note">
           📱 Compatível com Android &amp; iOS (Toque) • 💻 PC (Espaço / Mouse)
         </p>
+      </div>
+    </section>
+
+    <!-- Tela 5: Loja de Roupas & Adornos do Gatinho -->
+    <section id="shop-screen" class="overlay-screen hidden">
+      <div class="mario-panel shop-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="shop-header">
+          <button type="button" id="btn-close-shop" class="mini-btn">◀ Voltar</button>
+          <div class="shop-wallet-badge">💰 <strong id="shop-coins">0</strong> MOEDAS</div>
+        </div>
+
+        <h2 class="pixel-title small">LOJA DO GATINHO</h2>
+
+        <!-- Prévia ao vivo 3D do Gatinho vestido -->
+        <div class="shop-preview-wrap">
+          <canvas id="shop-preview-canvas" width="220" height="104" aria-label="Prévia do gatinho com as roupas equipadas"></canvas>
+          <div class="shop-preview-caption" id="shop-equipped-summary">Visual Atual</div>
+        </div>
+
+        
+
+        <!-- Abas de Categorias -->
+        <div class="shop-tabs" role="tablist" aria-label="Categorias de Roupas">
+          <button type="button" class="shop-tab active" data-shop-cat="all">✨ Todos</button>
+          <button type="button" class="shop-tab" data-shop-cat="head">👑 Cabeça</button>
+          <button type="button" class="shop-tab" data-shop-cat="feet">👟 Botas</button>
+          <button type="button" class="shop-tab" data-shop-cat="back">🚩 Capas</button>
+          <button type="button" class="shop-tab" data-shop-cat="neck">📿 Adornos</button>
+        </div>
+
+        <div id="shop-items-grid" class="shop-items-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tela 4: Pausa (Tecla P) -->
+    <section id="pause-screen" class="overlay-screen hidden">
+      <div class="mario-panel pause-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="story-badge">PAUSADO</div>
+        <h2 class="pixel-title">JOGO PAUSADO</h2>
+        <p class="pause-hint">Pressione <strong>P</strong> ou toque abaixo para continuar</p>
+        <div class="gameover-actions">
+          <button type="button" id="btn-resume" class="mario-btn primary-btn">
+            ▶ CONTINUAR
+          </button>
+          <button type="button" id="btn-pause-menu" class="mario-btn secondary-btn">
+            🏠 MENU
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1011,6 +1396,10 @@ body {
           <div class="score-row hidden" id="go-p2-row">
             <span id="go-p2-label">JOGADOR 2:</span>
             <strong id="go-p2-score">0</strong>
+          </div>
+          <div class="score-row">
+            <span>MOEDAS NA PARTIDA:</span>
+            <strong id="go-run-coins">+0 (Total: 0 💰)</strong>
           </div>
           <div class="score-row highlight">
             <span>MAIOR RECORDE:</span>
@@ -1157,193 +1546,706 @@ window.GameTextures = (() => {
       emoji: 'M',
       capColor: '#e52521',
       capBadge: 'M',
-      bodyColor: '#fbd000',
-      bellyColor: '#2563eb',
-      wingColor: '#f59e0b',
-      trailColor: 'rgba(255, 255, 255, 0.55)'
+      bodyColor: '#df7b26',
+      stripeColor: '#923d0d',
+      bellyColor: '#fff8f0',
+      wingColor: '#c46218',
+      eyeColor: '#f59e0b',
+      trailColor: 'rgba(249, 115, 22, 0.55)'
     },
     {
       id: 'luigi',
       name: 'Luigi',
       reqLevel: 2,
-      reqScore: 10,
+      reqScore: 20,
       emoji: '💚',
       capColor: '#43b047',
       capBadge: 'L',
-      bodyColor: '#a3e635',
-      bellyColor: '#1d4ed8',
-      wingColor: '#22c55e',
+      bodyColor: '#d97724',
+      stripeColor: '#7c2d12',
+      bellyColor: '#f0fdf4',
+      wingColor: '#b45309',
+      eyeColor: '#84cc16',
       trailColor: 'rgba(134, 239, 172, 0.65)'
     },
     {
       id: 'fire',
       name: 'Fogo',
       reqLevel: 3,
-      reqScore: 50,
+      reqScore: 40,
       emoji: '🔥',
       capColor: '#ffffff',
       capBadge: '★',
-      bodyColor: '#ffedd5',
-      bellyColor: '#ef4444',
-      wingColor: '#f97316',
+      bodyColor: '#ea580c',
+      stripeColor: '#7f1d1d',
+      bellyColor: '#fffbeb',
+      wingColor: '#c2410c',
+      eyeColor: '#facc15',
       trailColor: 'rgba(249, 115, 22, 0.75)'
     },
     {
       id: 'star',
       name: 'Estrela',
       reqLevel: 4,
-      reqScore: 100,
+      reqScore: 60,
       emoji: '⭐',
       capColor: '#fde047',
       capBadge: '✦',
-      bodyColor: '#fef08a',
-      bellyColor: '#f59e0b',
-      wingColor: '#eab308',
+      bodyColor: '#f59e0b',
+      stripeColor: '#b45309',
+      bellyColor: '#fefce8',
+      wingColor: '#d97706',
+      eyeColor: '#38bdf8',
       trailColor: 'rgba(253, 224, 71, 0.85)'
     },
     {
       id: 'bowser',
       name: 'Sombra',
       reqLevel: 5,
-      reqScore: 150,
+      reqScore: 80,
       emoji: '👑',
       capColor: '#581c87',
       capBadge: '♛',
-      bodyColor: '#7e22ce',
-      bellyColor: '#dc2626',
-      wingColor: '#a855f7',
+      bodyColor: '#6b21a8',
+      stripeColor: '#3b0764',
+      bellyColor: '#f3e8ff',
+      wingColor: '#4c1d95',
+      eyeColor: '#f43f5e',
       trailColor: 'rgba(192, 132, 252, 0.75)'
     }
   ];
 
-  const LEVEL_THEMES = [
-    { top: '#5c94fc', bottom: '#93c5fd', hill: '#43b047', hillDark: '#2f8a33' },
-    { top: '#3b82f6', bottom: '#bae6fd', hill: '#22c55e', hillDark: '#15803d' },
-    { top: '#ea580c', bottom: '#fdba74', hill: '#b45309', hillDark: '#78350f' },
-    { top: '#312e81', bottom: '#6366f1', hill: '#4338ca', hillDark: '#1e1b4b' },
-    { top: '#1e1b4b', bottom: '#7f1d1d', hill: '#450a0a', hillDark: '#280505' }
+  const RARITY_INFO = {
+    comum: { label: 'Comum', order: 1 },
+    raro: { label: 'Raro', order: 2 },
+    epico: { label: 'Épico', order: 3 },
+    lendario: { label: 'Lendário', order: 4 },
+    mitico: { label: 'Mítico', order: 5 }
+  };
+
+  // Total sum of all items = 100,000 coins (~100 hours of normal gameplay at ~1,000 coins/hour)
+  const SHOP_ITEMS = [
+    // HEAD (Cabeça / Chapéus / Coroas) -> sum = 36,020
+    { id: 'cap_classic', slot: 'head', name: 'Boné Clássico', rarity: 'comum', price: 0, icon: '🎩', desc: 'O boné original da aventura.' },
+    { id: 'bandana_ninja', slot: 'head', name: 'Bandana Sombria', rarity: 'comum', price: 120, icon: '⚡', desc: 'Faixa ninja com placa metálica.' },
+    { id: 'hat_explorer', slot: 'head', name: 'Chapéu Explorador', rarity: 'raro', price: 600, icon: '🤠', desc: 'Para desbravar rumo à Terra Firme.' },
+    { id: 'helm_viking', slot: 'head', name: 'Elmo Viking', rarity: 'epico', price: 3800, icon: '⚔️', desc: 'Elmo forjado com chifres de marfim.' },
+    { id: 'crown_royal', slot: 'head', name: 'Coroa de Diamantes', rarity: 'lendario', price: 13500, icon: '👑', desc: 'Ouro maciço cravejado de rubis.' },
+    { id: 'halo_celestial', slot: 'head', name: 'Auréola Celestial', rarity: 'mitico', price: 18000, icon: '😇', desc: 'Brilho divino suspenso sobre as orelhas.' },
+
+    // FEET (Botas) -> sum = 11,600
+    { id: 'boots_leather', slot: 'feet', name: 'Botas de Couro', rarity: 'comum', price: 150, icon: '👟', desc: 'Botas macias com fivela dourada.' },
+    { id: 'boots_winged', slot: 'feet', name: 'Botas Aladas', rarity: 'raro', price: 950, icon: '🕊️', desc: 'Botas rubras com asinhas velozes.' },
+    { id: 'boots_crystal', slot: 'feet', name: 'Botas Glaciais', rarity: 'epico', price: 3000, icon: '❄️', desc: 'Forjadas em cristal puro do gelo.' },
+    { id: 'boots_gold', slot: 'feet', name: 'Botas Imperiais', rarity: 'lendario', price: 7500, icon: '✨', desc: 'Grevas reluzentes da realeza.' },
+
+    // BACK (Capas & Asas) -> sum = 40,450
+    { id: 'scarf_wind', slot: 'back', name: 'Cachecol do Vento', rarity: 'comum', price: 180, icon: '💨', desc: 'Fitas longas azul-celeste ao vento.' },
+    { id: 'cape_forest', slot: 'back', name: 'Capa do Guardião', rarity: 'raro', price: 770, icon: '🍃', desc: 'Manto verde-esmeralda de viajante.' },
+    { id: 'cape_royal', slot: 'back', name: 'Capa Real Carmesim', rarity: 'epico', price: 4500, icon: '🚩', desc: 'Veludo imperial com arminho branco.' },
+    { id: 'cape_cosmic', slot: 'back', name: 'Capa da Galáxia', rarity: 'lendario', price: 11000, icon: '🌌', desc: 'Tecido estelar com brilho cósmico.' },
+    { id: 'wings_olympus', slot: 'back', name: 'Asas do Olimpo', rarity: 'mitico', price: 24000, icon: '🌟', desc: 'Asas douradas sagradas em movimento.' },
+
+    // NECK / BODY (Adornos & Armaduras) -> sum = 11,930
+    { id: 'collar_bell', slot: 'neck', name: 'Coleira com Guizo', rarity: 'comum', price: 80, icon: '🔔', desc: 'Coleira vermelha com guizo dourado.' },
+    { id: 'glasses_aviator', slot: 'neck', name: 'Óculos Aviador', rarity: 'raro', price: 450, icon: '🕶️', desc: 'Lentes escuras com aro de ouro.' },
+    { id: 'amulet_elements', slot: 'neck', name: 'Amuleto Elemental', rarity: 'epico', price: 2200, icon: '💎', desc: 'Cristal místico dos 4 elementos.' },
+    { id: 'armor_paladin', slot: 'neck', name: 'Armadura Real', rarity: 'lendario', price: 9200, icon: '🛡️', desc: 'Peitoral esculpido em prata e ouro.' }
   ];
 
-  function drawBackground(ctx, w, h, scrollX, level, invertedMode = false) {
-    const theme = invertedMode
-      ? { top: '#3b0764', bottom: '#9333ea', hill: '#6b21a8', hillDark: '#4c1d95' }
-      : LEVEL_THEMES[Math.min(level - 1, LEVEL_THEMES.length - 1)];
+  const REALMS = [
+    {
+      id: 'ice',
+      name: 'Gelo',
+      badge: '❄️ GELO',
+      pillBg: 'linear-gradient(135deg, #0284c7, #38bdf8)',
+      pillBorder: '#e0f2fe',
+      ambientTint: 'rgba(186, 230, 253, 0.14)'
+    },
+    {
+      id: 'water',
+      name: 'Água',
+      badge: '💧 ÁGUA',
+      pillBg: 'linear-gradient(135deg, #1d4ed8, #06b6d4)',
+      pillBorder: '#cffafe',
+      ambientTint: 'rgba(103, 232, 249, 0.14)'
+    },
+    {
+      id: 'fire',
+      name: 'Fogo',
+      badge: '🔥 FOGO',
+      pillBg: 'linear-gradient(135deg, #b91c1c, #f97316)',
+      pillBorder: '#fed7aa',
+      ambientTint: 'rgba(251, 146, 60, 0.14)'
+    },
+    {
+      id: 'wind',
+      name: 'Vento',
+      badge: '🌪️ VENTO',
+      pillBg: 'linear-gradient(135deg, #0f766e, #34d399)',
+      pillBorder: '#d1fae5',
+      ambientTint: 'rgba(167, 243, 208, 0.12)'
+    }
+  ];
+
+  function getRealmForLevel(level) {
+    const idx = Math.floor((Math.max(1, level) - 1) / 3) % REALMS.length;
+    return REALMS[idx];
+  }
+
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  function lerpColor(hexA, hexB, t) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    const r = Math.round(a[0] + (b[0] - a[0]) * t);
+    const g = Math.round(a[1] + (b[1] - a[1]) * t);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return `rgb(${r}, ${g}, ${bl})`;
+  }
+
+  const SKY_KEYFRAMES = [
+    // 0: Dia Ensolarado
+    {
+      top: '#4a88f5', mid: '#8cb8ff', horizon: '#dbeafe',
+      farHill: '#6c9be0', hillTop: '#43b047', hillBot: '#257029',
+      cloudTop: '#ffffff', cloudBot: '#bdd4f2', mist: '#ffffff', night: 0
+    },
+    // 1: Entardecer (Pôr do Sol)
+    {
+      top: '#7c2d6e', mid: '#f97316', horizon: '#fde047',
+      farHill: '#9a5a7a', hillTop: '#658534', hillBot: '#364a1a',
+      cloudTop: '#ffedd5', cloudBot: '#d98a8c', mist: '#fdba74', night: 0.3
+    },
+    // 2: Noite Estrelada (com Lua)
+    {
+      top: '#090d24', mid: '#172554', horizon: '#312e81',
+      farHill: '#1e2759', hillTop: '#164e3f', hillBot: '#0a2921',
+      cloudTop: '#94a3b8', cloudBot: '#334155', mist: '#312e81', night: 1
+    },
+    // 3: Amanhecer -> volta para o Dia
+    {
+      top: '#3b5998', mid: '#f472b6', horizon: '#fef08a',
+      farHill: '#7a7db8', hillTop: '#3a9b47', hillBot: '#1d5e27',
+      cloudTop: '#fff1f2', cloudBot: '#cbd5e1', mist: '#fde68a', night: 0.25
+    }
+  ];
+
+  function sampleSkyCycle(phase) {
+    const n = SKY_KEYFRAMES.length;
+    const wrapped = ((phase % n) + n) % n;
+    const idxA = Math.floor(wrapped);
+    const idxB = (idxA + 1) % n;
+    const frac = wrapped - idxA;
+    // Smoothstep easing for ultra-fluid transitions
+    const t = frac * frac * (3 - 2 * frac);
+    const A = SKY_KEYFRAMES[idxA];
+    const B = SKY_KEYFRAMES[idxB];
+    return {
+      top: lerpColor(A.top, B.top, t),
+      mid: lerpColor(A.mid, B.mid, t),
+      horizon: lerpColor(A.horizon, B.horizon, t),
+      farHill: lerpColor(A.farHill, B.farHill, t),
+      hillTop: lerpColor(A.hillTop, B.hillTop, t),
+      hillBot: lerpColor(A.hillBot, B.hillBot, t),
+      cloudTop: lerpColor(A.cloudTop, B.cloudTop, t),
+      cloudBot: lerpColor(A.cloudBot, B.cloudBot, t),
+      mist: lerpColor(A.mist, B.mist, t),
+      night: A.night + (B.night - A.night) * t,
+      cyclePos: wrapped
+    };
+  }
+
+  let smoothSkyPhase = 0;
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function drawBackground(ctx, w, h, scrollX, level, invertedMode = false, time = 0) {
+    // Ultra-slow, silky-smooth interpolated cycle across phases/time
+    const targetPhase = invertedMode
+      ? Math.round(smoothSkyPhase / 4) * 4 + 2.0
+      : ((level - 1) * 0.45 + time * 0.015);
+    smoothSkyPhase += (targetPhase - smoothSkyPhase) * 0.008;
+
+    const sky = sampleSkyCycle(smoothSkyPhase);
+
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, theme.top);
-    grad.addColorStop(1, theme.bottom);
+    grad.addColorStop(0, sky.top);
+    grad.addColorStop(0.58, sky.mid);
+    grad.addColorStop(1, sky.horizon);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Stars at higher levels or inverted mode
-    if (level >= 4 || invertedMode) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-      for (let i = 0; i < 24; i++) {
-        const sx = ((i * 97 - scrollX * 0.08) % w + w) % w;
-        const sy = (i * 53) % (h * 0.55);
-        ctx.fillRect(sx, sy, 3, 3);
+    // Continuous orbital arc: wide, dreamy overlap between Sun and Moon
+    const orbitAngle = (sky.cyclePos / 4) * Math.PI * 2;
+    const sunArc = Math.cos(orbitAngle);   // +1 noon, 0 horizon, -1 midnight
+    const moonArc = -Math.cos(orbitAngle); // +1 midnight, 0 horizon, -1 noon
+
+    // Sun (rises & sets slowly with wide, gentle horizon fade)
+    const sunAlpha = smoothstep(-0.45, 0.55, sunArc);
+    if (sunAlpha > 0.01) {
+      const sunX = w * (0.20 + Math.sin(orbitAngle) * 0.08);
+      const sunY = h * (0.46 - sunArc * 0.30);
+      ctx.save();
+      ctx.globalAlpha = sunAlpha;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.min(w, h) * 0.22);
+      sunGlow.addColorStop(0, 'rgba(255, 252, 220, 1)');
+      sunGlow.addColorStop(0.35, 'rgba(254, 240, 138, 0.5)');
+      sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, Math.min(w, h) * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp glowing sun disc
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Moon (rises slowly as Sun sets, and sets slowly as Sun rises)
+    const moonAlpha = smoothstep(-0.45, 0.55, moonArc);
+    if (moonAlpha > 0.01) {
+      const moonX = w * (0.78 - Math.sin(orbitAngle) * 0.08);
+      const moonY = h * (0.46 - moonArc * 0.30);
+      ctx.save();
+      ctx.globalAlpha = moonAlpha;
+
+      // Soft lunar halo
+      const moonGlow = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, Math.min(w, h) * 0.22);
+      moonGlow.addColorStop(0, 'rgba(226, 232, 240, 0.65)');
+      moonGlow.addColorStop(0.4, 'rgba(148, 163, 184, 0.22)');
+      moonGlow.addColorStop(1, 'rgba(148, 163, 184, 0)');
+      ctx.fillStyle = moonGlow;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, Math.min(w, h) * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Full moon disc + subtle craters
+      const moonDisc = ctx.createRadialGradient(moonX - 6, moonY - 6, 4, moonX, moonY, 22);
+      moonDisc.addColorStop(0, '#ffffff');
+      moonDisc.addColorStop(1, '#cbd5e1');
+      ctx.fillStyle = moonDisc;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 21, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
+      ctx.beginPath();
+      ctx.arc(moonX - 6, moonY - 4, 4.5, 0, Math.PI * 2);
+      ctx.arc(moonX + 7, moonY + 5, 3.5, 0, Math.PI * 2);
+      ctx.arc(moonX + 3, moonY - 9, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Twinkling stars fading in smoothly at night
+    if (sky.night > 0.15) {
+      ctx.save();
+      for (let i = 0; i < 32; i++) {
+        const twinkle = 0.55 + 0.45 * Math.sin(time * 2.5 + i * 1.7);
+        ctx.globalAlpha = Math.min(1, (sky.night - 0.15) * 1.15) * twinkle;
+        ctx.fillStyle = '#ffffff';
+        const sx = ((i * 97 - scrollX * 0.015) % w + w) % w;
+        const sy = (i * 53) % (h * 0.58);
+        ctx.fillRect(sx, sy, (i % 3 === 0 ? 3 : 2), (i % 3 === 0 ? 3 : 2));
+      }
+      ctx.restore();
+    }
+
+    // Layer 1: Far alpine peaks with soft atmospheric snow-cap rim (calm 0.025x parallax)
+    const farSpan = 420;
+    const farOffset = -(scrollX * 0.025) % farSpan;
+    ctx.save();
+    ctx.globalAlpha = 0.58;
+    for (let x = farOffset - farSpan; x < w + farSpan; x += farSpan) {
+      const mGrad = ctx.createLinearGradient(x, h - 210, x, h);
+      mGrad.addColorStop(0, sky.farHill);
+      mGrad.addColorStop(1, sky.horizon);
+      ctx.fillStyle = mGrad;
+      ctx.beginPath();
+      ctx.moveTo(x, h);
+      ctx.lineTo(x + 95, h - 165);
+      ctx.lineTo(x + 175, h - 92);
+      ctx.lineTo(x + 295, h - 198);
+      ctx.lineTo(x + farSpan, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle sunlit snow/ridge rim along peak crests
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(x + 95, h - 165);
+      ctx.lineTo(x + 68, h - 122);
+      ctx.lineTo(x + 96, h - 134);
+      ctx.lineTo(x + 115, h - 126);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(x + 295, h - 198);
+      ctx.lineTo(x + 262, h - 148);
+      ctx.lineTo(x + 296, h - 162);
+      ctx.lineTo(x + 322, h - 150);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Layer 2: Midground shaded rolling hills + evergreen forest silhouettes (calm 0.065x parallax)
+    const hillSpan = 340;
+    const hillOffset = -(scrollX * 0.065) % hillSpan;
+    for (let x = hillOffset - hillSpan; x < w + hillSpan; x += hillSpan) {
+      const hGrad1 = ctx.createLinearGradient(x, h - 115, x + 180, h);
+      hGrad1.addColorStop(0, sky.hillTop);
+      hGrad1.addColorStop(1, sky.hillBot);
+      ctx.fillStyle = hGrad1;
+      ctx.beginPath();
+      ctx.arc(x + 95, h + 10, 108, Math.PI, 0);
+      ctx.fill();
+
+      const hGrad2 = ctx.createLinearGradient(x + 150, h - 90, x + 310, h);
+      hGrad2.addColorStop(0, sky.hillTop);
+      hGrad2.addColorStop(1, sky.hillBot);
+      ctx.fillStyle = hGrad2;
+      ctx.beginPath();
+      ctx.arc(x + 235, h + 10, 84, Math.PI, 0);
+      ctx.fill();
+
+      // Subtle distant pine tree silhouettes on hill crests for depth
+      ctx.fillStyle = sky.hillBot;
+      const trees = [[x + 56, h - 88, 13], [x + 96, h - 98, 16], [x + 132, h - 84, 12], [x + 232, h - 72, 14]];
+      for (const [tx, ty, th] of trees) {
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - th);
+        ctx.lineTo(tx - th * 0.42, ty + 4);
+        ctx.lineTo(tx + th * 0.42, ty + 4);
+        ctx.closePath();
+        ctx.fill();
       }
     }
 
-    // Distant Mario-style hills
-    const hillSpan = 320;
-    const hillOffset = -(scrollX * 0.2) % hillSpan;
-    for (let x = hillOffset - hillSpan; x < w + hillSpan; x += hillSpan) {
-      ctx.fillStyle = theme.hillDark;
-      ctx.beginPath();
-      ctx.arc(x + 90, h, 95, Math.PI, 0);
-      ctx.fill();
-
-      ctx.fillStyle = theme.hill;
-      ctx.beginPath();
-      ctx.arc(x + 220, h, 72, Math.PI, 0);
-      ctx.fill();
-
-      // Cute Mario hill eyes
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.fillRect(x + 76, h - 42, 4, 12);
-      ctx.fillRect(x + 92, h - 42, 4, 12);
-    }
-
-    // Fluffy pixel clouds (integer index prevents floating-point y-flicker)
+    // Volumetric 3-tone clouds tinted by Day/Sunset/Night cycle (gentle 0.11x drift)
     const cloudSpan = 280;
-    const cloudScroll = scrollX * 0.35;
+    const cloudScroll = scrollX * 0.11;
     const firstCloudIdx = Math.floor(cloudScroll / cloudSpan) - 1;
     const lastCloudIdx = Math.ceil((cloudScroll + w) / cloudSpan) + 1;
     for (let i = firstCloudIdx; i <= lastCloudIdx; i++) {
       const cx = i * cloudSpan - cloudScroll + 60;
       const cy = 58 + (((i % 3) + 3) % 3) * 32;
-      drawCloud(ctx, cx, cy);
+      drawCloud(ctx, cx, cy, sky.cloudTop, sky.cloudBot);
     }
+
+    // Subtle elemental atmosphere particles (Ice snow, Water droplets, Fire embers, Wind streaks)
+    const realm = getRealmForLevel(level);
+    ctx.save();
+    if (!invertedMode) {
+      if (realm.id === 'ice') {
+        ctx.fillStyle = 'rgba(240, 249, 255, 0.72)';
+        for (let i = 0; i < 20; i++) {
+          const fx = ((i * 113 - scrollX * 0.18 - time * 18) % w + w) % w;
+          const fy = ((i * 71 + time * (22 + (i % 4) * 6)) % h + h) % h;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 1.5 + (i % 3) * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (realm.id === 'water') {
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.lineWidth = 1.1;
+        for (let i = 0; i < 14; i++) {
+          const bx = ((i * 131 - scrollX * 0.14) % w + w) % w;
+          const by = ((h - ((i * 67 + time * (16 + (i % 3) * 5)) % h)) + h) % h;
+          ctx.beginPath();
+          ctx.arc(bx, by, 2 + (i % 3), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (realm.id === 'fire') {
+        for (let i = 0; i < 18; i++) {
+          const ex = ((i * 127 - scrollX * 0.22) % w + w) % w;
+          const ey = ((h - ((i * 59 + time * (28 + (i % 4) * 7)) % h)) + h) % h;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.75)' : 'rgba(253, 224, 71, 0.7)';
+          ctx.beginPath();
+          ctx.arc(ex, ey, 1.4 + (i % 2) * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (realm.id === 'wind') {
+        ctx.strokeStyle = 'rgba(240, 253, 250, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 10; i++) {
+          const wx = ((i * 173 - scrollX * 0.35 - time * 110) % (w + 80) + (w + 80)) % (w + 80) - 40;
+          const wy = 90 + (i * 61) % Math.max(120, h - 180);
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.quadraticCurveTo(wx + 24, wy - 5, wx + 48, wy);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+
+    // Atmospheric horizon mist tinted gently by realm & time of day
+    ctx.save();
+    ctx.globalAlpha = 0.28;
+    const mistGrad = ctx.createLinearGradient(0, h * 0.70, 0, h);
+    mistGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    mistGrad.addColorStop(1, sky.mist);
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(0, h * 0.70, w, h * 0.30);
+    ctx.restore();
   }
 
-  function drawCloud(ctx, x, y) {
-    ctx.fillStyle = '#ffffff';
+  function drawCloud(ctx, x, y, topColor = '#ffffff', botColor = '#bdd4f2') {
+    // Soft underside shadow
+    ctx.fillStyle = botColor;
+    ctx.beginPath();
+    ctx.arc(x + 2, y + 5, 16, 0, Math.PI * 2);
+    ctx.arc(x + 20, y - 1, 20, 0, Math.PI * 2);
+    ctx.arc(x + 40, y + 5, 16, 0, Math.PI * 2);
+    ctx.rect(x + 2, y + 5, 38, 14);
+    ctx.fill();
+
+    // Main sunlit cloud volume
+    ctx.fillStyle = topColor;
     ctx.beginPath();
     ctx.arc(x, y, 16, 0, Math.PI * 2);
     ctx.arc(x + 18, y - 6, 20, 0, Math.PI * 2);
     ctx.arc(x + 38, y, 16, 0, Math.PI * 2);
     ctx.rect(x, y, 38, 16);
     ctx.fill();
+
+    // Bright upper sunlit rim highlight
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath();
+    ctx.arc(x + 15, y - 10, 12, Math.PI * 1.05, Math.PI * 1.9);
+    ctx.fill();
   }
 
-  function drawPlatform(ctx, p) {
-    const { x, y, w, h, hasQuestion, inverted } = p;
+  function drawPlatform(ctx, p, level = 1, time = 0) {
+    const { x, y, w, h, inverted, floating } = p;
+    const realm = getRealmForLevel(level);
     const brickSize = 24;
+    const bobY = floating ? Math.sin(time * 2.4 + x * 0.015) * 2.5 : 0;
+    const py = y + bobY;
+    const startBrickY = inverted ? py : py + 12;
+    const capY = inverted ? py + h - 14 : py;
 
-    // Main brick body
-    ctx.fillStyle = inverted ? '#7e22ce' : '#c84c0c';
-    ctx.fillRect(x, inverted ? y : y + 12, w, h - 12);
+    // Realistic 3D depth drop shadow (soft floating shadow underneath when floating!)
+    if (floating) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+      ctx.beginPath();
+      ctx.roundRect
+        ? ctx.roundRect(x + 6, py + 8, w, h, 8)
+        : ctx.rect(x + 6, py + 8, w, h);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
+      ctx.fillRect(x + 7, py + 7, w, h);
+    }
 
-    // Brick mortar pattern
-    ctx.strokeStyle = inverted ? '#4c1d95' : '#7c2d12';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const startBrickY = inverted ? y : y + 12;
-    for (let row = 0; row * brickSize < h - 12; row++) {
-      const ry = startBrickY + row * brickSize;
-      ctx.moveTo(x, ry);
-      ctx.lineTo(x + w, ry);
-      const offset = (row % 2) * (brickSize / 2);
-      for (let col = offset; col < w; col += brickSize) {
-        ctx.moveTo(x + col, ry);
-        ctx.lineTo(x + col, Math.min(ry + brickSize, startBrickY + h - 12));
+    // Base body gradient per elemental realm (changes every 3 levels: Gelo, Água, Fogo, Vento)
+    const bodyGrad = ctx.createLinearGradient(x, startBrickY, x, startBrickY + h);
+    if (inverted) {
+      bodyGrad.addColorStop(0, '#3b0764');
+      bodyGrad.addColorStop(1, '#7e22ce');
+    } else if (realm.id === 'ice') {
+      bodyGrad.addColorStop(0, '#38bdf8');
+      bodyGrad.addColorStop(0.4, '#0284c7');
+      bodyGrad.addColorStop(1, '#0c4a6e');
+    } else if (realm.id === 'water') {
+      bodyGrad.addColorStop(0, '#0e7490');
+      bodyGrad.addColorStop(0.45, '#155e75');
+      bodyGrad.addColorStop(1, '#082f49');
+    } else if (realm.id === 'fire') {
+      bodyGrad.addColorStop(0, '#44403c');
+      bodyGrad.addColorStop(0.45, '#292524');
+      bodyGrad.addColorStop(1, '#1c1917');
+    } else {
+      // Wind: carved sky-temple stone/jade
+      bodyGrad.addColorStop(0, '#e2e8f0');
+      bodyGrad.addColorStop(0.45, '#94a3b8');
+      bodyGrad.addColorStop(1, '#475569');
+    }
+    ctx.fillStyle = bodyGrad;
+    ctx.fillRect(x, startBrickY, w, h - 12);
+
+    // Elemental body micro-texture details
+    if (inverted || realm.id === 'wind') {
+      ctx.strokeStyle = inverted ? 'rgba(30, 10, 60, 0.55)' : 'rgba(51, 65, 85, 0.35)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let row = 0; row * brickSize < h - 12; row++) {
+        const ry = startBrickY + row * brickSize;
+        ctx.moveTo(x, ry);
+        ctx.lineTo(x + w, ry);
+        const offset = (row % 2) * (brickSize / 2);
+        for (let col = offset; col < w; col += brickSize) {
+          ctx.moveTo(x + col, ry);
+          ctx.lineTo(x + col, Math.min(ry + brickSize, startBrickY + h - 12));
+        }
+      }
+      ctx.stroke();
+    } else if (realm.id === 'ice') {
+      // Crystalline diagonal glacier facets & frost shimmer
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
+      for (let fx = x + 10; fx < x + w - 18; fx += 34) {
+        ctx.beginPath();
+        ctx.moveTo(fx, startBrickY + 4);
+        ctx.lineTo(fx + 14, startBrickY + 4);
+        ctx.lineTo(fx + 2, startBrickY + Math.min(54, h - 18));
+        ctx.lineTo(fx - 8, startBrickY + Math.min(54, h - 18));
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (realm.id === 'water') {
+      // Shimmering underwater caustics light ribbons
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.32)';
+      ctx.lineWidth = 2;
+      for (let cy = startBrickY + 14; cy < startBrickY + Math.min(90, h - 16); cy += 22) {
+        ctx.beginPath();
+        for (let cx = x + 6; cx < x + w - 6; cx += 18) {
+          const wave = Math.sin(time * 3.2 + cx * 0.06 + cy) * 3;
+          ctx.moveTo(cx, cy + wave);
+          ctx.lineTo(cx + 10, cy - wave);
+        }
+        ctx.stroke();
+      }
+    } else if (realm.id === 'fire') {
+      // Glowing molten magma veins pulsing inside dark basalt
+      const magmaPulse = 0.65 + 0.35 * Math.sin(time * 4.2 + x * 0.02);
+      ctx.strokeStyle = `rgba(249, 115, 22, ${magmaPulse})`;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let mx = x + 16; mx < x + w - 16; mx += 42) {
+        ctx.moveTo(mx, startBrickY + 4);
+        ctx.lineTo(mx - 6, startBrickY + 26);
+        ctx.lineTo(mx + 8, startBrickY + 52);
+        ctx.lineTo(mx + 2, Math.min(startBrickY + 82, startBrickY + h - 16));
+      }
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(254, 240, 138, ${magmaPulse * 0.75})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Ambient occlusion shadow directly beneath the top cap
+    if (!inverted) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.fillRect(x, py + 14, w, 7);
+    }
+
+    // Subtle 3D underside rim bevel on floating islands (Level 3+)
+    if (floating) {
+      const underY = inverted ? py : py + h - 6;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.fillRect(x + 3, underY, w - 6, 6);
+    }
+
+    // Elemental Top Surface Cap (Gelo / Água / Fogo / Vento / Invertido)
+    const capGrad = ctx.createLinearGradient(x, capY, x, capY + 14);
+    let borderCol = '#144416';
+    if (inverted) {
+      capGrad.addColorStop(0, '#0d9488');
+      capGrad.addColorStop(1, '#5eead4');
+      borderCol = '#115e59';
+    } else if (realm.id === 'ice') {
+      capGrad.addColorStop(0, '#ffffff');
+      capGrad.addColorStop(0.55, '#bae6fd');
+      capGrad.addColorStop(1, '#38bdf8');
+      borderCol = '#0369a1';
+    } else if (realm.id === 'water') {
+      capGrad.addColorStop(0, '#a5f3fc');
+      capGrad.addColorStop(0.45, '#06b6d4');
+      capGrad.addColorStop(1, '#0284c7');
+      borderCol = '#0e7490';
+    } else if (realm.id === 'fire') {
+      capGrad.addColorStop(0, '#fef08a');
+      capGrad.addColorStop(0.45, '#f97316');
+      capGrad.addColorStop(1, '#b91c1c');
+      borderCol = '#7f1d1d';
+    } else {
+      // Wind: glowing cloud-jade temple rim
+      capGrad.addColorStop(0, '#f0fdf4');
+      capGrad.addColorStop(0.5, '#6ee7b7');
+      capGrad.addColorStop(1, '#0d9488');
+      borderCol = '#0f766e';
+    }
+    ctx.fillStyle = capGrad;
+    ctx.fillRect(x - 2, capY, w + 4, 14);
+
+    // Animated elemental edge accents on top surface
+    if (!inverted) {
+      if (realm.id === 'ice') {
+        // Hanging crystal icicles below snow lip
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.85)';
+        for (let ix = x + 8; ix < x + w - 10; ix += 24) {
+          const icH = 6 + ((ix % 3) * 3);
+          ctx.beginPath();
+          ctx.moveTo(ix, capY + 14);
+          ctx.lineTo(ix + 7, capY + 14);
+          ctx.lineTo(ix + 3.5, capY + 14 + icH);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (realm.id === 'water') {
+        // Shimmering animated wave crests along top
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let wx = x; wx <= x + w; wx += 14) {
+          const wy = capY + 2 + Math.sin(time * 5 + wx * 0.08) * 1.8;
+          if (wx === x) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+      } else if (realm.id === 'fire') {
+        // Flickering hot lava glow along the upper rim
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.65)';
+        for (let fx = x + 6; fx < x + w - 12; fx += 20) {
+          const fw = 8 + Math.sin(time * 6 + fx) * 3;
+          ctx.fillRect(fx, capY + 1, fw, 3);
+        }
+      } else if (realm.id === 'wind') {
+        // Flowing golden-white air wisps along the top ledge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let ax = x + 6; ax < x + w - 16; ax += 28) {
+          const shift = Math.sin(time * 5 + ax * 0.05) * 2;
+          ctx.moveTo(ax, capY + 3 + shift);
+          ctx.quadraticCurveTo(ax + 10, capY - 2 + shift, ax + 20, capY + 3 + shift);
+        }
+        ctx.stroke();
       }
     }
-    ctx.stroke();
 
-    // Optional Mario "?" block embedded in the middle
-    if (hasQuestion && w >= 72 && h >= 48) {
-      const qx = x + Math.floor(w / 2) - 12;
-      const qy = inverted ? y + h - 40 : y + 16;
-      ctx.fillStyle = '#fbd000';
-      ctx.fillRect(qx, qy, 24, 24);
-      ctx.strokeStyle = '#3a1f0d';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(qx, qy, 24, 24);
-      ctx.fillStyle = '#7c2d12';
-      ctx.font = 'bold 15px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('?', qx + 12, qy + 13);
-    }
-
-    // Lush Mario green grass (top for normal, bottom for inverted ceiling platforms)
-    const grassY = inverted ? y + h - 14 : y;
-    ctx.fillStyle = inverted ? '#2dd4bf' : '#43b047';
-    ctx.fillRect(x - 2, grassY, w + 4, 14);
-    ctx.fillStyle = inverted ? '#99f6e4' : '#74e378';
-    ctx.fillRect(x - 2, inverted ? grassY + 10 : grassY, w + 4, 4);
-
-    // Grass border
-    ctx.strokeStyle = inverted ? '#115e59' : '#1b541d';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x - 2, grassY, w + 4, 14);
-    ctx.strokeStyle = '#3a1f0d';
+    // Crisp rim & block border
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(x - 2, capY, w + 4, 14);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
     ctx.strokeRect(x, startBrickY, w, h - 14);
   }
 
   function drawCone(ctx, cone) {
     const { x, y, w, h, inverted } = cone;
+
+    // Ground cast shadow under cone
+    if (!inverted) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2 + 4, y + h + 1, w * 0.52, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     ctx.save();
     if (inverted) {
@@ -1352,17 +2254,20 @@ window.GameTextures = (() => {
       ctx.translate(-(x + w / 2), -(y + h / 2));
     }
 
-    // Base pipe collar (Mario warp pipe style)
+    // Base pipe collar with 3D cylindrical gradient
     const baseH = Math.min(16, h * 0.25);
-    ctx.fillStyle = '#22c55e';
+    const pipeGrad = ctx.createLinearGradient(x - 3, 0, x + w + 3, 0);
+    pipeGrad.addColorStop(0, '#166534');
+    pipeGrad.addColorStop(0.28, '#86efac');
+    pipeGrad.addColorStop(0.65, '#22c55e');
+    pipeGrad.addColorStop(1, '#14532d');
+    ctx.fillStyle = pipeGrad;
     ctx.fillRect(x - 3, y + h - baseH, w + 6, baseH);
-    ctx.fillStyle = '#86efac';
-    ctx.fillRect(x + 2, y + h - baseH + 2, 6, baseH - 4);
     ctx.strokeStyle = '#14532d';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.8;
     ctx.strokeRect(x - 3, y + h - baseH, w + 6, baseH);
 
-    // Hazard cone body (orange/red + white Mario stripes)
+    // 3D conical hazard body
     const topX = x + w / 2;
     const topY = y;
     const botY = y + h - baseH;
@@ -1372,20 +2277,26 @@ window.GameTextures = (() => {
     ctx.lineTo(x + w - 2, botY);
     ctx.lineTo(x + 2, botY);
     ctx.closePath();
-    ctx.fillStyle = '#f97316';
+
+    const coneGrad = ctx.createLinearGradient(x, 0, x + w, 0);
+    coneGrad.addColorStop(0, '#fb923c');
+    coneGrad.addColorStop(0.32, '#fdba74');
+    coneGrad.addColorStop(0.68, '#ea580c');
+    coneGrad.addColorStop(1, '#9a3412');
+    ctx.fillStyle = coneGrad;
     ctx.fill();
 
-    // Clip stripes inside cone
+    // Clip reflective white stripes + subtle shadow inside cone
     ctx.save();
     ctx.clip();
-    ctx.fillStyle = '#ffffff';
+    const stripeGrad = ctx.createLinearGradient(x, 0, x + w, 0);
+    stripeGrad.addColorStop(0, '#e2e8f0');
+    stripeGrad.addColorStop(0.35, '#ffffff');
+    stripeGrad.addColorStop(1, '#94a3b8');
+    ctx.fillStyle = stripeGrad;
     const stripeH = (botY - topY) * 0.18;
     ctx.fillRect(x, topY + (botY - topY) * 0.28, w, stripeH);
     ctx.fillRect(x, topY + (botY - topY) * 0.62, w, stripeH);
-
-    // Shading on right side
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
-    ctx.fillRect(topX + 2, topY, w / 2, botY - topY);
     ctx.restore();
 
     // Outline
@@ -1394,8 +2305,8 @@ window.GameTextures = (() => {
     ctx.lineTo(x + w - 2, botY);
     ctx.lineTo(x + 2, botY);
     ctx.closePath();
-    ctx.strokeStyle = '#3a1f0d';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.85)';
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.restore();
@@ -1409,51 +2320,535 @@ window.GameTextures = (() => {
 
     ctx.save();
     ctx.translate(coin.x, coin.y);
-    ctx.fillStyle = '#fbd000';
+    const coinGrad = ctx.createRadialGradient(-rx * 0.3, -4, 1, 0, 0, ry);
+    coinGrad.addColorStop(0, '#fef9c3');
+    coinGrad.addColorStop(0.45, '#fbd000');
+    coinGrad.addColorStop(1, '#b45309');
+    ctx.fillStyle = coinGrad;
     ctx.beginPath();
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#78350f';
     ctx.stroke();
 
     if (rx > 6) {
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(-1.5, -6, 3, 12);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.fillRect(-1.5, -6, 2.6, 12);
     }
     ctx.restore();
   }
 
-  function drawCatLeg(ctx, hipX, hipY, kneeAngle, pawAngle, len1, len2, fill, stroke) {
-    const kx = hipX + Math.sin(kneeAngle) * len1;
-    const ky = hipY + Math.cos(kneeAngle) * len1;
-    const px = kx + Math.sin(kneeAngle + pawAngle) * len2;
-    const py = ky + Math.cos(kneeAngle + pawAngle) * len2;
+  function drawHeart(ctx, heart, time) {
+    if (heart.collected) return;
+    const bob = Math.sin(time * 5 + heart.x * 0.04) * 4;
+    const scale = 1 + Math.sin(time * 6) * 0.08;
+    const hx = heart.x;
+    const hy = heart.y + bob;
 
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(hipX, hipY);
-    ctx.lineTo(kx, ky);
-    ctx.lineTo(px, py);
-    ctx.lineWidth = 6.5;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-    ctx.lineWidth = 3.8;
-    ctx.strokeStyle = fill;
-    ctx.stroke();
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.scale(scale, scale);
 
-    // Cute rounded paw
+    // Golden glow aura
     ctx.beginPath();
-    ctx.ellipse(px + 1.5, py, 3.6, 2.4, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.arc(0, 0, 16, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.28)';
     ctx.fill();
-    ctx.lineWidth = 1.4;
-    ctx.strokeStyle = stroke;
+
+    // Heart shape
+    ctx.beginPath();
+    ctx.moveTo(0, 8);
+    ctx.bezierCurveTo(-14, -2, -12, -13, -5, -13);
+    ctx.bezierCurveTo(-1, -13, 0, -9, 0, -8);
+    ctx.bezierCurveTo(0, -9, 1, -13, 5, -13);
+    ctx.bezierCurveTo(12, -13, 14, -2, 0, 8);
+    ctx.closePath();
+    ctx.fillStyle = '#f43f5e';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#881337';
+    ctx.stroke();
+
+    // Shine highlight
+    ctx.fillStyle = '#ffe4e6';
+    ctx.beginPath();
+    ctx.arc(-4.5, -7, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawTaperedLimb(ctx, x1, y1, x2, y2, r1, r2, fillStyle, strokeStyle) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+
+    ctx.beginPath();
+    ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+    ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+    ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx));
+    ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+    ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx));
+    ctx.closePath();
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = strokeStyle;
     ctx.stroke();
   }
 
-  function drawBird(ctx, bird, skin, time, label, gravityDir = 1) {
+  function drawCatLegIK(ctx, hipX, hipY, targetX, targetY, len1, len2, bendDir, fill, stripeColor, showClaws = false, bootId = null) {
+    // 2-bone analytical IK for fluid, natural feline joint motion (bendDir: +1 hind hock, -1 front elbow)
+    const dx = targetX - hipX;
+    const dy = targetY - hipY;
+    const maxReach = (len1 + len2) * 0.96;
+    const dist = Math.max(2, Math.min(maxReach, Math.hypot(dx, dy)));
+    const baseAngle = Math.atan2(dy, dx);
+    const cosA = Math.max(-1, Math.min(1, (len1 * len1 + dist * dist - len2 * len2) / (2 * len1 * dist)));
+    const angleA = baseAngle + bendDir * Math.acos(cosA);
+
+    const kx = hipX + Math.cos(angleA) * len1;
+    const ky = hipY + Math.sin(angleA) * len1;
+    const px = hipX + (dx / (Math.hypot(dx, dy) || 1)) * dist;
+    const py = hipY + (dy / (Math.hypot(dx, dy) || 1)) * dist;
+
+    drawTaperedLimb(ctx, hipX, hipY, kx, ky, 3.6, 2.2, fill, 'rgba(58, 31, 13, 0.5)');
+    drawTaperedLimb(ctx, kx, ky, px, py, 2.1, 1.4, fill, 'rgba(58, 31, 13, 0.5)');
+
+    // Subtle tabby stripe on upper leg
+    const sx = (hipX + kx) * 0.5;
+    const sy = (hipY + ky) * 0.5;
+    ctx.strokeStyle = stripeColor;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(sx - 2, sy - 1);
+    ctx.lineTo(sx + 2, sy + 1);
+    ctx.stroke();
+
+    if (bootId) {
+      // Draw equipped 3D cat boot over ankle & paw
+      const bootStyles = {
+        boots_leather: { top: '#92400e', bot: '#451a03', trim: '#fbbf24' },
+        boots_winged:  { top: '#ef4444', bot: '#991b1b', trim: '#fde047' },
+        boots_crystal: { top: '#7dd3fc', bot: '#0284c7', trim: '#e0f2fe' },
+        boots_gold:    { top: '#fef08a', bot: '#d97706', trim: '#ffffff' }
+      };
+      const st = bootStyles[bootId] || bootStyles.boots_leather;
+      const mx = kx * 0.38 + px * 0.62;
+      const my = ky * 0.38 + py * 0.62;
+      drawTaperedLimb(ctx, mx, my, px, py, 2.4, 2.1, st.top, '#1e1b4b');
+
+      const bGrad = ctx.createLinearGradient(px, py - 3, px, py + 3);
+      bGrad.addColorStop(0, st.top);
+      bGrad.addColorStop(1, st.bot);
+      ctx.beginPath();
+      ctx.ellipse(px + 2.1, py, 4.3, 2.6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = bGrad;
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#1e1b4b';
+      ctx.stroke();
+
+      // Cuff trim / buckle
+      ctx.fillStyle = st.trim;
+      ctx.fillRect(mx - 2, my - 1, 4, 1.8);
+
+      // Little white wing on winged boots
+      if (bootId === 'boots_winged') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(px - 1, py - 1);
+        ctx.lineTo(px - 6, py - 5);
+        ctx.lineTo(px - 3, py + 0.5);
+        ctx.closePath();
+        ctx.fill();
+      }
+      return;
+    }
+
+    // White-sock feline paw
+    const pawGrad = ctx.createLinearGradient(px, py - 2.4, px, py + 2.4);
+    pawGrad.addColorStop(0, '#ffffff');
+    pawGrad.addColorStop(1, '#e7d8c9');
+    ctx.beginPath();
+    ctx.ellipse(px + 2, py, 3.9, 2.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pawGrad;
+    ctx.fill();
+    ctx.lineWidth = 0.85;
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.6)';
+    ctx.stroke();
+
+    const clawLen = showClaws ? 3.2 : 1.5;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    ctx.moveTo(px + 4.4, py - 0.9);
+    ctx.lineTo(px + 4.4 + clawLen, py - 1.3);
+    ctx.moveTo(px + 4.7, py + 0.5);
+    ctx.lineTo(px + 4.7 + clawLen, py + 0.6);
+    ctx.stroke();
+  }
+
+  function drawBackAccessory(ctx, backId, skin, time) {
+    const w1 = Math.sin(time * 18) * 4.5;
+    const w2 = Math.cos(time * 22) * 5.5;
+
+    if (!backId || backId === 'scarf_wind') {
+      const col = backId === 'scarf_wind' ? '#38bdf8' : skin.capColor;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(5, -3);
+      ctx.quadraticCurveTo(-10, -7 + w1, -25, -4 + w2);
+      ctx.lineWidth = backId === 'scarf_wind' ? 4.8 : 4.0;
+      ctx.strokeStyle = col;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(5, -1);
+      ctx.quadraticCurveTo(-9, 1 + w2 * 0.7, -22, 3 + w1);
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = col;
+      ctx.stroke();
+      return;
+    }
+
+    if (backId === 'wings_olympus') {
+      // Majestic golden articulated wings flapping gently
+      const flap = Math.sin(time * 12) * 6;
+      ctx.save();
+      const wGrad = ctx.createLinearGradient(0, -24, -22, 4);
+      wGrad.addColorStop(0, '#fef9c3');
+      wGrad.addColorStop(0.55, '#fbbf24');
+      wGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = wGrad;
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.2;
+
+      ctx.beginPath();
+      ctx.moveTo(4, -5);
+      ctx.quadraticCurveTo(-8, -24 + flap, -24, -18 + flap);
+      ctx.quadraticCurveTo(-17, -10 + flap * 0.6, -21, -7 + flap * 0.5);
+      ctx.quadraticCurveTo(-12, -4 + flap * 0.3, -15, -1);
+      ctx.quadraticCurveTo(-6, -2, 4, -3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    // Flowing 3D cloth cape (cape_forest, cape_royal, cape_cosmic)
+    ctx.save();
+    const capePal = {
+      cape_forest: ['#22c55e', '#14532d', '#bbf7d0'],
+      cape_royal:  ['#ef4444', '#7f1d1d', '#ffffff'],
+      cape_cosmic: ['#6366f1', '#1e1b4b', '#fde047']
+    }[backId] || ['#ef4444', '#7f1d1d', '#ffffff'];
+
+    const cGrad = ctx.createLinearGradient(6, -6, -26, 8);
+    cGrad.addColorStop(0, capePal[0]);
+    cGrad.addColorStop(1, capePal[1]);
+    ctx.fillStyle = cGrad;
+    ctx.beginPath();
+    ctx.moveTo(7, -6);
+    ctx.bezierCurveTo(-6, -11 + w1 * 0.6, -18, -10 + w2, -28, -2 + w2);
+    ctx.lineTo(-24, 8 + w1 * 0.8);
+    ctx.bezierCurveTo(-14, 4 + w1 * 0.4, -2, 2, 6, -1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+    ctx.stroke();
+
+    if (backId === 'cape_royal') {
+      // White ermine collar trim
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(5, -4, 4.5, 2.4, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (backId === 'cape_cosmic') {
+      // Twinkling stars inside galaxy cape
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-12, -3 + w1 * 0.3, 2, 2);
+      ctx.fillRect(-19, 1 + w2 * 0.4, 2.2, 2.2);
+      ctx.fillRect(-8, 1 + w1 * 0.2, 1.6, 1.6);
+    }
+    ctx.restore();
+  }
+
+  function drawTorsoAccessory(ctx, neckId, time) {
+    if (!neckId || neckId === 'glasses_aviator') return;
+
+    if (neckId === 'collar_bell') {
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(8, -5.5);
+      ctx.quadraticCurveTo(13, 0, 10, 5);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.arc(12.8, 3.8, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (neckId === 'amulet_elements') {
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(8, -5);
+      ctx.quadraticCurveTo(13, 1, 10.5, 5);
+      ctx.stroke();
+
+      const pulse = 0.75 + 0.25 * Math.sin(time * 6);
+      ctx.fillStyle = `rgba(56, 189, 248, ${pulse})`;
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(13, 1.5);
+      ctx.lineTo(15.5, 4);
+      ctx.lineTo(13, 6.5);
+      ctx.lineTo(10.5, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (neckId === 'armor_paladin') {
+      // Sculpted silver & gold royal chestplate
+      const aGrad = ctx.createLinearGradient(-6, -6, 14, 8);
+      aGrad.addColorStop(0, '#f8fafc');
+      aGrad.addColorStop(0.55, '#cbd5e1');
+      aGrad.addColorStop(1, '#64748b');
+      ctx.fillStyle = aGrad;
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-2, -5.5);
+      ctx.lineTo(11, -6.2);
+      ctx.quadraticCurveTo(15.5, 0, 12.5, 6);
+      ctx.quadraticCurveTo(5, 8.5, -3, 5.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  function drawHeadAccessory(ctx, headId, skin, time) {
+    if (!headId) return;
+
+    if (headId === 'cap_classic') {
+      ctx.beginPath();
+      ctx.arc(-1, -5, 9.5, Math.PI, 0);
+      ctx.closePath();
+      ctx.fillStyle = skin.capColor;
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#22140c';
+      ctx.stroke();
+
+      ctx.fillStyle = skin.capColor;
+      ctx.fillRect(1, -6.5, 11, 3.2);
+      ctx.strokeRect(1, -6.5, 11, 3.2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(1, -9.5, 4.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = skin.capColor === '#ffffff' ? '#ef4444' : skin.capColor;
+      ctx.font = 'bold 7px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(skin.capBadge, 1, -9);
+      return;
+    }
+
+    if (headId === 'bandana_ninja') {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-8.5, -7.2, 18, 3.6);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(2, -6.8, 6, 2.6);
+      return;
+    }
+
+    if (headId === 'hat_explorer') {
+      ctx.fillStyle = '#92400e';
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(0.5, -5.5, 13.5, 2.6, -0.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -6, 8, Math.PI, 0);
+      ctx.fillStyle = '#b45309';
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-7.5, -7.5, 15, 2);
+      return;
+    }
+
+    if (headId === 'helm_viking') {
+      const hGrad = ctx.createLinearGradient(-8, -14, 8, -4);
+      hGrad.addColorStop(0, '#fef08a');
+      hGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = hGrad;
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(0, -5.2, 9.2, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Curved ivory viking horns
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath();
+      ctx.moveTo(-7, -8);
+      ctx.quadraticCurveTo(-15, -13, -12, -19);
+      ctx.quadraticCurveTo(-9, -13, -4, -10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(6, -8);
+      ctx.quadraticCurveTo(14, -13, 12, -19);
+      ctx.quadraticCurveTo(8, -13, 3, -10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      return;
+    }
+
+    if (headId === 'crown_royal') {
+      const cGrad = ctx.createLinearGradient(-7, -16, 7, -6);
+      cGrad.addColorStop(0, '#fef08a');
+      cGrad.addColorStop(0.5, '#fbbf24');
+      cGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = cGrad;
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-6.5, -6.5);
+      ctx.lineTo(-7.5, -14.5);
+      ctx.lineTo(-3, -10.5);
+      ctx.lineTo(0.5, -16.5);
+      ctx.lineTo(4, -10.5);
+      ctx.lineTo(8, -14.5);
+      ctx.lineTo(7, -6.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Ruby & diamond gems
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(0.5, -9.2, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(-3.8, -8.8, 1.1, 0, Math.PI * 2);
+      ctx.arc(4.6, -8.8, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (headId === 'halo_celestial') {
+      const bob = Math.sin(time * 5) * 1.4;
+      ctx.save();
+      ctx.strokeStyle = '#fde047';
+      ctx.shadowColor = '#fef08a';
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(0, -18.5 + bob, 9.5, 2.8, -0.06, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawSpiralHelix(ctx, rollAngle, layer) {
+    // 3D depth-sorted double-helix wind ribbons (back strand behind cat, front strand over cat)
+    ctx.save();
+    ctx.lineCap = 'round';
+    const colors = ['rgba(56, 189, 248, 0.92)', 'rgba(253, 224, 71, 0.85)'];
+    for (let strand = 0; strand < 2; strand++) {
+      const phaseOffset = strand * Math.PI;
+      ctx.strokeStyle = colors[strand];
+      ctx.lineWidth = layer === 'front' ? 3.2 : 2.2;
+      ctx.globalAlpha = layer === 'front' ? 0.92 : 0.42;
+
+      for (let seg = 0; seg < 14; seg++) {
+        const t0 = seg / 14;
+        const t1 = (seg + 1) / 14;
+        const a0 = rollAngle * 2.2 + phaseOffset - t0 * Math.PI * 2.6;
+        const a1 = rollAngle * 2.2 + phaseOffset - t1 * Math.PI * 2.6;
+        const zMid = Math.cos((a0 + a1) * 0.5); // >0 front, <=0 back
+        if ((layer === 'front' && zMid <= 0) || (layer === 'back' && zMid > 0)) continue;
+
+        const rad0 = 13 + (1 - t0) * 6;
+        const rad1 = 13 + (1 - t1) * 6;
+        const x0 = 16 - t0 * 54;
+        const x1 = 16 - t1 * 54;
+        const y0 = Math.sin(a0) * rad0;
+        const y1 = Math.sin(a1) * rad1;
+
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawBird(ctx, bird, skin, time, label, gravityDir = 1, shadowPlatY = null) {
+    // Blink during post-hit invulnerability
+    if (bird.invulnTimer > 0 && Math.floor(time * 16) % 2 === 0) {
+      return;
+    }
+
+    // Dynamic altitude-responsive ground contact shadow on platform below
+    if (shadowPlatY !== null) {
+      const dist = Math.max(0, (shadowPlatY - (bird.y + gravityDir * bird.radius)) * gravityDir);
+      if (dist < 190) {
+        const factor = Math.max(0.18, 1 - dist / 190);
+        ctx.save();
+        const shGrad = ctx.createRadialGradient(bird.x + 1, shadowPlatY + 1, 2, bird.x + 1, shadowPlatY + 1, 22 * factor);
+        shGrad.addColorStop(0, `rgba(0, 0, 0, ${0.38 * factor})`);
+        shGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.ellipse(bird.x + 1, shadowPlatY + 1, 22 * factor, 4.5 * factor, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Subtle ninja motion trail
+    if (bird.trail && bird.trail.length > 1) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (let i = 1; i < bird.trail.length; i++) {
+        const t0 = bird.trail[i - 1];
+        const t1 = bird.trail[i];
+        const frac = i / bird.trail.length;
+        ctx.beginPath();
+        ctx.moveTo(t0.x, t0.y);
+        ctx.lineTo(t1.x, t1.y);
+        ctx.lineWidth = 4 + frac * 10;
+        ctx.strokeStyle = skin.trailColor;
+        ctx.globalAlpha = frac * 0.16;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     ctx.save();
     ctx.translate(bird.x, bird.y);
     if (gravityDir === -1) {
@@ -1462,75 +2857,80 @@ window.GameTextures = (() => {
 
     const r = bird.radius; // 18px: paws sit at y = +r when grounded
     let bodyTilt = 0;
-    let bodyStretchX = 1;
-    let bodyStretchY = 1;
+    let bodyStretchX = 1.02;
+    let bodyStretchY = 1.0;
     let crouchY = 0;
-    let spiralPhase = 0;
+    let rollAngle = 0;
 
-    // Determine realistic feline posture & limb angles
-    let backLegA = 0, backKneeA = 0;
-    let backLegB = 0, backKneeB = 0;
-    let frontLegA = 0, frontKneeA = 0;
-    let frontLegB = 0, frontKneeB = 0;
+    // Foot IK targets relative to body center (smooth elliptical trajectories)
+    let bFootA = { x: -11, y: r };
+    let bFootB = { x: -7, y: r };
+    let fFootA = { x: 10, y: r };
+    let fFootB = { x: 7, y: r };
 
-    if (bird.charging) {
-      // Crouched predator pounce stance
-      const c = bird.chargeRatio;
-      crouchY = c * 6;
-      bodyTilt = -0.18 * c;
-      bodyStretchX = 1 + c * 0.14;
-      bodyStretchY = 1 - c * 0.16;
-      backLegA = -0.85 * c - 0.2; backKneeA = 1.35 * c + 0.35;
-      backLegB = -0.75 * c - 0.1; backKneeB = 1.25 * c + 0.3;
-      frontLegA = 0.55 * c + 0.15; frontKneeA = -0.65 * c - 0.2;
-      frontLegB = 0.45 * c + 0.1; frontKneeB = -0.55 * c - 0.15;
-    } else if (bird.onGround) {
-      // Realistic feline run / gallop cycle
-      const run = time * 17;
-      const s1 = Math.sin(run);
-      const s2 = Math.sin(run + Math.PI * 0.85);
-      crouchY = Math.abs(Math.cos(run)) * -1.8;
-      bodyTilt = Math.cos(run) * 0.08;
-      backLegA = s1 * 0.65 - 0.15; backKneeA = Math.max(0.1, -s1 * 0.6 + 0.35);
-      backLegB = -s1 * 0.65 - 0.15; backKneeB = Math.max(0.1, s1 * 0.6 + 0.35);
-      frontLegA = s2 * 0.65 + 0.12; frontKneeA = Math.min(-0.1, -s2 * 0.5 - 0.25);
-      frontLegB = -s2 * 0.65 + 0.12; frontKneeB = Math.min(-0.1, s2 * 0.5 - 0.25);
+    function gallopFoot(hipX, phase, strideX, liftY) {
+      const s = Math.sin(phase);
+      const c = Math.cos(phase);
+      const lift = c > 0 ? Math.pow(c, 1.3) * liftY : 0;
+      return { x: hipX + s * strideX, y: r - lift };
+    }
+
+    if (bird.onGround) {
+      // Muybridge 4-beat feline gallop with smooth elliptical paw arcs
+      const run = time * 16.5;
+      const stride = Math.sin(run * 2);
+      crouchY = -0.8 + stride * 0.6;
+      bodyTilt = Math.cos(run) * 0.035;
+      bodyStretchX = 1.03 + stride * 0.025;
+      bodyStretchY = 0.99 - stride * 0.02;
+
+      bFootA = gallopFoot(-10, run, 8.5, 5.5);
+      bFootB = gallopFoot(-10, run + 0.65, 8.5, 5.5);
+      fFootA = gallopFoot(9, run + Math.PI, 9.0, 6.0);
+      fFootB = gallopFoot(9, run + Math.PI + 0.65, 9.0, 6.0);
     } else if (bird.trick === 'mortal') {
-      // Realistic tucked somersault (limbs tuck tight at start, extend for landing)
+      // Tucked ninja somersault (paws tuck smoothly toward chest, then extend to land)
       const spinProgress = Math.min(1, Math.abs(bird.trickAngle) / (Math.PI * 2));
       const tuck = Math.sin(Math.min(1, spinProgress * 1.15) * Math.PI);
       bodyTilt = bird.trickAngle;
-      backLegA = -1.1 * tuck - 0.2; backKneeA = 1.6 * tuck + 0.3;
-      backLegB = -1.0 * tuck - 0.2; backKneeB = 1.5 * tuck + 0.3;
-      frontLegA = 1.0 * tuck + 0.2; frontKneeA = -1.5 * tuck - 0.3;
-      frontLegB = 0.9 * tuck + 0.2; frontKneeB = -1.4 * tuck - 0.3;
+      bFootA = { x: -12 + tuck * 7, y: 16 - tuck * 6 };
+      bFootB = { x: -9 + tuck * 5, y: 16 - tuck * 6 };
+      fFootA = { x: 11 - tuck * 6, y: 16 - tuck * 6 };
+      fFootB = { x: 8 - tuck * 5, y: 16 - tuck * 6 };
     } else if (bird.trick === 'spiral') {
-      // Realistic extended corkscrew spiral along jump axis
-      spiralPhase = bird.trickAngle;
-      bodyTilt = Math.max(-0.4, Math.min(0.45, (bird.vy * gravityDir) / 700));
-      bodyStretchX = 1.16;
-      bodyStretchY = Math.cos(spiralPhase * 1.6);
-      if (Math.abs(bodyStretchY) < 0.28) bodyStretchY = bodyStretchY < 0 ? -0.28 : 0.28;
-      backLegA = -0.85; backKneeA = 0.25;
-      backLegB = -0.7; backKneeB = 0.2;
-      frontLegA = 0.85; frontKneeA = -0.2;
-      frontLegB = 0.7; frontKneeB = -0.15;
+      // Crystal-clear 3D corkscrew twist spin (expressive tilt, orbiting limbs & double-helix trail)
+      rollAngle = bird.trickAngle * 1.45;
+      const pitch = Math.max(-0.35, Math.min(0.4, (bird.vy * gravityDir) / 700));
+      bodyTilt = pitch + Math.sin(rollAngle) * 0.36;
+      crouchY = Math.cos(rollAngle) * 2.5;
+      bodyStretchX = 1.12;
+      bodyStretchY = 1.0;
+
+      const orbA = Math.sin(rollAngle) * 6.0;
+      const orbB = Math.sin(rollAngle + Math.PI) * 6.0;
+      bFootA = { x: -16 + Math.cos(rollAngle) * 3, y: 10 + orbA };
+      bFootB = { x: -14 - Math.cos(rollAngle) * 3, y: 10 + orbB };
+      fFootA = { x: 15 - Math.cos(rollAngle) * 3, y: 9 - orbA };
+      fFootB = { x: 13 + Math.cos(rollAngle) * 3, y: 10 - orbB };
     } else {
-      // Airborne leap / landing preparation
-      const vNorm = Math.max(-1, Math.min(1, (bird.vy * gravityDir) / 550));
-      bodyTilt = vNorm * 0.42;
+      // Fluid airborne leap & cat righting reflex
+      const vNorm = Math.max(-1, Math.min(1, (bird.vy * gravityDir) / 520));
+      bodyTilt = vNorm * 0.36;
+      const sway = Math.sin(time * 14) * 1.2;
       if (vNorm < 0) {
-        // Rising leap: stretched feline body
-        backLegA = -0.75; backKneeA = 0.25;
-        backLegB = -0.55; backKneeB = 0.3;
-        frontLegA = 0.7; frontKneeA = -0.25;
-        frontLegB = 0.5; frontKneeB = -0.2;
+        bodyStretchX = 1.07;
+        bodyStretchY = 0.96;
+        bFootA = { x: -17, y: 13 + sway };
+        bFootB = { x: -14, y: 14 - sway };
+        fFootA = { x: 16, y: 12 - sway };
+        fFootB = { x: 13, y: 13 + sway };
       } else {
-        // Falling: cat righting reflex extending all 4 paws down for landing
-        backLegA = -0.15; backKneeA = 0.35;
-        backLegB = 0.1; backKneeB = 0.25;
-        frontLegA = 0.25; frontKneeA = -0.2;
-        frontLegB = 0.05; frontKneeB = -0.15;
+        bodyStretchX = 1.01;
+        bodyStretchY = 1.01;
+        bFootA = { x: -10, y: 17 + sway * 0.5 };
+        bFootB = { x: -7, y: 17 - sway * 0.5 };
+        fFootA = { x: 10, y: 17 - sway * 0.5 };
+        fFootB = { x: 7, y: 17 + sway * 0.5 };
       }
     }
 
@@ -1546,102 +2946,262 @@ window.GameTextures = (() => {
       ctx.fill();
     }
 
-    const legLen1 = 7.5;
-    const legLen2 = 7.5 - crouchY * 0.35;
+    // Back layer of 3D double-helix corkscrew ribbon (passes behind the cat)
+    if (bird.trick === 'spiral') {
+      drawSpiralHelix(ctx, rollAngle, 'back');
+    }
 
-    // Far-side legs (drawn behind torso for depth)
-    drawCatLeg(ctx, -9, 5, backLegB, backKneeB, legLen1, legLen2, skin.wingColor, '#22140c');
-    drawCatLeg(ctx, 8, 5, frontLegB, frontKneeB, legLen1, legLen2, skin.wingColor, '#22140c');
+    const legLen1 = 8.2;
+    const legLen2 = 8.0;
+    const showClaws = !bird.onGround;
+    const rollSin = Math.sin(rollAngle);
 
-    // Articulated S-curve cat tail
-    const tailBaseWave = Math.sin(time * (bird.charging ? 14 : 9)) * 5;
-    const tailTipWave = Math.cos(time * 11) * 6;
+    const farHipY = 5.5 - rollSin * 3.2;
+    const nearHipY = 6.0 + rollSin * 3.2;
+
+    const eq = bird.equipped || { head: 'cap_classic', feet: null, back: null, neck: null };
+
+    // Far-side legs (darkened slightly for true 3D depth separation)
+    ctx.save();
+    ctx.globalAlpha = 0.92;
+    drawCatLegIK(ctx, -10, farHipY, bFootB.x, bFootB.y, legLen1, legLen2, -1, skin.wingColor, skin.stripeColor, showClaws, eq.feet);
+    drawCatLegIK(ctx, 8, farHipY - 0.5, fFootB.x, fFootB.y, legLen1, legLen2, 1, skin.wingColor, skin.stripeColor, showClaws, eq.feet);
+    ctx.restore();
+
+    // Back Accessory (Ninja scarf, Capes, or Olympus Wings)
+    drawBackAccessory(ctx, eq.back, skin, time);
+
+    // Articulated S-curve bi-color ringed tabby tail (orange & cream-white rings)
+    const tailFreq = bird.onGround ? 10 : 18;
+    const tailBaseWave = Math.sin(time * tailFreq) * 4.5 + rollSin * 4;
+    const tailTipWave = Math.cos(time * (tailFreq + 4)) * 6 - rollSin * 5;
     ctx.beginPath();
-    ctx.moveTo(-13, 1);
-    ctx.bezierCurveTo(-24, -4 + tailBaseWave, -28, -14 + tailTipWave, -22, -19 + tailTipWave);
-    ctx.lineWidth = 5.5;
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#22140c';
+    ctx.moveTo(-15, 0);
+    ctx.bezierCurveTo(-25, -4 + tailBaseWave, -30, -14 + tailTipWave, -23, -19 + tailTipWave);
+    ctx.lineWidth = 5.8;
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.75)';
     ctx.stroke();
-    ctx.lineWidth = 3.2;
+    ctx.lineWidth = 4.0;
+    ctx.strokeStyle = skin.bellyColor;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.setLineDash([3.2, 2.8]);
+    ctx.lineWidth = 4.0;
     ctx.strokeStyle = skin.bodyColor;
     ctx.stroke();
+    ctx.restore();
 
-    // Elongated agile feline torso
+    // Anatomical feline torso with 3D sunlit rim & soft underside shadow
+    const torsoGrad = ctx.createLinearGradient(-15, -10 + rollSin * 3, 12, 12);
+    torsoGrad.addColorStop(0, '#fbbf24');
+    torsoGrad.addColorStop(0.28, skin.bodyColor);
+    torsoGrad.addColorStop(0.82, skin.wingColor);
+    torsoGrad.addColorStop(1, '#78350f');
     ctx.beginPath();
-    ctx.ellipse(-1, 2, 14, 9.5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = skin.bodyColor;
+    ctx.moveTo(-16, 1);
+    ctx.bezierCurveTo(-16, -6, -9, -8, -3, -6);
+    ctx.bezierCurveTo(2, -5, 6, -8, 11, -7);
+    ctx.bezierCurveTo(15, -5, 16, 1, 13, 6);
+    ctx.bezierCurveTo(7, 9, 0, 8, -5, 7);
+    ctx.bezierCurveTo(-10, 7, -15, 6, -16, 1);
+    ctx.closePath();
+    ctx.fillStyle = torsoGrad;
     ctx.fill();
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = '#22140c';
+    ctx.lineWidth = 1.05;
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.72)';
     ctx.stroke();
 
-    // Overalls belly patch on torso
+    // Subtle sunlit dorsal rim light for crisp 3D volume
+    ctx.strokeStyle = 'rgba(255, 251, 235, 0.42)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
-    ctx.ellipse(0, 5.5, 9.5, 5.2, 0, 0, Math.PI);
-    ctx.fillStyle = skin.bellyColor;
+    ctx.moveTo(-13, -4.5);
+    ctx.bezierCurveTo(-8, -7, -2, -5.5, 9, -6.5);
+    ctx.stroke();
+
+    // Tabby stripes wrapping smoothly around torso
+    const stripeShiftY = rollSin * 3.2;
+    ctx.strokeStyle = skin.stripeColor;
+    ctx.lineWidth = 1.85;
+    ctx.beginPath();
+    ctx.moveTo(-11, -5 + stripeShiftY); ctx.quadraticCurveTo(-8, 0 + stripeShiftY, -11, 5 + stripeShiftY * 0.4);
+    ctx.moveTo(-5, -5.5 + stripeShiftY); ctx.quadraticCurveTo(-2, 0 + stripeShiftY, -5, 5 + stripeShiftY * 0.4);
+    ctx.moveTo(1, -5.5 + stripeShiftY); ctx.quadraticCurveTo(4, 0 + stripeShiftY, 1, 4.5 + stripeShiftY * 0.4);
+    ctx.moveTo(7, -5 + stripeShiftY); ctx.quadraticCurveTo(9, 0 + stripeShiftY, 6.5, 4 + stripeShiftY * 0.4);
+    ctx.stroke();
+
+    // Wind-fluttering fur tufts along back/neck
+    const furFlutter = Math.sin(time * 28) * 1.8;
+    ctx.fillStyle = skin.bodyColor;
+    ctx.beginPath();
+    ctx.moveTo(-12, -5);
+    ctx.lineTo(-16, -8 + furFlutter);
+    ctx.lineTo(-8, -6.5);
+    ctx.moveTo(-4, -5.5);
+    ctx.lineTo(-8, -9 - furFlutter);
+    ctx.lineTo(0, -5.5);
     ctx.fill();
 
-    // Near-side legs (drawn in front of torso)
-    drawCatLeg(ctx, -8, 6, backLegA, backKneeA, legLen1, legLen2, skin.bodyColor, '#22140c');
-    drawCatLeg(ctx, 9, 6, frontLegA, frontKneeA, legLen1, legLen2, skin.bodyColor, '#22140c');
+    // Creamy white chest bib & belly fur extending up throat (bi-color tabby look)
+    const chestGrad = ctx.createLinearGradient(0, -2, 14, 8);
+    chestGrad.addColorStop(0, '#ffffff');
+    chestGrad.addColorStop(1, '#e7d8c9');
+    ctx.beginPath();
+    ctx.moveTo(-4, 7);
+    ctx.quadraticCurveTo(6, 9.5, 13.5, 5.5);
+    ctx.quadraticCurveTo(16, 0, 12.5, -4.5);
+    ctx.quadraticCurveTo(8, 2.5, -4, 7);
+    ctx.closePath();
+    ctx.fillStyle = chestGrad;
+    ctx.fill();
 
-    // Cat Head (positioned forward-up)
+    // Fine directional fur ridges on chest & flanks
+    ctx.strokeStyle = 'rgba(146, 61, 13, 0.25)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(6, 2); ctx.lineTo(10, 4.5);
+    ctx.moveTo(3, 4); ctx.lineTo(7, 6);
+    ctx.moveTo(-8, -1); ctx.lineTo(-11, 1);
+    ctx.stroke();
+
+    // Torso/Neck Adornments (Bell collar, Elemental Amulet, Royal Paladin Armor)
+    drawTorsoAccessory(ctx, eq.neck, time);
+
+    // Near-side legs (IK with natural feline joint bend + optional Boots)
+    drawCatLegIK(ctx, -9, nearHipY, bFootA.x, bFootA.y, legLen1, legLen2, -1, skin.bodyColor, skin.stripeColor, showClaws, eq.feet);
+    drawCatLegIK(ctx, 9, nearHipY - 0.5, fFootA.x, fFootA.y, legLen1, legLen2, 1, skin.bodyColor, skin.stripeColor, showClaws, eq.feet);
+
+    // Sculpted Angular Feline Head (continuous smooth tilt, no 90-deg flip snap)
     ctx.save();
-    ctx.translate(10, -7);
+    ctx.translate(12, -7.5 + rollSin * 1.4);
+    ctx.rotate(rollSin * 0.16);
 
     // Pointy Cat Ears
     ctx.fillStyle = skin.bodyColor;
-    ctx.strokeStyle = '#22140c';
-    ctx.lineWidth = 2;
-    // Back ear
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.72)';
+    ctx.lineWidth = 1.05;
     ctx.beginPath();
-    ctx.moveTo(-6, -6);
-    ctx.lineTo(-9, -18);
-    ctx.lineTo(1, -9);
+    ctx.moveTo(-6, -4.5);
+    ctx.lineTo(-8.5, -17);
+    ctx.lineTo(1, -7.5);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    // Front ear
+
     ctx.beginPath();
-    ctx.moveTo(2, -9);
-    ctx.lineTo(9, -18);
-    ctx.lineTo(10, -6);
+    ctx.moveTo(1.5, -7.5);
+    ctx.lineTo(7.5, -17);
+    ctx.lineTo(8.5, -5);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+
     // Inner pink ear
-    ctx.fillStyle = '#f472b6';
+    ctx.fillStyle = '#f9a8d4';
     ctx.beginPath();
-    ctx.moveTo(-5, -8);
-    ctx.lineTo(-7, -14);
-    ctx.lineTo(0, -9);
+    ctx.moveTo(-5, -6.5);
+    ctx.lineTo(-6.8, -13);
+    ctx.lineTo(-0.2, -7.8);
     ctx.closePath();
     ctx.fill();
 
-    // Head circle
+    // Angular sculpted feline head with defined brow, muzzle & jawline (not a round ball!)
+    const headGrad = ctx.createRadialGradient(-2, -3, 2, 1, 0, 12);
+    headGrad.addColorStop(0, '#f59e42');
+    headGrad.addColorStop(0.55, skin.bodyColor);
+    headGrad.addColorStop(1, skin.wingColor);
     ctx.beginPath();
-    ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+    ctx.moveTo(-8, -3);                        // Back of skull
+    ctx.quadraticCurveTo(-5, -9, 2, -8);       // Flat feline forehead/brow
+    ctx.lineTo(8.5, -4);                       // Bridge of nose
+    ctx.quadraticCurveTo(13.5, -1, 13, 2.5);   // Defined muzzle/snout tip
+    ctx.quadraticCurveTo(11.5, 6.2, 6, 6.5);   // Chin & lower jaw
+    ctx.quadraticCurveTo(-3, 7, -8.5, 2.5);    // Cheek & jaw angle
+    ctx.closePath();
+    ctx.fillStyle = headGrad;
+    ctx.fill();
+    ctx.lineWidth = 1.05;
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.72)';
+    ctx.stroke();
+
+    // Cheek fur tufts fluttering in the wind
+    const cheekFlutter = Math.cos(time * 24) * 1.4;
     ctx.fillStyle = skin.bodyColor;
+    ctx.beginPath();
+    ctx.moveTo(-8, 1);
+    ctx.lineTo(-13, -1 + cheekFlutter);
+    ctx.lineTo(-7, 4);
+    ctx.lineTo(-12, 5 - cheekFlutter);
+    ctx.lineTo(-6, 6);
     ctx.fill();
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = '#22140c';
+
+    // White forehead blaze & full white muzzle/chin (bi-color tabby look)
+    ctx.fillStyle = skin.bellyColor;
+    ctx.beginPath();
+    ctx.moveTo(3.5, -6.5);
+    ctx.lineTo(7.5, -3.5);
+    ctx.quadraticCurveTo(13.2, -0.8, 12.8, 2.6);
+    ctx.quadraticCurveTo(11.2, 6.0, 5.5, 6.2);
+    ctx.quadraticCurveTo(1.5, 4.5, 3.5, -6.5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Tabby cheek & forehead stripes
+    ctx.strokeStyle = skin.stripeColor;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-3, -2); ctx.lineTo(-7, -1);
+    ctx.moveTo(-3, 1); ctx.lineTo(-7, 2);
+    ctx.moveTo(-1, -5.5); ctx.lineTo(2, -4);
     ctx.stroke();
 
-    // Cat Eyes
+    // Golden-amber feline eyes with radial depth & vertical slit pupils
+    const eyeCol = skin.eyeColor || '#f59e0b';
+    ctx.strokeStyle = 'rgba(58, 31, 13, 0.85)';
+    ctx.lineWidth = 1.1;
+    ctx.fillStyle = eyeCol;
     ctx.beginPath();
-    ctx.arc(2, -1.5, 3, 0, Math.PI * 2);
-    ctx.arc(8.2, -1.5, 2.7, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.ellipse(2.2, -1.6, 3.1, 2.5, -0.1, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(8.2, -1.6, 2.7, 2.3, 0.1, 0, Math.PI * 2);
+    ctx.fill();
     ctx.stroke();
 
-    ctx.beginPath();
-    ctx.arc(2.8, -1.5, 1.4, 0, Math.PI * 2);
-    ctx.arc(8.8, -1.5, 1.3, 0, Math.PI * 2);
+    // Vertical slit pupils
     ctx.fillStyle = '#111827';
+    ctx.beginPath();
+    ctx.ellipse(2.3, -1.5, 0.9, 2.0, 0, 0, Math.PI * 2);
+    ctx.ellipse(8.4, -1.5, 0.8, 1.8, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    // Eye catchlight
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(1.5, -2.2, 0.7, 0, Math.PI * 2);
+    ctx.arc(7.6, -2.2, 0.65, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Aviator Sunglasses (if equipped in neck/adornment slot)
+    if (eq.neck === 'glasses_aviator') {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.ellipse(2.3, -1.4, 3.5, 2.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(8.4, -1.4, 3.1, 2.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(5.6, -1.8);
+      ctx.lineTo(6.5, -1.8);
+      ctx.stroke();
+    }
 
     // Pink Nose & Whiskers
     ctx.beginPath();
@@ -1655,37 +3215,22 @@ window.GameTextures = (() => {
     ctx.strokeStyle = '#22140c';
     ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(9, 2); ctx.lineTo(15, 0.5);
-    ctx.moveTo(9, 3.8); ctx.lineTo(15, 4.8);
-    ctx.moveTo(2, 2.8); ctx.lineTo(-4, 2);
-    ctx.moveTo(2, 4.2); ctx.lineTo(-4, 5);
+    ctx.moveTo(9, 2); ctx.lineTo(15, 0.5 + cheekFlutter * 0.4);
+    ctx.moveTo(9, 3.8); ctx.lineTo(15, 4.8 - cheekFlutter * 0.4);
+    ctx.moveTo(2, 2.8); ctx.lineTo(-4, 2 + cheekFlutter * 0.5);
+    ctx.moveTo(2, 4.2); ctx.lineTo(-4, 5 - cheekFlutter * 0.5);
     ctx.stroke();
 
-    // Mario-style Cap on Cat's head
-    ctx.beginPath();
-    ctx.arc(-1, -5, 9.5, Math.PI, 0);
-    ctx.closePath();
-    ctx.fillStyle = skin.capColor;
-    ctx.fill();
-    ctx.lineWidth = 1.8;
-    ctx.strokeStyle = '#22140c';
-    ctx.stroke();
-
-    ctx.fillStyle = skin.capColor;
-    ctx.fillRect(1, -6.5, 11, 3.2);
-    ctx.strokeRect(1, -6.5, 11, 3.2);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(1, -9.5, 4.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = skin.capColor === '#ffffff' ? '#ef4444' : skin.capColor;
-    ctx.font = 'bold 7px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(skin.capBadge, 1, -9);
+    // Headwear (Classic Cap, Ninja Bandana, Explorer Hat, Viking Helm, Royal Crown, Celestial Halo)
+    drawHeadAccessory(ctx, eq.head, skin, time);
 
     ctx.restore(); // end Head
+
+    // Front layer of 3D double-helix corkscrew ribbon (passes in front of the cat!)
+    if (bird.trick === 'spiral') {
+      drawSpiralHelix(ctx, rollAngle, 'front');
+    }
+
     ctx.restore(); // end Bird
 
     // Player tag in Dual Mode
@@ -1703,10 +3248,15 @@ window.GameTextures = (() => {
 
   return {
     SKINS,
+    SHOP_ITEMS,
+    RARITY_INFO,
+    REALMS,
+    getRealmForLevel,
     drawBackground,
     drawPlatform,
     drawCone,
     drawCoin,
+    drawHeart,
     drawBird
   };
 })();
@@ -1719,11 +3269,11 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
   const STORAGE_KEY = 'super_flap_bros_prod_v1';
   const GRAVITY = 1520;
-  const MIN_JUMP_VY = 370;
-  const MAX_JUMP_VY = 830;
-  const MAX_CHARGE_TIME = 0.72;
+  const INITIAL_JUMP_VY = 470;
+  const HOLD_GRAVITY_MULT = 0.22;
+  const MAX_HOLD_AIR_TIME = 0.44;
 
-  const { SKINS, drawBackground, drawPlatform, drawCone, drawCoin, drawBird } = window.GameTextures;
+  const { SKINS, SHOP_ITEMS, RARITY_INFO, getRealmForLevel, drawBackground, drawPlatform, drawCone, drawCoin, drawHeart, drawBird } = window.GameTextures;
   const Audio = window.GameAudio;
 
   // DOM Elements
@@ -1732,12 +3282,22 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
   const storyScreen = document.getElementById('story-screen');
   const menuScreen = document.getElementById('menu-screen');
+  const shopScreen = document.getElementById('shop-screen');
+  const pauseScreen = document.getElementById('pause-screen');
   const gameoverScreen = document.getElementById('gameover-screen');
   const hud = document.getElementById('hud');
 
   const btnStoryNext = document.getElementById('btn-story-next');
+  const btnStorySkip = document.getElementById('btn-story-skip');
+  const storyChapterEl = document.getElementById('story-chapter');
+  const storyTitleEl = document.getElementById('story-title');
+  const storySceneEl = document.getElementById('story-scene');
+  const storyParagraphEl = document.getElementById('story-paragraph');
+  const storyDotsEl = document.getElementById('story-dots');
   const btnShowStory = document.getElementById('btn-show-story');
   const btnStartGame = document.getElementById('btn-start-game');
+  const btnResume = document.getElementById('btn-resume');
+  const btnPauseMenu = document.getElementById('btn-pause-menu');
   const btnRestart = document.getElementById('btn-restart');
   const btnBackMenu = document.getElementById('btn-back-menu');
   const btnPause = document.getElementById('btn-pause');
@@ -1757,10 +3317,23 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
   const hudP1Name = document.getElementById('hud-p1-name');
   const hudP1Score = document.getElementById('hud-p1-score');
+  const hudP1Lives = document.getElementById('hud-p1-lives');
   const hudP2Card = document.getElementById('hud-p2');
   const hudP2Name = document.getElementById('hud-p2-name');
   const hudP2Score = document.getElementById('hud-p2-score');
+  const hudP2Lives = document.getElementById('hud-p2-lives');
   const hudLevel = document.getElementById('hud-level');
+  const hudRealm = document.getElementById('hud-realm');
+  const hudCoins = document.getElementById('hud-coins');
+  const menuCoins = document.getElementById('menu-coins');
+  const shopCoins = document.getElementById('shop-coins');
+  const btnOpenShop = document.getElementById('btn-open-shop');
+  const btnCloseShop = document.getElementById('btn-close-shop');
+  const shopItemsGrid = document.getElementById('shop-items-grid');
+  const shopPreviewCanvas = document.getElementById('shop-preview-canvas');
+  const shopPreviewCtx = shopPreviewCanvas ? shopPreviewCanvas.getContext('2d') : null;
+  const shopEquippedSummary = document.getElementById('shop-equipped-summary');
+  const goRunCoins = document.getElementById('go-run-coins');
   const hudInverted = document.getElementById('hud-inverted');
   const hudInvertedTime = document.getElementById('hud-inverted-time');
   const hudBest = document.getElementById('hud-best');
@@ -1789,21 +3362,35 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   // Persistent Save State
   let saveData = loadSave();
 
-  function loadSave() {
-    const defaults = {
+  function getDefaultSave() {
+    return {
       username: '',
       p2Username: 'Luigi',
       bestScore: 0,
       bestPlayer: '---',
       unlockedLevel: 1,
       selectedSkinId: 'mario',
+      coins: 0,
+      ownedItems: ['cap_classic'],
+      equippedItems: { head: 'cap_classic', feet: null, back: null, neck: null },
       seenStory: false,
       muted: false
     };
+  }
+
+  function loadSave() {
+    const defaults = getDefaultSave();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaults;
-      return { ...defaults, ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaults,
+        ...parsed,
+        coins: Math.max(0, Number(parsed.coins) || 0),
+        ownedItems: Array.isArray(parsed.ownedItems) ? parsed.ownedItems : defaults.ownedItems,
+        equippedItems: { ...defaults.equippedItems, ...(parsed.equippedItems || {}) }
+      };
     } catch (_) {
       return defaults;
     }
@@ -1818,6 +3405,8 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   // Runtime State
   let mode = 'single'; // 'single' | 'dual'
   let gameState = 'menu'; // 'story' | 'menu' | 'playing' | 'gameover'
+  let paused = false;
+  let pauseStartTime = 0;
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -1830,14 +3419,18 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   let invertedTimer = 0;
   let invertedEndTime = 0;
   let invertedTier = 0;
-  let nextInvertedAt = 100;
+  let lastInvertedTriggerLevel = 0;
   let platforms = [];
   let cones = [];
   let coins = [];
+  let hearts = [];
+  let heartCooldown = 0;
   let particles = [];
   let players = [];
   let lastTime = 0;
   let elapsedTime = 0;
+  let runCoinsCollected = 0;
+  let activeShopCategory = 'all';
   let toastTimer = null;
   const activePointers = new Map(); // pointerId -> playerIndex (0 or 1)
 
@@ -1854,11 +3447,9 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  // Level calculation following PA: 0 (Lvl 1), 10 (Lvl 2), 50 (Lvl 3), 100 (Lvl 4), 150 (Lvl 5), 200...
-  function getLevelForScore(score) {
-    if (score < 10) return 1;
-    if (score < 50) return 2;
-    return 2 + Math.floor(score / 50);
+  // Level changes every 20 platforms passed
+  function getLevelForPlatforms(plats) {
+    return 1 + Math.floor(Math.max(0, plats) / 20);
   }
 
   function getSkinById(id) {
@@ -1911,7 +3502,203 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     });
   }
 
+  // Scripted 4-Act Cat Story (searching for Terra Firme, family & maiden)
+  const STORY_ACTS = [
+    {
+      chapter: 'ATO I • O PRÓLOGO',
+      title: 'A GRANDE TEMPESTADE',
+      mood: 'storm',
+      icons: ['🌩️', '🐱', '💔'],
+      html: 'Uma tempestade ancestral partiu o mundo em ilhas suspensas. Em meio aos raios, nosso valente <strong>gato rajado</strong> foi separado de sua <strong>família</strong> e de sua amada <strong>donzela felina</strong>.'
+    },
+    {
+      chapter: 'ATO II • A PROMESSA',
+      title: 'EM BUSCA DA TERRA FIRME',
+      mood: 'dawn',
+      icons: ['🌅', '🏝️', '💞'],
+      html: 'Além do horizonte despedaçado existe a lendária <strong>Terra Firme</strong> — o único refúgio seguro onde sua família e sua donzela o aguardam sob o luar. Ele jurou atravessar o céu para reencontrá-los.'
+    },
+    {
+      chapter: 'ATO III • OS 4 ELEMENTOS',
+      title: 'GELO, ÁGUA, FOGO E VENTO',
+      mood: 'elements',
+      icons: ['❄️', '💧', '🔥', '🌪️'],
+      html: 'A cada <strong>3 níveis</strong>, o próprio chão se transforma sob suas patas: cristais de <strong>Gelo</strong>, ondas de <strong>Água</strong>, rochas de <strong>Fogo</strong> e templos de <strong>Vento</strong> — além de cones e zonas de gravidade invertida!'
+    },
+    {
+      chapter: 'ATO IV • SUA MISSÃO',
+      title: 'TRAGA-O PARA CASA!',
+      mood: 'hero',
+      icons: ['🐱', '🤸', '🏰'],
+      html: 'Com <strong>3 vidas</strong> e agilidade ninja, <strong>toque para pular</strong> e <strong>segure no ar</strong> para controlar a altura. Use <strong>🤸 MORTAL (H)</strong> e <strong>🌀 ESPIRAL (J)</strong> — você consegue levá-lo até a Terra Firme?'
+    }
+  ];
+  let storyActIdx = 0;
+
+  function renderStoryAct(idx) {
+    storyActIdx = Math.max(0, Math.min(STORY_ACTS.length - 1, idx));
+    const act = STORY_ACTS[storyActIdx];
+    if (storyChapterEl) storyChapterEl.textContent = act.chapter;
+    if (storyTitleEl) storyTitleEl.textContent = act.title;
+    if (storySceneEl) {
+      storySceneEl.setAttribute('data-mood', act.mood);
+      storySceneEl.innerHTML = act.icons
+        .map((ic, i) => `<span class="scene-${['a', 'b', 'c', 'a'][i % 4]}">${ic}</span>`)
+        .join('');
+    }
+    if (storyParagraphEl) storyParagraphEl.innerHTML = act.html;
+    if (storyDotsEl) {
+      storyDotsEl.innerHTML = STORY_ACTS
+        .map((_, i) => `<span class="story-dot${i === storyActIdx ? ' active' : ''}"></span>`)
+        .join('');
+    }
+    if (btnStoryNext) {
+      btnStoryNext.textContent = storyActIdx === STORY_ACTS.length - 1
+        ? 'INICIAR JORNADA ▶'
+        : 'PRÓXIMO ▶';
+    }
+  }
+
+  function syncRealmHUD(lvl) {
+    if (!hudRealm) return;
+    const realm = getRealmForLevel(lvl);
+    hudRealm.textContent = realm.badge;
+    hudRealm.style.background = realm.pillBg;
+    hudRealm.style.borderColor = realm.pillBorder;
+  }
+
+  function applyPlatformFloatingState(plat, shouldFloat) {
+    const surfY = getPlatSurfaceY(plat);
+    plat.floating = shouldFloat;
+    if (shouldFloat) {
+      plat.h = 54;
+      plat.y = plat.inverted ? surfY - 54 : surfY;
+    } else {
+      plat.h = plat.inverted ? Math.max(80, surfY) : Math.max(90, height - surfY + 40);
+      plat.y = plat.inverted ? 0 : surfY;
+    }
+  }
+
   
+
+  function formatCoinNumber(val) {
+    return Math.max(0, Math.floor(val || 0)).toLocaleString('pt-BR');
+  }
+
+  function syncCoinsUI() {
+    const txt = formatCoinNumber(saveData.coins);
+    if (hudCoins) hudCoins.textContent = txt;
+    if (menuCoins) menuCoins.textContent = txt;
+    if (shopCoins) shopCoins.textContent = txt;
+  }
+
+  function updateEquippedSummary() {
+    if (!shopEquippedSummary) return;
+    const eq = saveData.equippedItems || {};
+    const names = ['head', 'feet', 'back', 'neck']
+      .map((slot) => SHOP_ITEMS.find((it) => it.id === eq[slot]))
+      .filter(Boolean)
+      .map((it) => `${it.icon} ${it.name}`);
+    shopEquippedSummary.textContent = names.length > 0 ? names.join(' • ') : 'Gatinho Natural (Sem Roupa)';
+  }
+
+  function renderShop() {
+    if (!shopItemsGrid) return;
+    syncCoinsUI();
+    updateEquippedSummary();
+    shopItemsGrid.innerHTML = '';
+
+    const list = SHOP_ITEMS.filter((it) => activeShopCategory === 'all' || it.slot === activeShopCategory);
+    list.forEach((item) => {
+      const owned = saveData.ownedItems.includes(item.id);
+      const isEquipped = saveData.equippedItems[item.slot] === item.id;
+      const canAfford = saveData.coins >= item.price;
+      const rInfo = RARITY_INFO[item.rarity] || { label: item.rarity };
+
+      const card = document.createElement('div');
+      card.className = `shop-card rarity-${item.rarity}${isEquipped ? ' equipped' : ''}`;
+
+      let btnClass = 'expensive';
+      let btnLabel = `🔒 💰 ${formatCoinNumber(item.price)}`;
+      if (isEquipped) {
+        btnClass = 'active-equip';
+        btnLabel = '✓ EQUIPADO (TIRAR)';
+      } else if (owned) {
+        btnClass = 'owned';
+        btnLabel = 'EQUIPAR';
+      } else if (canAfford) {
+        btnClass = 'buyable';
+        btnLabel = `COMPRAR • 💰 ${formatCoinNumber(item.price)}`;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="shop-card-top">
+            <span class="shop-item-icon">${item.icon}</span>
+            <span class="rarity-tag ${item.rarity}">${rInfo.label}</span>
+          </div>
+          <div class="shop-item-name">${item.name}</div>
+          <div class="shop-item-desc">${item.desc}</div>
+        </div>
+        <button type="button" class="shop-buy-btn ${btnClass}">${btnLabel}</button>
+      `;
+
+      const actionBtn = card.querySelector('button');
+      actionBtn.addEventListener('click', () => {
+        Audio.unlock();
+        if (isEquipped) {
+          saveData.equippedItems[item.slot] = null;
+          persistSave();
+          renderShop();
+          return;
+        }
+        if (owned) {
+          saveData.equippedItems[item.slot] = item.id;
+          Audio.playLand();
+          persistSave();
+          renderShop();
+          return;
+        }
+        if (saveData.coins >= item.price) {
+          saveData.coins -= item.price;
+          saveData.ownedItems.push(item.id);
+          saveData.equippedItems[item.slot] = item.id;
+          Audio.playCoin();
+          persistSave();
+          renderShop();
+          showToast(`${item.icon} ITEM COMPRADO!`, `${item.name} equipado no gatinho!`);
+        } else {
+          const diff = item.price - saveData.coins;
+          Audio.playHit();
+          showToast('💰 MOEDAS INSUFICIENTES', `Faltam ${formatCoinNumber(diff)} moedas para ${item.name}.`);
+        }
+      });
+
+      shopItemsGrid.appendChild(card);
+    });
+  }
+
+  function renderShopPreview() {
+    if (!shopPreviewCtx || !shopPreviewCanvas) return;
+    const pw = shopPreviewCanvas.width;
+    const ph = shopPreviewCanvas.height;
+    shopPreviewCtx.clearRect(0, 0, pw, ph);
+
+    const previewBird = {
+      x: pw * 0.48,
+      y: ph - 26 - 18,
+      vy: 0,
+      radius: 18,
+      onGround: true,
+      invulnTimer: 0,
+      trick: null,
+      trickAngle: 0,
+      trail: [],
+      equipped: saveData.equippedItems
+    };
+    const previewSkin = getSkinById(saveData.selectedSkinId);
+    drawBird(shopPreviewCtx, previewBird, previewSkin, elapsedTime, null, 1, ph - 26);
+  }
 
   function syncMenuUI() {
     usernameInput.value = saveData.username;
@@ -1919,6 +3706,7 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     menuBestName.textContent = saveData.bestPlayer || '---';
     menuBestScore.textContent = saveData.bestScore;
     syncMuteUI();
+    syncCoinsUI();
     renderSkinSelector();
   }
 
@@ -1933,10 +3721,35 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   // Show screens
   function showScreen(screenName) {
     gameState = screenName;
+    if (screenName !== 'playing') {
+      paused = false;
+      pauseStartTime = 0;
+      pauseScreen.classList.add('hidden');
+    }
     storyScreen.classList.toggle('hidden', screenName !== 'story');
     menuScreen.classList.toggle('hidden', screenName !== 'menu');
+    if (shopScreen) shopScreen.classList.toggle('hidden', screenName !== 'shop');
     gameoverScreen.classList.toggle('hidden', screenName !== 'gameover');
     hud.classList.toggle('hidden', screenName !== 'playing');
+  }
+
+  function togglePause() {
+    if (gameState !== 'playing') return;
+    paused = !paused;
+    if (paused) {
+      pauseStartTime = performance.now();
+      activePointers.clear();
+      for (const p of players) {
+        p.holdingJump = false;
+      }
+      pauseScreen.classList.remove('hidden');
+    } else {
+      if (invertedMode && pauseStartTime > 0) {
+        invertedEndTime += performance.now() - pauseStartTime;
+      }
+      pauseStartTime = 0;
+      pauseScreen.classList.add('hidden');
+    }
   }
 
   function showToast(title, sub) {
@@ -1953,20 +3766,21 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     showToast(`NÍVEL ${lvl}!`, `Skin "${skin.name}" Desbloqueada! ${skin.emoji}`);
   }
 
-  // World Generation
-  function createPlatform(x, y, w, inverted = false, customH = null) {
+  // World Generation (platforms become floating islands starting from Level 3)
+  function createPlatform(x, surfaceY, w, inverted = false, customH = null) {
+    const floating = currentLevel >= 3;
     const h = customH !== null
       ? customH
-      : (inverted ? Math.max(80, y) : Math.max(90, height - y + 40));
+      : (floating ? 54 : (inverted ? Math.max(80, surfaceY) : Math.max(90, height - surfaceY + 40)));
     return {
       id: Math.random(),
       number: platformCount,
       x,
-      y: inverted ? 0 : y,
+      y: inverted ? (floating ? surfaceY - h : 0) : surfaceY,
       w,
       h,
       inverted,
-      hasQuestion: Math.random() < 0.45,
+      floating,
       scoredBy: new Set()
     };
   }
@@ -2031,11 +3845,13 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     const invConeBoost = isInv ? Math.min(0.28, (invertedTier - 1) * 0.1) : 0;
     const coneChance = Math.min(0.85, 0.38 + (currentLevel - 1) * 0.06 + invConeBoost);
     const coneRoll = Math.random();
+    let placedConeOnPlat = null;
 
     if (easyTransition && platW >= (isInv && invertedTier >= 2 ? 190 : 230) && coneRoll < coneChance * 0.72) {
       const coneH = 38 + Math.random() * 18;
       const coneW = 34;
       const coneX = nextX + platW * 0.64; // >= 147px runway before cone
+      placedConeOnPlat = { x: coneX, w: coneW, h: coneH };
       cones.push({
         x: coneX,
         y: isInv ? nextSurface : nextSurface - coneH,
@@ -2078,6 +3894,32 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
         collected: false
       });
     }
+
+    // Rare skill-based Heart spawn to restore a lost life (never easy, always possible)
+    if (heartCooldown > 0) heartCooldown -= 1;
+    const needsLife = players.some((pl) => pl.alive && pl.lives < pl.maxLives);
+    if (needsLife && platformCount >= 16 && heartCooldown <= 0 && Math.random() < 0.35) {
+      heartCooldown = 12;
+      if (placedConeOnPlat) {
+        // High-risk heart high above a cone
+        hearts.push({
+          x: placedConeOnPlat.x + placedConeOnPlat.w / 2,
+          y: isInv
+            ? Math.min(height - 55, nextSurface + placedConeOnPlat.h + 76)
+            : Math.max(55, nextSurface - placedConeOnPlat.h - 76),
+          collected: false
+        });
+      } else {
+        // High-arc heart over the gap requiring ~80%+ charge
+        hearts.push({
+          x: last.x + last.w + gap * 0.5,
+          y: isInv
+            ? Math.min(height - 55, Math.max(lastSurface, nextSurface) + 112)
+            : Math.max(55, Math.min(lastSurface, nextSurface) - 112),
+          collected: false
+        });
+      }
+    }
   }
 
   function createPlayer(index, name, skin) {
@@ -2096,12 +3938,22 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       radius: 18,
       onGround: true,
       coyoteTimer: 0,
+      holdingJump: false,
+      holdAirTime: 0,
       charging: false,
       chargeTime: 0,
       chargeRatio: 0,
       trick: null,       // null | 'mortal' | 'spiral'
       queuedTrick: null, // queued while charging with Space+H / Space+J
       trickAngle: 0,
+      lives: 3,
+      maxLives: 3,
+      invulnTimer: 0,
+      trail: [],
+      equipped: index === 0
+        ? { ...saveData.equippedItems }
+        : { head: 'cap_classic', feet: null, back: null, neck: null },
+      platformsPassed: 0,
       score: 0,
       alive: true,
       deathReason: ''
@@ -2138,16 +3990,19 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     scrollX = 0;
     currentLevel = 1;
     platformCount = 1;
+    runCoinsCollected = 0;
     scrollSpeed = 155;
     invertedMode = false;
     invertedTimer = 0;
     invertedEndTime = 0;
     invertedTier = 0;
-    nextInvertedAt = 100;
+    lastInvertedTriggerLevel = 0;
     hudInverted.classList.add('hidden');
     platforms = [];
     cones = [];
     coins = [];
+    hearts = [];
+    heartCooldown = 0;
     particles = [];
     activePointers.clear();
 
@@ -2170,6 +4025,8 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     hudP1Name.textContent = p1Name;
     hudP1Score.textContent = '0';
     hudLevel.textContent = 'NÍVEL 1';
+    syncRealmHUD(1);
+    syncCoinsUI();
     hudBest.textContent = saveData.bestScore;
 
     if (mode === 'dual') {
@@ -2185,44 +4042,41 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       hintSingle.classList.remove('hidden');
       hintDual.classList.add('hidden');
     }
+    syncLivesHUD();
 
     showScreen('playing');
   }
 
-  // Input Handling (Charge & Jump)
-  function beginCharge(playerIndex) {
+  // Instant Jump + Hold-to-Sustain-Air-Time Controls
+  function beginJump(playerIndex, trickType = null) {
     if (gameState !== 'playing') return;
     const p = players[playerIndex];
     if (!p || !p.alive) return;
+
     if (p.onGround || p.coyoteTimer > 0) {
-      p.charging = true;
-      p.chargeTime = 0;
-      p.chargeRatio = 0.08;
+      const gravDir = invertedMode ? -1 : 1;
+      p.vy = -gravDir * INITIAL_JUMP_VY;
+      p.onGround = false;
+      p.coyoteTimer = 0;
+      p.holdingJump = true;
+      p.holdAirTime = 0;
+      if (trickType) {
+        p.trick = trickType;
+        p.trickAngle = 0;
+      }
+      Audio.playJump(0.5);
+      spawnParticles(p.x, p.y + gravDir * p.radius, p.skin.trailColor, 6);
+    } else if (trickType) {
+      p.trick = trickType;
+      p.trickAngle = 0;
+      spawnParticles(p.x, p.y, trickType === 'mortal' ? '#fde047' : '#38bdf8', 8);
     }
   }
 
-  function releaseCharge(playerIndex) {
-    if (gameState !== 'playing') return;
+  function endJumpHold(playerIndex) {
     const p = players[playerIndex];
-    if (!p || !p.alive || !p.charging) return;
-
-    const gravDir = invertedMode ? -1 : 1;
-    const ratio = Math.max(0.12, Math.min(1, p.chargeRatio));
-    p.vy = -gravDir * (MIN_JUMP_VY + ratio * (MAX_JUMP_VY - MIN_JUMP_VY));
-    p.onGround = false;
-    p.coyoteTimer = 0;
-    p.charging = false;
-    p.chargeTime = 0;
-    p.chargeRatio = 0;
-
-    if (p.queuedTrick) {
-      p.trick = p.queuedTrick;
-      p.queuedTrick = null;
-      p.trickAngle = 0;
-    }
-
-    Audio.playJump(ratio);
-    spawnParticles(p.x, p.y + gravDir * p.radius, p.skin.trailColor, 6);
+    if (!p) return;
+    p.holdingJump = false;
   }
 
   // Pointer Events (unified touch & mouse, multi-touch safe via pointerId)
@@ -2237,14 +4091,14 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       pIdx = e.clientX < width / 2 ? 0 : 1;
     }
     activePointers.set(e.pointerId, pIdx);
-    beginCharge(pIdx);
+    beginJump(pIdx);
   }, { passive: false });
 
   function handlePointerEnd(e) {
     if (!activePointers.has(e.pointerId)) return;
     const pIdx = activePointers.get(e.pointerId);
     activePointers.delete(e.pointerId);
-    releaseCharge(pIdx);
+    endJumpHold(pIdx);
   }
 
   canvas.addEventListener('pointerup', handlePointerEnd);
@@ -2253,35 +4107,20 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   // Prevent iOS Safari context menu / double-tap zoom
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  function triggerTrick(playerIndex, trickType, jumpIfGrounded = false) {
-    const p = players[playerIndex];
-    if (!p || !p.alive) return;
-    if (p.charging) {
-      p.queuedTrick = trickType;
-    } else if (p.onGround) {
-      if (jumpIfGrounded) {
-        const gravDir = invertedMode ? -1 : 1;
-        p.vy = -gravDir * 590;
-        p.onGround = false;
-        p.coyoteTimer = 0;
-        p.trick = trickType;
-        p.trickAngle = 0;
-        Audio.playJump(0.5);
-        spawnParticles(p.x, p.y, trickType === 'mortal' ? '#fde047' : '#38bdf8', 10);
-      } else {
-        p.queuedTrick = trickType;
-      }
-    } else {
-      p.trick = trickType;
-      p.trickAngle = 0;
-      spawnParticles(p.x, p.y, trickType === 'mortal' ? '#fde047' : '#38bdf8', 8);
-    }
+  function triggerTrick(playerIndex, trickType) {
+    beginJump(playerIndex, trickType);
   }
 
   // Keyboard Controls for Desktop
   const pressedKeys = new Set();
   window.addEventListener('keydown', (e) => {
     if (gameState !== 'playing') return;
+    if (e.code === 'KeyP' && !e.repeat) {
+      e.preventDefault();
+      togglePause();
+      return;
+    }
+    if (paused) return;
     if (e.code === 'Space') {
       e.preventDefault();
       if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
@@ -2308,18 +4147,18 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       e.preventDefault();
       pressedKeys.add(e.code);
       Audio.unlock();
-      beginCharge(0);
+      beginJump(0);
     } else if (mode === 'dual') {
       if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'KeyA') {
         e.preventDefault();
         pressedKeys.add(e.code);
         Audio.unlock();
-        beginCharge(0);
+        beginJump(0);
       } else if (e.code === 'ArrowUp' || e.code === 'Enter' || e.code === 'KeyL') {
         e.preventDefault();
         pressedKeys.add(e.code);
         Audio.unlock();
-        beginCharge(1);
+        beginJump(1);
       }
     }
   });
@@ -2331,38 +4170,119 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     if (e.code === 'KeyH' || e.code === 'KeyJ') return;
 
     if (mode === 'single' && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
-      releaseCharge(0);
+      endJumpHold(0);
     } else if (mode === 'dual') {
       if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'KeyA') {
-        releaseCharge(0);
+        endJumpHold(0);
       } else if (e.code === 'ArrowUp' || e.code === 'Enter' || e.code === 'KeyL') {
-        releaseCharge(1);
+        endJumpHold(1);
       }
     }
   });
 
-  // Collision helper: Circle vs Triangle/Cone
+  // Collision helper: Circle vs Triangle/Cone (green pipe top on inverted cones is 100% safe to touch/land on)
   function hitsCone(bird, cone) {
     const pad = 4;
     const bx = bird.x;
     const by = bird.y;
     const br = Math.max(8, bird.radius - pad);
+    const baseH = Math.min(16, cone.h * 0.25);
 
-    // Quick AABB reject
+    if (cone.inverted) {
+      // Only the pointed orange/white section below the green pipe collar is hazardous
+      const hazardTop = cone.y + baseH + 3;
+      if (by < hazardTop - 2) return false;
+      if (bx + br < cone.x || bx - br > cone.x + cone.w ||
+          by + br < hazardTop || by - br > cone.y + cone.h) {
+        return false;
+      }
+      const relY = (cone.y + cone.h - by) / Math.max(1, cone.h - baseH);
+      const clampedRel = Math.max(0.08, Math.min(1, relY));
+      const halfWidthAtY = (cone.w * 0.48) * clampedRel;
+      const centerX = cone.x + cone.w / 2;
+      return Math.abs(bx - centerX) < halfWidthAtY + br * 0.72;
+    }
+
+    // Normal ground cone
     if (bx + br < cone.x || bx - br > cone.x + cone.w ||
         by + br < cone.y || by - br > cone.y + cone.h) {
       return false;
     }
 
-    // Tapered width check along cone height
-    const relY = cone.inverted
-      ? (cone.y + cone.h - by) / cone.h
-      : (by - cone.y) / cone.h;
+    const relY = (by - cone.y) / cone.h;
     const clampedRel = Math.max(0.08, Math.min(1, relY));
     const halfWidthAtY = (cone.w * 0.48) * clampedRel;
     const centerX = cone.x + cone.w / 2;
 
     return Math.abs(bx - centerX) < halfWidthAtY + br * 0.72;
+  }
+
+  function formatLives(lives, maxLives) {
+    let html = '';
+    for (let i = 0; i < maxLives; i++) {
+      const full = i < lives;
+      const fill = full ? '#f43f5e' : 'rgba(255,255,255,0.22)';
+      const stroke = full ? '#ffe4e6' : 'rgba(255,255,255,0.35)';
+      html += `<svg width="13" height="12" viewBox="0 0 16 15" aria-hidden="true"><path d="M8 14s-6.5-4.3-6.5-8.7C1.5 2.7 3.6 1 5.6 1 6.9 1 7.6 1.7 8 2.4 8.4 1.7 9.1 1 10.4 1 12.4 1 14.5 2.7 14.5 5.3 14.5 9.7 8 14 8 14z" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/></svg>`;
+    }
+    html += `<span class="lives-count">${Math.max(0, lives)}/${maxLives}</span>`;
+    return html;
+  }
+
+  function syncLivesHUD() {
+    if (players[0]) hudP1Lives.innerHTML = formatLives(players[0].lives, players[0].maxLives);
+    if (players[1]) hudP2Lives.innerHTML = formatLives(players[1].lives, players[1].maxLives);
+  }
+
+  function rescuePlayerToPlatform(p) {
+    // Never shift or modify existing platforms/scenery!
+    const gravDir = invertedMode ? -1 : 1;
+    const underPlat = platforms.find((pl) => pl.x <= p.x + 12 && pl.x + pl.w >= p.x - 12);
+
+    if (underPlat) {
+      const surfY = getPlatSurfaceY(underPlat);
+      p.y = surfY - gravDir * (p.radius + 4);
+      p.vy = -gravDir * 180;
+      p.onGround = false;
+      p.coyoteTimer = 0.1;
+      return;
+    }
+
+    // Over a gap: lift cat into a safe invulnerable arc toward the next untouched platform
+    const nextPlat = platforms.find((pl) => pl.x + pl.w > p.x) || platforms[0];
+    const refSurf = nextPlat
+      ? getPlatSurfaceY(nextPlat)
+      : (invertedMode ? Math.max(100, height * 0.28) : Math.min(height - 90, height * 0.68));
+    p.y = refSurf - gravDir * (p.radius + 44);
+    p.vy = -gravDir * 340;
+    p.onGround = false;
+    p.holdingJump = false;
+    p.coyoteTimer = 0;
+  }
+
+  function handlePlayerDamage(p, reason, forceRescue = false) {
+    if (!p.alive) return;
+    if (p.invulnTimer > 0 && !forceRescue) return;
+
+    if (p.lives > 1) {
+      p.lives -= 1;
+      p.invulnTimer = 1.7;
+      p.charging = false;
+      p.trick = null;
+      p.trickAngle = 0;
+      Audio.playHit();
+      spawnParticles(p.x, p.y, '#f43f5e', 14);
+      syncLivesHUD();
+      showToast('💔 -1 VIDA!', `Restam ${p.lives} ${p.lives === 1 ? 'vida' : 'vidas'}!`);
+      if (forceRescue) {
+        rescuePlayerToPlatform(p);
+      }
+      return;
+    }
+
+    p.lives = 0;
+    syncLivesHUD();
+    eliminatePlayer(p, reason);
   }
 
   function eliminatePlayer(p, reason) {
@@ -2417,25 +4337,41 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       goP2Row.classList.add('hidden');
     }
 
+    if (goRunCoins) {
+      goRunCoins.textContent = `+${runCoinsCollected} (Total: ${formatCoinNumber(saveData.coins)} 💰)`;
+    }
     goBestScore.textContent = `${saveData.bestScore} (${saveData.bestPlayer})`;
     goNewRecord.classList.toggle('hidden', !isNewRecord);
 
     showScreen('gameover');
   }
 
-  function updateLevelProgress(score) {
-    const newLvl = getLevelForScore(score);
+  function updateLevelProgress(maxPlatformsPassed) {
+    const newLvl = getLevelForPlatforms(maxPlatformsPassed);
     if (newLvl > currentLevel) {
+      const prevRealm = getRealmForLevel(currentLevel);
       currentLevel = newLvl;
+      const newRealm = getRealmForLevel(currentLevel);
+
+      if (currentLevel >= 3) {
+        const anchorX = players[0] ? players[0].x : width * 0.24;
+        for (const pl of platforms) {
+          if (pl.x > anchorX + 30) {
+            applyPlatformFloatingState(pl, true);
+          }
+        }
+      }
+
       if (!invertedMode) {
-        scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 22);
+        scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 14);
       }
       hudLevel.textContent = `NÍVEL ${currentLevel}`;
+      syncRealmHUD(currentLevel);
       Audio.playLevelUp();
 
       const newSkin = getSkinForLevel(currentLevel);
       if (currentLevel > saveData.unlockedLevel) {
-        saveData.unlockedLevel = currentLevel;
+        saveData.unlockedLevel = Math.min(SKINS.length, currentLevel);
         saveData.selectedSkinId = newSkin.id;
         persistSave();
       }
@@ -2445,8 +4381,20 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
         players[0].skin = newSkin;
         spawnParticles(players[0].x, players[0].y, '#fde047', 18);
       }
+
+      // Every 3 levels (Level 3, 6, 9, 12...), activate Inverted Gravity Special Mode!
+      if (!invertedMode && currentLevel % 3 === 0 && currentLevel > lastInvertedTriggerLevel) {
+        lastInvertedTriggerLevel = currentLevel;
+        activateInvertedMode();
+        return;
+      }
+
       if (!invertedMode) {
-        showLevelToast(currentLevel, newSkin);
+        if (newRealm.id !== prevRealm.id) {
+          showToast(`NOVO REINO: ${newRealm.badge}!`, `Nível ${currentLevel} — O chão agora é de ${newRealm.name}!`);
+        } else {
+          showLevelToast(currentLevel, newSkin);
+        }
       }
     }
   }
@@ -2471,7 +4419,6 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     invertedTier += 1;
     invertedTimer = 20.0;
     invertedEndTime = performance.now() + 20000;
-    nextInvertedAt += 100;
 
     hudInverted.classList.remove('hidden');
     hudInverted.innerHTML = `🌀 INV #${invertedTier}: <span id="hud-inverted-time">20.0</span>s`;
@@ -2490,6 +4437,7 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     const anchorX = players[0] ? players[0].x : width * 0.24;
     const minPlayerY = players.reduce((minY, p) => (p.alive ? Math.min(minY, p.y) : minY), height * 0.5);
     cones = cones.filter((c) => c.x + c.w < anchorX - 20);
+    hearts = hearts.filter((h) => h.x < anchorX - 20);
     platforms = [];
 
     const safeBottomY = Math.max(95, Math.min(height * 0.30, minPlayerY - 48));
@@ -2511,7 +4459,7 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     invertedMode = false;
     invertedTimer = 0;
     invertedEndTime = 0;
-    scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 22);
+    scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 14);
     hudInverted.classList.add('hidden');
     Audio.playLevelUp();
     showToast(`✅ MODO NORMAL!`, `Você sobreviveu ao Invertido #${invertedTier}!`);
@@ -2519,6 +4467,7 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     const anchorX = players[0] ? players[0].x : width * 0.24;
     const maxPlayerY = players.reduce((maxY, p) => (p.alive ? Math.max(maxY, p.y) : maxY), height * 0.5);
     cones = cones.filter((c) => c.x + c.w < anchorX - 20);
+    hearts = hearts.filter((h) => h.x < anchorX - 20);
     platforms = [];
 
     const safeTopY = Math.min(height - 75, Math.max(height * 0.68, maxPlayerY + 48));
@@ -2545,6 +4494,9 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       scrollX += 45 * dt;
       return;
     }
+    if (paused) {
+      return;
+    }
 
     if (invertedMode) {
       invertedTimer = Math.max(0, (invertedEndTime - performance.now()) / 1000);
@@ -2568,11 +4520,15 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     for (const coin of coins) {
       coin.x -= activeSpeed * dt;
     }
+    for (const heart of hearts) {
+      heart.x -= activeSpeed * dt;
+    }
 
     // Prune offscreen & spawn ahead
     platforms = platforms.filter((p) => p.x + p.w > -120);
     cones = cones.filter((c) => c.x + c.w > -80);
     coins = coins.filter((c) => c.x > -60 && !c.collected);
+    hearts = hearts.filter((h) => h.x > -60 && !h.collected);
 
     while (platforms.length > 0 && platforms[platforms.length - 1].x < width + 450) {
       spawnNextPlatform();
@@ -2581,20 +4537,35 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     const gravDir = invertedMode ? -1 : 1;
 
     // Update players
-    let highestRunScore = 0;
+    let highestPlatformsPassed = 0;
 
     for (const p of players) {
       if (!p.alive) continue;
 
-      if (p.charging) {
-        p.chargeTime = Math.min(MAX_CHARGE_TIME, p.chargeTime + dt);
-        p.chargeRatio = Math.max(0.08, p.chargeTime / MAX_CHARGE_TIME);
+      if (p.invulnTimer > 0) {
+        p.invulnTimer = Math.max(0, p.invulnTimer - dt);
+      }
+
+      // Update subtle ninja motion trail
+      for (let i = 0; i < p.trail.length; i++) {
+        p.trail[i].x -= activeSpeed * dt;
+      }
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 7) {
+        p.trail.shift();
       }
 
       const prevY = p.y;
 
       if (!p.onGround) {
-        p.vy += gravDir * GRAVITY * getInvertedGravityScale() * dt;
+        let gravMult = 1;
+        if (p.holdingJump && p.holdAirTime < MAX_HOLD_AIR_TIME) {
+          p.holdAirTime += dt;
+          gravMult = HOLD_GRAVITY_MULT;
+        } else {
+          p.holdingJump = false;
+        }
+        p.vy += gravDir * GRAVITY * getInvertedGravityScale() * gravMult * dt;
         p.y += p.vy * dt;
         if (p.trick === 'mortal') {
           p.trickAngle -= dt * Math.PI * 3.8;
@@ -2627,16 +4598,15 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
             if (!plat.scoredBy.has(p.index) && plat.number > 1) {
               plat.scoredBy.add(p.index);
+              p.platformsPassed += 1;
               p.score += 1;
-            }
-            if (!invertedMode && plat.number >= nextInvertedAt) {
-              activateInvertedMode();
             }
             break;
           }
 
-          if (p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 && p.y + p.radius > plat.y + 12) {
-            eliminatePlayer(p, 'BATEU NA PLATAFORMA!');
+          if (p.invulnTimer <= 0 && p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 &&
+              p.y + p.radius > plat.y + 12 && p.y - p.radius < plat.y + plat.h) {
+            handlePlayerDamage(p, 'BATEU NA PLATAFORMA!', true);
             break;
           }
         } else {
@@ -2656,19 +4626,42 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
             if (!plat.scoredBy.has(p.index) && plat.number > 1) {
               plat.scoredBy.add(p.index);
+              p.platformsPassed += 1;
               p.score += 1;
             }
             break;
           }
 
-          if (p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 && p.y - p.radius < platBottom - 18) {
-            eliminatePlayer(p, 'BATEU NA PLATAFORMA!');
+          if (p.invulnTimer <= 0 && p.x + p.radius > plat.x && p.x - p.radius < plat.x + 14 &&
+              p.y + p.radius > plat.y && p.y - p.radius < platBottom - 18) {
+            handlePlayerDamage(p, 'BATEU NA PLATAFORMA!', true);
             break;
           }
         }
       }
 
       if (!p.alive) continue;
+
+      // Allow landing safely on the green pipe collar above an inverted cone
+      if (!landed && !invertedMode) {
+        const prevBottom = prevY + p.radius;
+        const currBottom = p.y + p.radius;
+        for (const cone of cones) {
+          if (!cone.inverted) continue;
+          const withinPipeX = p.x + p.radius * 0.55 > cone.x - 3 && p.x - p.radius * 0.55 < cone.x + cone.w + 3;
+          if (withinPipeX && p.vy >= 0 && prevBottom <= cone.y + 10 && currBottom >= cone.y) {
+            if (!p.onGround) Audio.playLand();
+            p.y = cone.y - p.radius;
+            p.vy = 0;
+            p.onGround = true;
+            p.coyoteTimer = 0.1;
+            p.trick = null;
+            p.trickAngle = 0;
+            landed = true;
+            break;
+          }
+        }
+      }
 
       if (!landed) {
         if (p.onGround) {
@@ -2682,14 +4675,14 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       // Check cones
       for (const cone of cones) {
         if (hitsCone(p, cone)) {
-          eliminatePlayer(p, 'BATEU NO CONE!');
+          handlePlayerDamage(p, 'BATEU NO CONE!', false);
           break;
         }
       }
 
       if (!p.alive) continue;
 
-      // Check coins
+      // Check coins (cumulative wallet!)
       for (const coin of coins) {
         if (coin.collected) continue;
         const dx = p.x - coin.x;
@@ -2697,15 +4690,39 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
         if (dx * dx + dy * dy < (p.radius + 14) * (p.radius + 14)) {
           coin.collected = true;
           p.score += 2;
+          runCoinsCollected += 1;
+          saveData.coins = (saveData.coins || 0) + 1;
+          persistSave();
+          syncCoinsUI();
           Audio.playCoin();
           spawnParticles(coin.x, coin.y, '#fbd000', 10);
+        }
+      }
+
+      // Check rare hearts (restore +1 life)
+      for (const heart of hearts) {
+        if (heart.collected) continue;
+        const dx = p.x - heart.x;
+        const dy = p.y - heart.y;
+        if (dx * dx + dy * dy < (p.radius + 15) * (p.radius + 15)) {
+          heart.collected = true;
+          Audio.playLevelUp();
+          spawnParticles(heart.x, heart.y, '#fb7185', 14);
+          if (p.lives < p.maxLives) {
+            p.lives += 1;
+            syncLivesHUD();
+            showToast('❤️ +1 VIDA!', `${p.name} recuperou 1 vida (${p.lives}/${p.maxLives})`);
+          } else {
+            p.score += 5;
+            showToast('❤️ VIDA CHEIA!', '+5 pontos bônus!');
+          }
         }
       }
 
       // Fall into abyss (bottom in normal mode, top in inverted mode)
       if (!invertedMode) {
         if (p.y - p.radius > height + 30) {
-          eliminatePlayer(p, 'CAIU NO ABISMO!');
+          handlePlayerDamage(p, 'CAIU NO ABISMO!', true);
           continue;
         }
         if (p.y - p.radius < 0) {
@@ -2714,7 +4731,7 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
         }
       } else {
         if (p.y + p.radius < -30) {
-          eliminatePlayer(p, 'VOOU PARA O ESPAÇO!');
+          handlePlayerDamage(p, 'VOOU PARA O ESPAÇO!', true);
           continue;
         }
         if (p.y + p.radius > height) {
@@ -2723,13 +4740,13 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
         }
       }
 
-      highestRunScore = Math.max(highestRunScore, p.score);
+      highestPlatformsPassed = Math.max(highestPlatformsPassed, p.platformsPassed);
     }
 
-    // Update HUD scores & level
+    // Update HUD scores & level (every 20 platforms passed)
     if (players[0]) hudP1Score.textContent = players[0].score;
     if (players[1]) hudP2Score.textContent = players[1].score;
-    updateLevelProgress(highestRunScore);
+    updateLevelProgress(highestPlatformsPassed);
 
     // Update particles
     for (const pt of particles) {
@@ -2741,49 +4758,34 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     particles = particles.filter((pt) => pt.life > 0);
   }
 
-  // Draw Charge Bar & Trajectory Preview
+  // Draw remaining air-sustain bar while holding jump in mid-air
   function drawChargeIndicator(p) {
-    if (!p.charging || !p.alive) return;
+    if (!p.holdingJump || p.onGround || !p.alive) return;
 
-    const gravDir = invertedMode ? -1 : 1;
-    const ratio = p.chargeRatio;
-    const barW = 46;
-    const barH = 8;
+    const ratio = Math.max(0, 1 - p.holdAirTime / MAX_HOLD_AIR_TIME);
+    const barW = 44;
+    const barH = 7;
     const bx = p.x - barW / 2;
     const by = invertedMode ? p.y - p.radius - 18 : p.y + p.radius + 10;
 
     ctx.fillStyle = 'rgba(0,0,0,0.65)';
     ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
 
-    const fillGrad = ctx.createLinearGradient(bx, 0, bx + barW, 0);
-    fillGrad.addColorStop(0, '#4ade80');
-    fillGrad.addColorStop(0.6, '#facc15');
-    fillGrad.addColorStop(1, '#ef4444');
-    ctx.fillStyle = fillGrad;
+    ctx.fillStyle = '#38bdf8';
     ctx.fillRect(bx, by, barW * ratio, barH);
-
-    // Trajectory arc preview dots (shows full jump arc rising above cones)
-    const previewVy = -gravDir * (MIN_JUMP_VY + ratio * (MAX_JUMP_VY - MIN_JUMP_VY));
-    const activeSpd = getEffectiveScrollSpeed();
-    const activeGrav = gravDir * GRAVITY * getInvertedGravityScale();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-    for (let i = 1; i <= 9; i++) {
-      const t = i * 0.085;
-      const px = p.x + activeSpd * t;
-      const py = p.y + previewVy * t + 0.5 * activeGrav * t * t;
-      ctx.beginPath();
-      ctx.arc(px, py, Math.max(1.6, 3.6 - i * 0.22), 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
   // Render Frame
   function render() {
-    drawBackground(ctx, width, height, scrollX, currentLevel, invertedMode);
+    drawBackground(ctx, width, height, scrollX, currentLevel, invertedMode, elapsedTime);
+
+    if (gameState === 'shop') {
+      renderShopPreview();
+    }
 
     if (gameState === 'playing' || gameState === 'gameover') {
       for (const plat of platforms) {
-        drawPlatform(ctx, plat);
+        drawPlatform(ctx, plat, currentLevel, elapsedTime);
       }
       for (const cone of cones) {
         drawCone(ctx, cone);
@@ -2791,10 +4793,16 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       for (const coin of coins) {
         drawCoin(ctx, coin, elapsedTime);
       }
+      for (const heart of hearts) {
+        drawHeart(ctx, heart, elapsedTime);
+      }
       const gravDir = invertedMode ? -1 : 1;
       for (const p of players) {
         if (!p.alive) continue;
-        drawBird(ctx, p, p.skin, elapsedTime, mode === 'dual' ? `P${p.index + 1}` : null, gravDir);
+        // Find platform directly beneath cat for realistic altitude-responsive shadow
+        const under = platforms.find((pl) => p.x + 14 > pl.x && p.x - 14 < pl.x + pl.w && pl.inverted === invertedMode);
+        const shadowPlatY = under ? getPlatSurfaceY(under) : null;
+        drawBird(ctx, p, p.skin, elapsedTime, mode === 'dual' ? `P${p.index + 1}` : null, gravDir, shadowPlatY);
         drawChargeIndicator(p);
       }
       for (const pt of particles) {
@@ -2816,16 +4824,30 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
     requestAnimationFrame(loop);
   }
 
-  // UI Event Listeners
-  btnStoryNext.addEventListener('click', () => {
+  function finishStory() {
     Audio.unlock();
     saveData.seenStory = true;
     persistSave();
     syncMenuUI();
     showScreen('menu');
+  }
+
+  // UI Event Listeners
+  btnStoryNext.addEventListener('click', () => {
+    Audio.unlock();
+    if (storyActIdx < STORY_ACTS.length - 1) {
+      renderStoryAct(storyActIdx + 1);
+    } else {
+      finishStory();
+    }
   });
 
+  if (btnStorySkip) {
+    btnStorySkip.addEventListener('click', finishStory);
+  }
+
   btnShowStory.addEventListener('click', () => {
+    renderStoryAct(0);
     showScreen('story');
   });
 
@@ -2833,20 +4855,54 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
   btnModeDual.addEventListener('click', () => setMode('dual'));
 
   btnStartGame.addEventListener('click', startGame);
+  if (btnOpenShop) {
+    btnOpenShop.addEventListener('click', () => {
+      Audio.unlock();
+      renderShop();
+      showScreen('shop');
+    });
+  }
+  if (btnCloseShop) {
+    btnCloseShop.addEventListener('click', () => {
+      syncMenuUI();
+      showScreen('menu');
+    });
+  }
+  document.querySelectorAll('[data-shop-cat]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      activeShopCategory = tabBtn.getAttribute('data-shop-cat') || 'all';
+      document.querySelectorAll('[data-shop-cat]').forEach((b) => {
+        b.classList.toggle('active', b === tabBtn);
+      });
+      renderShop();
+    });
+  });
+
   btnRestart.addEventListener('click', startGame);
   btnBackMenu.addEventListener('click', () => {
     syncMenuUI();
     showScreen('menu');
   });
-  btnPause.addEventListener('click', () => {
-    syncMenuUI();
-    showScreen('menu');
+  btnPause.addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    togglePause();
   });
+  if (btnResume) {
+    btnResume.addEventListener('click', () => {
+      if (paused) togglePause();
+    });
+  }
+  if (btnPauseMenu) {
+    btnPauseMenu.addEventListener('click', () => {
+      syncMenuUI();
+      showScreen('menu');
+    });
+  }
 
   btnMute.addEventListener('click', (e) => { e.currentTarget.blur(); toggleMute(); });
   btnMenuMute.addEventListener('click', toggleMute);
 
-  // On-screen Mortal & Spiral touch buttons (hold-to-charge like original jump, or tap mid-air)
+  // On-screen Mortal & Spiral touch buttons (instant jump + hold-to-stay-airborne, or tap mid-air)
   function bindTrickButton(btn, trickType) {
     if (!btn) return;
     const activeTrickPointers = new Set();
@@ -2856,26 +4912,15 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
       e.stopPropagation();
       Audio.unlock();
       if (gameState !== 'playing') return;
-      const p = players[0];
-      if (!p || !p.alive) return;
-
       try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-
-      if (p.onGround || p.coyoteTimer > 0) {
-        // Hold to charge jump + queue trick on release
-        activeTrickPointers.add(e.pointerId);
-        p.queuedTrick = trickType;
-        beginCharge(0);
-      } else {
-        // Already airborne: trigger trick immediately
-        triggerTrick(0, trickType, false);
-      }
+      activeTrickPointers.add(e.pointerId);
+      beginJump(0, trickType);
     }, { passive: false });
 
     const releaseTrick = (e) => {
       if (!activeTrickPointers.has(e.pointerId)) return;
       activeTrickPointers.delete(e.pointerId);
-      releaseCharge(0);
+      endJumpHold(0);
     };
 
     btn.addEventListener('pointerup', releaseTrick);
@@ -2890,10 +4935,11 @@ var ql=document.getElementById('ios-ql-notice');if(ql)ql.remove();
 
   
 
-  // Initialize
+  // Initialize (always start on the scripted cat story so players get immersed right away)
   syncMenuUI();
   setMode('single');
-  showScreen(saveData.seenStory ? 'menu' : 'story');
+  renderStoryAct(0);
+  showScreen('story');
   requestAnimationFrame(loop);
 })();
 
