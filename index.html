@@ -54,7 +54,7 @@
 
       
 
-      <!-- Botões de Manobras Especiais (Toque iOS/Android e Mouse) -->
+      <!-- Botões de Manobras Especiais (Toque/Mouse Multiplataforma - Posição Personalizável) -->
       <div id="touch-tricks" class="touch-tricks">
         <button type="button" id="btn-trick-mortal" class="trick-btn mortal-btn" aria-label="Dar Mortal">
           🤸 MORTAL
@@ -66,7 +66,7 @@
 
       <!-- Dica de controle na parte inferior -->
       <div id="touch-hints" class="touch-hints">
-        <div id="hint-single" class="hint-pill">TOQUE PARA PULAR • SEGURE PARA FICAR MAIS TEMPO NO AR!</div>
+        <div id="hint-single" class="hint-pill">TOQUE / ESPAÇO: PULAR • H: MORTAL • J: ESPIRAL</div>
         <div id="hint-dual" class="hint-dual hidden">
           <div class="hint-zone p1-zone">◀ LADO ESQ: <span id="hint-p1-name">P1</span> (W / Espaço)</div>
           <div class="hint-zone p2-zone">LADO DIR: <span id="hint-p2-name">P2</span> (▲ / Enter) ▶</div>
@@ -79,6 +79,9 @@
       <div class="toast-title" id="toast-title">NÍVEL 2!</div>
       <div class="toast-sub" id="toast-sub">Nova Skin Desbloqueada!</div>
     </div>
+
+    <!-- Aviso de Abertura da Corrida (Gato se lambendo -> VAMOS LÁ!) -->
+    <div id="run-intro-banner" class="run-intro-banner hidden" role="status" aria-live="polite">🐾 Preparar...</div>
 
     <!-- Tela 1: História Introdutória Interativa & Legendada -->
     <section id="story-screen" class="overlay-screen story-cinematic hidden">
@@ -173,6 +176,26 @@
 
         <h1 class="pixel-title small">SUPER FLAP BROS</h1>
 
+        <!-- Mascote Interativo (Física Spring-Damper Real + Visão 360°) -->
+        <div id="menu-cat-stage" class="menu-cat-stage">
+          <div id="menu-vamo-badge" class="menu-vamo-badge hidden" aria-live="polite">⚡ VAMO LÁ!</div>
+          <canvas id="menu-cat-canvas" width="260" height="118" aria-label="Gatinho interativo no menu — arraste para girar 360°"></canvas>
+          <div class="cat-360-bar">
+            <span class="spin360-hint">Arraste para girar 360°</span>
+          </div>
+        </div>
+
+        <!-- Painel Compacto de Nível Permanente & XP da Conta -->
+        <div id="menu-xp-card" class="menu-xp-card" role="button" tabindex="0" title="Abrir Missões e Progressão da Conta" aria-label="Nível permanente da conta e barra de XP — clique para ver missões">
+          <div class="menu-xp-top">
+            <span class="menu-xp-badge">⭐ NÍVEL DA CONTA <strong id="menu-acc-level">1</strong></span>
+            <span class="menu-xp-numbers" id="menu-acc-xp-text">0 / 60 XP (0%)</span>
+          </div>
+          <div class="xp-bar-track">
+            <div id="menu-acc-xp-fill" class="xp-bar-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
         <!-- Seletor de Modo -->
         <div class="mode-selector" role="group" aria-label="Modo de Jogo">
           <button type="button" class="mode-btn active" data-mode="single" id="btn-mode-single">
@@ -213,12 +236,36 @@
               🏆 RANKING
             </button>
           </div>
+          <button type="button" id="btn-open-missions" class="mario-btn missions-open-btn">
+            🎯 MISSÕES DIÁRIAS &amp; SEMANAIS <span id="menu-missions-badge" class="missions-badge hidden">0</span>
+          </button>
+          <button type="button" id="btn-customize-tricks" class="mario-btn customize-tricks-btn">
+            🎛️ POSIÇÃO BOTÕES (MORTAL / ESPIRAL)
+          </button>
+        </div>
+
+        <!-- Controle de Música Relaxante e Volumes -->
+        <div class="menu-audio-box" aria-label="Controles de Música e Volumes">
+          <div class="menu-audio-top">
+            <span class="menu-audio-title">🎵 ÁUDIO &amp; MÚSICA</span>
+            <button type="button" id="btn-music-toggle" class="mini-btn audio-toggle-btn">🎵 Música: ON</button>
+          </div>
+          <div class="audio-sliders-grid">
+            <label class="audio-slider-row" for="vol-music">
+              <span>🎶 Música <strong id="vol-music-val">28%</strong></span>
+              <input type="range" id="vol-music" min="0" max="100" value="28">
+            </label>
+            <label class="audio-slider-row" for="vol-sfx">
+              <span>🔊 Efeitos <strong id="vol-sfx-val">60%</strong></span>
+              <input type="range" id="vol-sfx" min="0" max="100" value="60">
+            </label>
+          </div>
         </div>
 
         
 
         <p class="compat-note">
-          📱 Compatível com Android &amp; iOS (Toque) • 💻 PC (Espaço / Mouse)
+          🌐 Compatível com qualquer dispositivo (Celular, Tablet e PC)
         </p>
       </div>
     </section>
@@ -255,9 +302,12 @@
 
         <h2 class="pixel-title small">LOJA DO GATINHO</h2>
 
-        <!-- Prévia ao vivo 3D do Gatinho vestido -->
+        <!-- Prévia ao vivo 360° do Gatinho vestido -->
         <div class="shop-preview-wrap">
-          <canvas id="shop-preview-canvas" width="220" height="104" aria-label="Prévia do gatinho com as roupas equipadas"></canvas>
+          <canvas id="shop-preview-canvas" width="240" height="110" aria-label="Prévia 360° do gatinho com as roupas equipadas"></canvas>
+          <div class="cat-360-bar">
+            <span class="spin360-hint">Arraste para girar 360°</span>
+          </div>
           <div class="shop-preview-caption" id="shop-equipped-summary">Visual Atual</div>
         </div>
 
@@ -267,6 +317,7 @@
         <div class="shop-tabs" role="tablist" aria-label="Categorias de Roupas">
           <button type="button" class="shop-tab active" data-shop-cat="all">✨ Todos</button>
           <button type="button" class="shop-tab" data-shop-cat="head">👑 Cabeça</button>
+          <button type="button" class="shop-tab" data-shop-cat="face">🕶️ Rosto</button>
           <button type="button" class="shop-tab" data-shop-cat="feet">👟 Botas</button>
           <button type="button" class="shop-tab" data-shop-cat="back">🚩 Capas</button>
           <button type="button" class="shop-tab" data-shop-cat="neck">📿 Adornos</button>
@@ -284,8 +335,11 @@
         <h2 class="pixel-title">JOGO PAUSADO</h2>
         <p class="pause-hint">Pressione <strong>P</strong> ou toque abaixo para continuar</p>
         <div class="gameover-actions">
-          <button type="button" id="btn-resume" class="mario-btn primary-btn">
+          <button type="button" id="btn-resume" class="mario-btn primary-btn" style="grid-column: 1 / -1;">
             ▶ CONTINUAR
+          </button>
+          <button type="button" id="btn-pause-restart" class="mario-btn secondary-btn">
+            🔄 REINICIAR
           </button>
           <button type="button" id="btn-pause-menu" class="mario-btn secondary-btn">
             🏠 MENU
@@ -314,6 +368,10 @@
             <span>MOEDAS NA PARTIDA:</span>
             <strong id="go-run-coins">+0 (Total: 0 <svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg>)</strong>
           </div>
+          <div class="score-row xp-score-row">
+            <span>XP DA CONTA:</span>
+            <strong id="go-run-xp">+0 XP (Nív. 1 • 0%)</strong>
+          </div>
           <div class="score-row highlight">
             <span>MAIOR RECORDE:</span>
             <strong id="go-best-score">0</strong>
@@ -329,16 +387,111 @@
             🏠 MENU
           </button>
         </div>
-        <button type="button" id="btn-go-ranking" class="mario-btn ranking-open-btn" style="margin-top:8px;">
-          🏆 VER RANKING
+        <div class="gameover-sub-actions">
+          <button type="button" id="btn-go-missions" class="mario-btn missions-open-btn">
+            🎯 MISSÕES <span id="go-missions-badge" class="missions-badge hidden">0</span>
+          </button>
+          <button type="button" id="btn-go-ranking" class="mario-btn ranking-open-btn">
+            🏆 RANKING
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 7: Progressão Permanente (XP / Nível da Conta) & Missões Diárias/Semanais -->
+    <section id="missions-screen" class="overlay-screen hidden">
+      <div class="mario-panel missions-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="shop-header">
+          <button type="button" id="btn-close-missions" class="mini-btn">◀ Voltar</button>
+          <div class="shop-wallet-badge"><svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg> <strong id="missions-coins">0</strong></div>
+        </div>
+
+        <h2 class="pixel-title small">PROGRESSÃO &amp; MISSÕES</h2>
+
+        <!-- Painel de Progressão Permanente da Conta -->
+        <div class="missions-xp-hero">
+          <div class="missions-xp-header">
+            <span class="missions-level-badge" id="missions-acc-level">NÍVEL 1</span>
+            <span class="missions-total-xp" id="missions-total-xp">0 XP acumulados</span>
+          </div>
+          <div class="xp-bar-track large">
+            <div id="missions-xp-fill" class="xp-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="missions-xp-footer">
+            <span id="missions-step-xp">0 / 60 XP para o Nível 2</span>
+            <strong id="missions-step-pct">0%</strong>
+          </div>
+        </div>
+
+        <div id="missions-sync-status" class="missions-sync-status synced">🌐 Progresso confirmado e sincronizado com a nuvem</div>
+
+        <!-- Recompensas Concluídas de Ciclos Anteriores (Nunca Perdidas) -->
+        <div id="missions-pending-box" class="missions-pending-box hidden">
+          <div class="missions-pending-title">🎁 RECOMPENSAS PENDENTES PARA RESGATAR</div>
+          <div id="missions-pending-list" class="missions-pending-list"></div>
+        </div>
+
+        <!-- Abas Diárias / Semanais -->
+        <div class="mode-selector missions-tabs" role="tablist" aria-label="Categorias de Missões">
+          <button type="button" class="mode-btn active" id="tab-missions-daily" role="tab" aria-selected="true">
+            ☀️ DIÁRIAS <span id="badge-tab-daily" class="missions-tab-badge hidden">0</span>
+          </button>
+          <button type="button" class="mode-btn" id="tab-missions-weekly" role="tab" aria-selected="false">
+            📅 SEMANAIS <span id="badge-tab-weekly" class="missions-tab-badge hidden">0</span>
+          </button>
+        </div>
+
+        <!-- Contador Regressivo até a Próxima Rotação UTC -->
+        <div class="missions-timer-bar">
+          <span id="missions-cycle-label">☀️ Rotação Diária (00:00 UTC)</span>
+          <strong id="missions-reset-timer">⏳ --h --m --s</strong>
+        </div>
+
+        <!-- Lista de Missões Ativas -->
+        <div id="missions-list" class="missions-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Tela 8: Editor de Posição Livre dos Botões Mortal & Espiral -->
+    <section id="trick-layout-screen" class="trick-layout-screen hidden" aria-label="Personalizar posição dos botões de Mortal e Espiral">
+      <div id="trick-layout-stage" class="trick-layout-stage">
+        <div class="trick-layout-safe-guide" aria-hidden="true"></div>
+        <button type="button" id="drag-btn-mortal" class="trick-btn mortal-btn trick-drag-handle" aria-label="Arrastar botão Mortal">
+          🤸 MORTAL <span class="drag-tag" id="drag-tag-mortal">70% • 84%</span>
         </button>
+        <button type="button" id="drag-btn-spiral" class="trick-btn spiral-btn trick-drag-handle" aria-label="Arrastar botão Espiral">
+          🌀 ESPIRAL <span class="drag-tag" id="drag-tag-spiral">88% • 84%</span>
+        </button>
+      </div>
+
+      <div id="trick-layout-dock" class="trick-layout-dock">
+        <div class="trick-dock-title">🎛️ POSIÇÃO DE MORTAL E ESPIRAL</div>
+        <div class="trick-dock-sub">Arraste os botões acima ou abaixo para qualquer altura e lugar da tela!</div>
+        <div class="trick-dock-presets">
+          <button type="button" id="btn-preset-right" class="mini-btn">↘ Canto Dir.</button>
+          <button type="button" id="btn-preset-split" class="mini-btn">↔ Lados Opostos</button>
+          <button type="button" id="btn-preset-stack" class="mini-btn">↕ Empilhados Dir.</button>
+          <button type="button" id="btn-flip-trick-dock" class="mini-btn">⇅ Mover Barra</button>
+        </div>
+        <div class="trick-dock-actions">
+          <button type="button" id="btn-reset-trick-layout" class="mario-btn">↺ PADRÃO</button>
+          <button type="button" id="btn-cancel-trick-layout" class="mario-btn">✖ CANCELAR</button>
+          <button type="button" id="btn-save-trick-layout" class="mario-btn primary-btn">💾 SALVAR</button>
+        </div>
       </div>
     </section>
   </div>
 
+  <script src="js/events-bus.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/cat-animation.js"></script>
+  <script src="js/animal-animation.js"></script>
   <script src="js/textures.js"></script>
+  <script src="js/missions.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/meta-ui.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
