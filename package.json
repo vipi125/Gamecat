@@ -1,0 +1,9 @@
+{
+  "name": "super-flap-bros",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Super Flap Bros - Jogo Mobile & Web com Login e Ranking Global no Netlify",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

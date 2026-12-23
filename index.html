@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#5c94fc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Super Flap Bros">
+  <title>Super Flap Bros - O Reino dos Cones</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c94fc'/%3E%3Crect x='14' y='12' width='36' height='14' rx='4' fill='%23e52521'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23fbd000'/%3E%3Ccircle cx='38' cy='32' r='4' fill='%23111'/%3E%3Cpolygon points='46,35 58,38 46,42' fill='%23ff7b00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Canvas Principal -->
+    <canvas id="game-canvas" aria-label="Área do jogo Super Flap Bros"></canvas>
+
+    <!-- HUD em Jogo -->
+    <header id="hud" class="hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-card" id="hud-p1">
+          <span class="hud-label" id="hud-p1-name">P1</span>
+          <span class="hud-value" id="hud-p1-score">0</span>
+          <span class="hud-lives" id="hud-p1-lives">❤️❤️❤️</span>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-badges-row">
+            <div class="level-pill" id="hud-level">NÍVEL 1</div>
+            <div class="realm-pill" id="hud-realm">❄️ GELO</div>
+            <div class="coins-pill" title="Moedas acumuladas"><svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg> <span id="hud-coins">0</span></div>
+          </div>
+          <div class="inverted-pill hidden" id="hud-inverted">🌀 INVERTIDO: <span id="hud-inverted-time">20.0</span>s</div>
+          <div class="best-pill">RECORDE: <span id="hud-best">0</span></div>
+        </div>
+
+        <div class="hud-card hidden" id="hud-p2">
+          <span class="hud-label" id="hud-p2-name">P2</span>
+          <span class="hud-value" id="hud-p2-score">0</span>
+          <span class="hud-lives" id="hud-p2-lives">❤️❤️❤️</span>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" id="btn-mute" class="icon-btn" title="Som" aria-label="Alternar som">🔊</button>
+          <button type="button" id="btn-pause" class="icon-btn" title="Menu" aria-label="Voltar ao menu">⏸</button>
+        </div>
+      </div>
+
+      
+
+      <!-- Botões de Manobras Especiais (Toque iOS/Android e Mouse) -->
+      <div id="touch-tricks" class="touch-tricks">
+        <button type="button" id="btn-trick-mortal" class="trick-btn mortal-btn" aria-label="Dar Mortal">
+          🤸 MORTAL
+        </button>
+        <button type="button" id="btn-trick-spiral" class="trick-btn spiral-btn" aria-label="Dar Giro em Espiral">
+          🌀 ESPIRAL
+        </button>
+      </div>
+
+      <!-- Dica de controle na parte inferior -->
+      <div id="touch-hints" class="touch-hints">
+        <div id="hint-single" class="hint-pill">TOQUE PARA PULAR • SEGURE PARA FICAR MAIS TEMPO NO AR!</div>
+        <div id="hint-dual" class="hint-dual hidden">
+          <div class="hint-zone p1-zone">◀ LADO ESQ: <span id="hint-p1-name">P1</span> (W / Espaço)</div>
+          <div class="hint-zone p2-zone">LADO DIR: <span id="hint-p2-name">P2</span> (▲ / Enter) ▶</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast de Novo Nível / Skin -->
+    <div id="level-toast" class="level-toast hidden" role="status">
+      <div class="toast-title" id="toast-title">NÍVEL 2!</div>
+      <div class="toast-sub" id="toast-sub">Nova Skin Desbloqueada!</div>
+    </div>
+
+    <!-- Tela 1: História Introdutória Interativa & Legendada -->
+    <section id="story-screen" class="overlay-screen story-cinematic hidden">
+      <div class="mario-panel story-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="story-badge" id="story-chapter">PRÓLOGO</div>
+        <h1 class="pixel-title story-title" id="story-title">A GRANDE TEMPESTADE</h1>
+
+        <div class="story-scene" id="story-scene" data-mood="storm" role="button" tabindex="0" aria-label="Cena interativa do gatinho — toque para interagir">
+          <canvas id="story-canvas" width="420" height="128"></canvas>
+          <span class="story-scene-hint" id="story-scene-hint">🐾 Toque no gato para pular!</span>
+        </div>
+
+        <div class="story-text-box" id="story-text-box" role="button" tabindex="0" aria-live="polite" aria-label="Caixa de legenda interativa — toque para completar ou avançar">
+          <div class="story-sub-header">
+            <span class="story-speaker" id="story-speaker">🎬 LEGENDA • NARRADOR</span>
+            <span class="story-sub-prompt" id="story-sub-prompt">▾ Toque para avançar</span>
+          </div>
+          <p id="story-paragraph" class="story-typed"></p>
+        </div>
+
+        <div id="story-choices" class="story-choices" aria-label="Escolhas interativas da história"></div>
+
+        <div class="story-dots" id="story-dots" aria-hidden="true"></div>
+
+        <div class="story-actions">
+          <button type="button" id="btn-story-skip" class="mario-btn secondary-btn">PULAR ⏭</button>
+          <button type="button" id="btn-story-next" class="mario-btn primary-btn">PRÓXIMO ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 1.5: Login e Cadastro com E-mail e Senha -->
+    <section id="auth-screen" class="overlay-screen hidden">
+      <div class="mario-panel auth-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="menu-header">
+          <button type="button" id="btn-auth-story" class="mini-btn">📖 História</button>
+          <div class="story-badge">CONTA DO JOGADOR</div>
+          <span style="width:52px;"></span>
+        </div>
+
+        <h2 class="pixel-title small">ACESSE SUA CONTA</h2>
+
+        <div class="mode-selector" role="tablist" aria-label="Entrar ou Criar Conta">
+          <button type="button" class="mode-btn active" id="tab-auth-login" data-auth-tab="login">
+            🔑 ENTRAR
+          </button>
+          <button type="button" class="mode-btn" id="tab-auth-register" data-auth-tab="register">
+            ✨ CRIAR CONTA
+          </button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="input-group hidden" id="auth-name-group">
+            <label for="auth-name">SEU APELIDO NO RANKING:</label>
+            <input type="text" id="auth-name" maxlength="14" placeholder="Ex: GatoNinja" autocomplete="nickname">
+          </div>
+          <div class="input-group">
+            <label for="auth-email">E-MAIL:</label>
+            <input type="email" id="auth-email" maxlength="80" placeholder="seu@email.com" autocomplete="email" required>
+          </div>
+          <div class="input-group">
+            <label for="auth-password">SENHA (MÍN. 6 CARACTERES):</label>
+            <input type="password" id="auth-password" minlength="6" maxlength="40" placeholder="••••••" autocomplete="current-password" required>
+          </div>
+
+          <div id="auth-feedback" class="auth-feedback hidden" role="alert"></div>
+
+          <button type="submit" id="btn-auth-submit" class="mario-btn primary-btn">
+            ENTRAR ▶
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tela 2: Menu Principal / Cadastro / Modo / Skins -->
+    <section id="menu-screen" class="overlay-screen hidden">
+      <div class="mario-panel menu-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="account-strip">
+          <span class="account-user">👤 <strong id="menu-account-email">Jogador</strong></span>
+          <button type="button" id="btn-logout" class="mini-btn logout-btn" title="Sair da conta">🚪 Sair</button>
+        </div>
+        <div class="menu-header">
+          <button type="button" id="btn-show-story" class="mini-btn" title="Ver História">📖 História</button>
+          <div class="record-banner">
+            🏆 RECORDE: <strong id="menu-best-name">---</strong> (<span id="menu-best-score">0</span>)
+          </div>
+          <button type="button" id="btn-menu-mute" class="mini-btn" title="Som">🔊</button>
+        </div>
+
+        <h1 class="pixel-title small">SUPER FLAP BROS</h1>
+
+        <!-- Seletor de Modo -->
+        <div class="mode-selector" role="group" aria-label="Modo de Jogo">
+          <button type="button" class="mode-btn active" data-mode="single" id="btn-mode-single">
+            👤 1 JOGADOR
+          </button>
+          <button type="button" class="mode-btn" data-mode="dual" id="btn-mode-dual">
+            👥 2 JOGADORES
+          </button>
+        </div>
+
+        <!-- Nomes de Usuário -->
+        <div class="inputs-grid">
+          <div class="input-group">
+            <label for="username-input" id="label-p1">SEU NOME:</label>
+            <input type="text" id="username-input" maxlength="14" placeholder="Ex: MarioBr" autocomplete="nickname">
+          </div>
+          <div class="input-group hidden" id="p2-input-group">
+            <label for="p2-username-input">JOGADOR 2:</label>
+            <input type="text" id="p2-username-input" maxlength="14" placeholder="Ex: LuigiBr" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Seletor de Skins -->
+        <div class="skins-section">
+          <div class="section-label">SKINS (DESBLOQUEIE SUBINDO DE NÍVEL):</div>
+          <div id="skin-list" class="skin-list"></div>
+        </div>
+
+        <div class="menu-play-row">
+          <button type="button" id="btn-start-game" class="mario-btn primary-btn big-play">
+            ▶ JOGAR AGORA
+          </button>
+          <div class="menu-sub-actions">
+            <button type="button" id="btn-open-shop" class="mario-btn shop-open-btn">
+              🛒 LOJA • <svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg> <span id="menu-coins">0</span>
+            </button>
+            <button type="button" id="btn-open-ranking" class="mario-btn ranking-open-btn">
+              🏆 RANKING
+            </button>
+          </div>
+        </div>
+
+        
+
+        <p class="compat-note">
+          📱 Compatível com Android &amp; iOS (Toque) • 💻 PC (Espaço / Mouse)
+        </p>
+      </div>
+    </section>
+
+    <!-- Tela 6: Ranking de Jogadores -->
+    <section id="ranking-screen" class="overlay-screen hidden">
+      <div class="mario-panel ranking-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="shop-header">
+          <button type="button" id="btn-close-ranking" class="mini-btn">◀ Voltar</button>
+          <span id="ranking-mode-badge" class="ranking-mode-badge">🌐 RANKING</span>
+          <button type="button" id="btn-refresh-ranking" class="mini-btn">🔄 Atualizar</button>
+        </div>
+
+        <h2 class="pixel-title small">RANKING DE JOGADORES</h2>
+
+        <div id="ranking-list" class="ranking-list" aria-live="polite"></div>
+
+        <div id="ranking-self-card" class="ranking-self-card">
+          <span>Sua melhor marca:</span>
+          <strong id="ranking-self-score">0 pts</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 5: Loja de Roupas & Adornos do Gatinho -->
+    <section id="shop-screen" class="overlay-screen hidden">
+      <div class="mario-panel shop-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="shop-header">
+          <button type="button" id="btn-close-shop" class="mini-btn">◀ Voltar</button>
+          <div class="shop-wallet-badge"><svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg> <strong id="shop-coins">0</strong> MOEDAS</div>
+        </div>
+
+        <h2 class="pixel-title small">LOJA DO GATINHO</h2>
+
+        <!-- Prévia ao vivo 3D do Gatinho vestido -->
+        <div class="shop-preview-wrap">
+          <canvas id="shop-preview-canvas" width="220" height="104" aria-label="Prévia do gatinho com as roupas equipadas"></canvas>
+          <div class="shop-preview-caption" id="shop-equipped-summary">Visual Atual</div>
+        </div>
+
+        
+
+        <!-- Abas de Categorias -->
+        <div class="shop-tabs" role="tablist" aria-label="Categorias de Roupas">
+          <button type="button" class="shop-tab active" data-shop-cat="all">✨ Todos</button>
+          <button type="button" class="shop-tab" data-shop-cat="head">👑 Cabeça</button>
+          <button type="button" class="shop-tab" data-shop-cat="feet">👟 Botas</button>
+          <button type="button" class="shop-tab" data-shop-cat="back">🚩 Capas</button>
+          <button type="button" class="shop-tab" data-shop-cat="neck">📿 Adornos</button>
+        </div>
+
+        <div id="shop-items-grid" class="shop-items-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tela 4: Pausa (Tecla P) -->
+    <section id="pause-screen" class="overlay-screen hidden">
+      <div class="mario-panel pause-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="story-badge">PAUSADO</div>
+        <h2 class="pixel-title">JOGO PAUSADO</h2>
+        <p class="pause-hint">Pressione <strong>P</strong> ou toque abaixo para continuar</p>
+        <div class="gameover-actions">
+          <button type="button" id="btn-resume" class="mario-btn primary-btn">
+            ▶ CONTINUAR
+          </button>
+          <button type="button" id="btn-pause-menu" class="mario-btn secondary-btn">
+            🏠 MENU
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 3: Game Over -->
+    <section id="gameover-screen" class="overlay-screen hidden">
+      <div class="mario-panel gameover-panel">
+        <div class="panel-bolts"><span></span><span></span><span></span><span></span></div>
+        <div class="gameover-badge" id="gameover-badge">FIM DE JOGO!</div>
+        <h2 class="pixel-title gameover-title" id="gameover-reason">VOCÊ CAIU!</h2>
+
+        <div class="scoreboard-box">
+          <div class="score-row">
+            <span id="go-p1-label">PONTUAÇÃO:</span>
+            <strong id="go-p1-score">0</strong>
+          </div>
+          <div class="score-row hidden" id="go-p2-row">
+            <span id="go-p2-label">JOGADOR 2:</span>
+            <strong id="go-p2-score">0</strong>
+          </div>
+          <div class="score-row">
+            <span>MOEDAS NA PARTIDA:</span>
+            <strong id="go-run-coins">+0 (Total: 0 <svg class="gold-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="#fde047" stroke="#d97706" stroke-width="1.2"/><rect x="10.3" y="6.8" width="3.4" height="10.4" rx="1.5" fill="#d97706"/><rect x="10.8" y="7.2" width="1.6" height="9.2" rx="0.8" fill="#fef9c3"/><circle cx="8" cy="7.8" r="1.4" fill="#ffffff" opacity="0.85"/></svg>)</strong>
+          </div>
+          <div class="score-row highlight">
+            <span>MAIOR RECORDE:</span>
+            <strong id="go-best-score">0</strong>
+          </div>
+          <div id="go-new-record" class="new-record-tag hidden">🎉 NOVO RECORDE SALVO!</div>
+        </div>
+
+        <div class="gameover-actions">
+          <button type="button" id="btn-restart" class="mario-btn primary-btn">
+            🔄 RECOMEÇAR
+          </button>
+          <button type="button" id="btn-back-menu" class="mario-btn secondary-btn">
+            🏠 MENU
+          </button>
+        </div>
+        <button type="button" id="btn-go-ranking" class="mario-btn ranking-open-btn" style="margin-top:8px;">
+          🏆 VER RANKING
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
