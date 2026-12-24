@@ -136,6 +136,7 @@
   
   const hintSingle = document.getElementById('hint-single');
   const hintDual = document.getElementById('hint-dual');
+  let hintFadeTimer = null;
   const hintP1Name = document.getElementById('hint-p1-name');
   const hintP2Name = document.getElementById('hint-p2-name');
   const btnTrickMortal = document.getElementById('btn-trick-mortal');
@@ -244,6 +245,57 @@
   let stretchType = 'balanced';
   let stretchRemaining = 0;
   let particles = [];
+  let brokenHearts = [];
+  function spawnBrokenHeart(x, y) {
+    brokenHearts.push({ x, y, life: 0.65, maxLife: 0.65 });
+  }
+  function updateBrokenHearts(dt) {
+    for (let i = brokenHearts.length - 1; i >= 0; i--) {
+      const h = brokenHearts[i];
+      h.y -= 18 * dt;
+      h.life -= dt;
+      if (h.life <= 0) brokenHearts.splice(i, 1);
+    }
+  }
+  function renderBrokenHearts() {
+    if (!brokenHearts.length) return;
+    for (const h of brokenHearts) {
+      const prog = 1 - h.life / h.maxLife;
+      const alpha = Math.max(0, Math.min(1, h.life / 0.28));
+      const split = prog * 7.5;
+      const tilt = prog * 0.48;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(h.x + side * split, h.y + prog * 4);
+        ctx.rotate(side * tilt);
+        ctx.fillStyle = '#f43f5e';
+        ctx.strokeStyle = '#881337';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (side === -1) {
+          ctx.moveTo(0, -2.5);
+          ctx.bezierCurveTo(-2, -6, -7, -4.5, -7, -0.5);
+          ctx.bezierCurveTo(-7, 3, -2.5, 5.5, 0, 7.5);
+          ctx.lineTo(-0.8, 3.5);
+          ctx.lineTo(0.8, 0.5);
+          ctx.closePath();
+        } else {
+          ctx.moveTo(0, -2.5);
+          ctx.bezierCurveTo(2, -6, 7, -4.5, 7, -0.5);
+          ctx.bezierCurveTo(7, 3, 2.5, 5.5, 0, 7.5);
+          ctx.lineTo(-0.8, 3.5);
+          ctx.lineTo(0.8, 0.5);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
   let players = [];
   let lastTime = 0;
   let elapsedTime = 0;
@@ -580,13 +632,14 @@
     seqTimer: 1.6,
     lickArmLift: 0,
     yawAngle: 0,
-    autoSpin360: false,
+    targetYawAngle: 0,
     dragDist: 0,
     sparks: []
   };
 
   const shopCat = {
     yawAngle: 0,
+    targetYawAngle: 0,
     dragging: false,
     lastX: null
   };
@@ -674,6 +727,8 @@
         setMenuCatMood('👅 Se lambendo e esperando a corrida!');
       }
     }
+
+    menuCat.yawAngle += (menuCat.targetYawAngle - menuCat.yawAngle) * Math.min(1, dt * 18);
 
     for (const sp of menuCat.sparks) {
       sp.x += sp.vx * dt;
@@ -793,7 +848,7 @@
       const speed = Math.hypot(dx, dy);
       if (menuCat.pointerDown && Math.abs(dx) > 0.4) {
         menuCat.dragDist += Math.abs(dx);
-        menuCat.yawAngle = (menuCat.yawAngle + dx * 0.024 + Math.PI * 2) % (Math.PI * 2);
+        menuCat.targetYawAngle += dx * 0.024;
       }
       if (speed > 2) {
         menuCat.rubAccum += speed;
@@ -1370,7 +1425,7 @@
       if (!shopCat.dragging || shopCat.lastX === null) return;
       const dx = e.clientX - shopCat.lastX;
       shopCat.lastX = e.clientX;
-      shopCat.yawAngle = (shopCat.yawAngle + dx * 0.024 + Math.PI * 2) % (Math.PI * 2);
+      shopCat.targetYawAngle += dx * 0.024;
     });
     const endShopDrag = () => {
       shopCat.dragging = false;
@@ -1713,7 +1768,7 @@
       const coneH = 40 + Math.random() * 14;
       const coneW = 34;
       const gapMidX = last.x + last.w + gap * 0.5 - coneW / 2;
-      const ceilingY = Math.min(lastSurface, nextSurface) - 115 - coneH;
+      const ceilingY = Math.min(lastSurface, nextSurface) - 142 - coneH;
       if (ceilingY >= 64) {
         placedAnyCone = true;
         cones.push({
@@ -1870,6 +1925,7 @@
     if (Audio && Audio.setMusicMood) Audio.setMusicMood('relax');
     if (Audio && Audio.setPausedDucked) Audio.setPausedDucked(false);
     hudInverted.classList.add('hidden');
+    if (hud) hud.classList.remove('inverted-hud');
     
     platforms = [];
     cones = [];
@@ -1885,6 +1941,7 @@
     stretchType = 'balanced';
     stretchRemaining = 0;
     particles = [];
+    brokenHearts = [];
     activePointers.clear();
 
     if (runIntroBanner) {
@@ -1928,6 +1985,13 @@
       hintSingle.classList.remove('hidden');
       hintDual.classList.add('hidden');
     }
+    if (hintSingle) hintSingle.classList.remove('hint-faded');
+    if (hintDual) hintDual.classList.remove('hint-faded');
+    if (hintFadeTimer) clearTimeout(hintFadeTimer);
+    hintFadeTimer = setTimeout(() => {
+      if (hintSingle) hintSingle.classList.add('hint-faded');
+      if (hintDual) hintDual.classList.add('hint-faded');
+    }, 5000);
     syncLivesHUD();
 
     showScreen('playing');
@@ -2208,8 +2272,8 @@
       p.trickCounted = false;
       Audio.playHit();
       spawnParticles(p.x, p.y, '#f43f5e', 14);
+      spawnBrokenHeart(p.x, p.y - p.radius - 10);
       syncLivesHUD();
-      showToast('💔 -1 VIDA!', `Restam ${p.lives} ${p.lives === 1 ? 'vida' : 'vidas'}!`);
       if (Bus) {
         Bus.emit(Bus.EVENTS.PLAYER_DAMAGED, {
           playerIndex: p.index,
@@ -2527,6 +2591,7 @@
 
     hudInverted.classList.remove('hidden');
     hudInverted.innerHTML = `🌀 INV #${invertedTier}: <span id="hud-inverted-time">20.0</span>s`;
+    if (hud) hud.classList.add('inverted-hud');
     
     Audio.playLevelUp();
     if (Audio && Audio.setMusicMood) Audio.setMusicMood('tense');
@@ -2585,6 +2650,7 @@
     invertedEndTime = 0;
     scrollSpeed = Math.min(255, 155 + (currentLevel - 1) * 14);
     hudInverted.classList.add('hidden');
+    if (hud) hud.classList.remove('inverted-hud');
     
     Audio.playLevelUp();
     if (Audio && Audio.setMusicMood) Audio.setMusicMood('relax');
@@ -2643,6 +2709,8 @@
         updateStoryScene(dt);
       } else if (gameState === 'menu') {
         updateMenuCat(dt);
+      } else if (gameState === 'shop') {
+        shopCat.yawAngle += (shopCat.targetYawAngle - shopCat.yawAngle) * Math.min(1, dt * 18);
       }
       // Gentle background scroll on menu
       scrollX += 45 * dt;
@@ -3219,11 +3287,25 @@
 
       if (!p.alive) continue;
 
-      // Ground Serpents: must jump cleanly over!
-      for (const s of snakes) {
+      // Ground Serpents: jump ON TOP to stomp/kill; touching head-on costs 1 life!
+      for (let si = snakes.length - 1; si >= 0; si--) {
+        const s = snakes[si];
         if (Math.abs(p.x - s.x) < p.radius + 14 &&
             p.y + p.radius > s.y - 14 &&
             p.y - p.radius < s.y + 4) {
+          const isStomp = p.vy > 35 || (prevY + p.radius <= s.y - 5);
+          if (isStomp) {
+            snakes.splice(si, 1);
+            p.vy = -270;
+            p.onGround = false;
+            p.score += 2;
+            if (p.index === 0) hudP1Score.textContent = p.score;
+            else if (p.index === 1) hudP2Score.textContent = p.score;
+            Audio.playCoin();
+            spawnParticles(s.x, s.y - 6, '#4ade80', 12);
+            floatingPopups.push({ x: s.x, y: s.y - 18, text: '🐍 +2', color: '#4ade80', life: 0.8 });
+            break;
+          }
           s.strikeTimer = 0.24;
           handlePlayerDamage(p, 'PICADO PELA SERPENTE!', false, 'snake');
           break;
@@ -3444,9 +3526,15 @@
     
 
     update(dt);
-    if (gameState === 'playing' && !paused) updateMilestoneFireworks(dt);
+    if (gameState === 'playing' && !paused) {
+      updateMilestoneFireworks(dt);
+      updateBrokenHearts(dt);
+    }
     render();
-    if (gameState === 'playing') renderMilestoneFireworks();
+    if (gameState === 'playing') {
+      renderMilestoneFireworks();
+      renderBrokenHearts();
+    }
 
     
 

@@ -3256,11 +3256,11 @@ window.GameTextures = (() => {
     ctx.lineWidth = 1.1;
     ctx.stroke();
 
-    // Tabby flank/back stripes wrapping horizontally with sinY
+    // Tabby flank/back stripes wrapping smoothly with independent alpha (no pop!)
     ctx.strokeStyle = pal.stripe;
     ctx.lineWidth = 1.65;
     ctx.lineCap = 'round';
-    if (backVis > 0.05) {
+    if (backVis > 0.01) {
       ctx.save();
       ctx.globalAlpha = backVis;
       ctx.beginPath();
@@ -3271,11 +3271,15 @@ window.GameTextures = (() => {
       ctx.moveTo(0, 0); ctx.lineTo(0, 12);
       ctx.stroke();
       ctx.restore();
-    } else {
+    }
+    if (frontVis > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = frontVis;
       ctx.beginPath();
       ctx.moveTo(-11.2, 4.5); ctx.lineTo(-7.2, 5.8);
       ctx.moveTo(11.2, 4.5); ctx.lineTo(7.2, 5.8);
       ctx.stroke();
+      ctx.restore();
     }
 
     // Creamy-white chest ruff orbiting smoothly with sinY (fades on back view)
@@ -3494,13 +3498,20 @@ window.GameTextures = (() => {
         ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.arc(0, -5.5, 9.2, Math.PI, 0); ctx.closePath();
         ctx.fill(); ctx.stroke();
-        if (cosY > -0.35) {
+        const visorVis = Math.max(0, Math.min(1, (cosY + 0.4) / 0.35));
+        if (visorVis > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = visorVis;
           ctx.fillStyle = skin.capVisor || '#b91c1c';
           ctx.beginPath(); ctx.ellipse(sinY * 6.5, -5.2, 8.8 * Math.max(0.45, Math.abs(cosY)), 2.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
         }
-        if (cosY > -0.1) {
+        if (frontVis > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = frontVis;
           ctx.fillStyle = '#ffffff';
           ctx.beginPath(); ctx.arc(sinY * 5.2, -9.2, 2.3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
         }
       } else {
         drawFrontHeadAccessory(ctx, eq.head, skin, time);
@@ -3563,7 +3574,7 @@ window.GameTextures = (() => {
     const eqEarly = bird.equipped || { head: 'cap_classic', feet: null, back: null, neck: null };
     const turnVal = Math.max(0, Math.min(1, Number(bird.introTurn) || 0));
     if (bird.introState === 'menu' || bird.introState === 'grooming') {
-      if (Number.isFinite(bird.yawAngle) && Math.abs(bird.yawAngle % (Math.PI * 2)) > 0.03) {
+      if (Number.isFinite(bird.yawAngle) && bird.introState === 'menu' && (Math.abs(bird.yawAngle % (Math.PI * 2)) > 0.002 || bird.force360)) {
         drawCat360(ctx, bird, skin, time, eqEarly, bird.yawAngle);
       } else {
         drawFrontSittingCat(ctx, bird, skin, time, eqEarly);
