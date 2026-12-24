@@ -1633,9 +1633,15 @@
       }
 
       // Hostile Eagle Predator (cruises high in sky, decides when to swoop down; never stacks on heavy cone stretches)
+      let faunaBoost = false;
+      
       if (eagleCooldown > 0) eagleCooldown -= 1;
-      if (allowEagleHere && !skipObstacles && !isInv && platformCount >= 18 && eagleCooldown <= 0) {
-        eagleCooldown = 7 + Math.floor(Math.random() * 5);
+      const lvl3Both = currentLevel === 3;
+      const lvl5Eagles = currentLevel === 5;
+      const eagleEligible = (allowEagleHere || faunaBoost || lvl3Both || lvl5Eagles) &&
+        (!skipObstacles || faunaBoost) && !isInv && (platformCount >= 18 || faunaBoost || lvl3Both);
+      if (eagleEligible && (eagleCooldown <= 0 || faunaBoost)) {
+        eagleCooldown = faunaBoost ? 1 : (lvl5Eagles ? 3 + Math.floor(Math.random() * 2) : (lvl3Both ? 4 + Math.floor(Math.random() * 3) : 7 + Math.floor(Math.random() * 5)));
         eagleClearPlats = Math.max(eagleClearPlats, 2);
         const skyAnchor = Math.min(lastSurface, nextSurface);
         const highFlyY = Math.max(54, skyAnchor - (144 + Math.random() * 44));
@@ -1663,8 +1669,10 @@
       }
 
       // Ground Serpents slithering on wide upright platforms without cones (cat jumps over!)
-      const snakeProb = stretchType === 'rhythmic_hops' ? 0.48 : 0.36;
-      if (!skipObstacles && !isInv && !placedCone && platW >= 210 && Math.random() < snakeProb) {
+      const snakeProb = faunaBoost
+        ? 0.88
+        : (currentLevel === 9 ? 0.68 : (currentLevel === 3 ? 0.56 : (stretchType === 'rhythmic_hops' ? 0.48 : 0.36)));
+      if ((!skipObstacles || faunaBoost) && !isInv && !placedCone && platW >= (faunaBoost ? 150 : 205) && Math.random() < snakeProb) {
         const margin = 30;
         const startLocalX = Math.max(margin, Math.min(platW - margin, platW * (0.45 + Math.random() * 0.30)));
         snakes.push({
@@ -3211,10 +3219,9 @@
             b.deadSpin = 0.4;
             b.hitTimer = 0;
 
-            p.vy = -gravDir * 355;
+            p.vy = (p.holdingJump || p.charging) ? -gravDir * 420 : -gravDir * 120;
             p.onGround = false;
-            p.coyoteTimer = 0.08;
-            p.holdingJump = false;
+            p.coyoteTimer = 0.24;
 
             p.score += 3;
             creditWholeCoinsForPlayer(p, 1, 'eagle_stomp');
@@ -3296,8 +3303,9 @@
           const isStomp = p.vy > 35 || (prevY + p.radius <= s.y - 5);
           if (isStomp) {
             snakes.splice(si, 1);
-            p.vy = -270;
+            p.vy = (p.holdingJump || p.charging) ? -380 : -110;
             p.onGround = false;
+            p.coyoteTimer = 0.24;
             p.score += 2;
             if (p.index === 0) hudP1Score.textContent = p.score;
             else if (p.index === 1) hudP2Score.textContent = p.score;

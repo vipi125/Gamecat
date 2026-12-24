@@ -1167,6 +1167,12 @@ export default async (req) => {
         return respond(503, { ok: false, error: 'Concorrência ao entrar na conta. Tente novamente.' });
       }
 
+      if (finalRecord.profile && finalRecord.profile.bestScore > 0) {
+        try {
+          await updateLeaderboardAtomic(store, finalRecord.email, finalRecord.name, finalRecord.profile.bestScore);
+        } catch (e) {}
+      }
+
       const session = issueSessionToken(secret, finalRecord.email, finalRecord.tokenVersion || 1);
       const offlineTicket = issueOfflineTicket(secret, finalRecord.email, finalRecord.ticketSeq || 1, Date.now());
       return respond(200, {
