@@ -273,7 +273,7 @@ window.GameAuth = (() => {
 
     // Local Offline Multi-Account Fallback (never uses passHash as session token)
     const db = loadLocalDB();
-    if (db.users[check.cleanEmail]) {
+    if (db.users[check.cleanEmail] && db.users[check.cleanEmail].localVerifier) {
       return { ok: false, error: 'Este e-mail já está cadastrado. Use a aba ENTRAR.' };
     }
     db.users[check.cleanEmail] = {

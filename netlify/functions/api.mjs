@@ -1039,7 +1039,7 @@ export default async (req) => {
     // 1. REGISTER
     if (action === 'register') {
       const existing = await store.get(userKey, { type: 'json' });
-      if (existing) {
+      if (existing && existing.email && (existing.passwordKdf || existing.passHash)) {
         return respond(409, { ok: false, error: 'Este e-mail já possui conta. Faça login na aba ENTRAR.' });
       }
       const name = String(body.name || 'Jogador').trim().slice(0, 14);
